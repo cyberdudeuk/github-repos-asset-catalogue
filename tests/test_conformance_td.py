@@ -55,6 +55,10 @@ class DependencyPolicyTests(unittest.TestCase):
         source = VALID_DEPENDABOT.replace("default-days: 7", "default-days: many")
         self.assertEqual(self.assess("dependabot.yml", source)[1], "MANUAL")
 
+    def test_partial_semver_cooldown_coverage_is_manual(self):
+        source = VALID_DEPENDABOT.replace("      semver-patch-days: 3\n", "")
+        self.assertEqual(self.assess("dependabot.yml", source)[1], "MANUAL")
+
     def test_each_update_limit_must_be_at_least_ten(self):
         source = VALID_DEPENDABOT.replace("open-pull-requests-limit: 12", "open-pull-requests-limit: 5")
         self.assertEqual(self.assess("dependabot.yml", source)[2], "FAIL")
@@ -76,6 +80,10 @@ class DependencyPolicyTests(unittest.TestCase):
 
     def test_unrecognised_renovate_duration_is_manual(self):
         source = '{"minimumReleaseAge": "soon", "prConcurrentLimit": 10}'
+        self.assertEqual(self.assess("renovate.json", source)[1], "MANUAL")
+
+    def test_package_rule_only_renovate_minimum_age_is_manual(self):
+        source = '{"packageRules": [{"matchPackageNames": ["*"], "minimumReleaseAge": "3 days"}], "prConcurrentLimit": 10}'
         self.assertEqual(self.assess("renovate.json", source)[1], "MANUAL")
 
     def test_missing_config_fails(self):

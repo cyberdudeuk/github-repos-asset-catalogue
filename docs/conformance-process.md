@@ -25,6 +25,8 @@ This page sets out how to show, with evidence anyone can check, that a repositor
 - **Not ready**: a MUST check fails with no recorded decision.
 - **Incomplete**: a MUST check needs a person or a repository setting to confirm it. The checker never counts a missing setting as a pass.
 
+Scoring rule: N/A is excluded from the relevant denominator; MANUAL remains in the denominator and contributes zero met checks. Missing confirmation must not inflate the SHOULD/CONSIDER score.
+
 ## Do it for your repository
 
 1. Install the pinned YAML parser with `python3 -m pip install PyYAML==6.0.3`, then run `python3 -I tools/conformance.py --self-test` to prove the checker still catches each problem it is meant to.

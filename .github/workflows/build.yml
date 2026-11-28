@@ -48,6 +48,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_td.py" -v
       - name: Independent visibility and handling regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_visibility.py" -v
+      - name: Independent security.txt publication regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_vd01.py" -v
       - name: Service design checks
         run: |
           cd build/dama

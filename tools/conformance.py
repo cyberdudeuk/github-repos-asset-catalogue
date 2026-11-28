@@ -326,27 +326,61 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
 
 
 def run_lines(text: str) -> list[str]:
-    """Lines that the runner executes as a script: a run: value and its indented block.
-
-    D-CONF-03: passing user text through env: is the GDS Way's own safe pattern, so only
-    interpolation inside run: counts as injection, not interpolation anywhere in the file."""
-    out, block = [], None
-    for line in text.splitlines():
-        ind = len(line) - len(line.lstrip())
-        if block is not None:
-            if line.strip() and ind <= block:
-                block = None
-            else:
-                out.append(line)
+    """Extract actual run: scripts from parsed workflow steps, including YAML block scalars."""
+    document = yaml.load(text, Loader=UniqueKeyLoader)
+    jobs = document.get("jobs", {}) if isinstance(document, dict) else {}
+    out = []
+    if isinstance(jobs, dict):
+        for job in jobs.values():
+            if not isinstance(job, dict):
                 continue
-        m = re.match(r"^(\s*)(?:-\s*)?run:\s*(.*)$", line)
-        if m:
-            rest = m.group(2).strip()
-            if rest in ("|", ">", "|-", ">-", "|+", ">+", ""):
-                block = len(m.group(1))
-            else:
-                out.append(line)
+            steps = job.get("steps", [])
+            if isinstance(steps, list):
+                for step in steps:
+                    if isinstance(step, dict) and isinstance(step.get("run"), str):
+                        out.append(step["run"])
     return out
+
+
+def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
+    """Detect direct untrusted interpolation; keep indirect execution paths MANUAL."""
+    try:
+        document = yaml.load(source, Loader=UniqueKeyLoader)
+    except (yaml.YAMLError, TypeError, ValueError) as exc:
+        return "MANUAL", f"{name}: YAML cannot be safely interpreted for script analysis ({type(exc).__name__})"
+    if not isinstance(document, dict) or not isinstance(document.get("jobs"), dict):
+        return "MANUAL", f"{name}: jobs cannot be structurally inspected"
+    direct, uncertain = [], []
+    for job_name, job in document["jobs"].items():
+        if not isinstance(job, dict):
+            uncertain.append(f"{job_name}: job structure is unsupported")
+            continue
+        if "uses" in job:
+            uncertain.append(f"{job_name}: reusable workflow is not recursively inspected")
+        steps = job.get("steps", [])
+        if not isinstance(steps, list):
+            uncertain.append(f"{job_name}: steps are not a list")
+            continue
+        for step in steps:
+            if not isinstance(step, dict):
+                uncertain.append(f"{job_name}: step structure is unsupported")
+                continue
+            if "run" in step and not isinstance(step["run"], str):
+                uncertain.append(f"{job_name}: run value is not a string")
+            if isinstance(step.get("uses"), str) and step["uses"].startswith("./"):
+                uncertain.append(f"{job_name}: local composite action is not recursively analysed")
+    for command in run_lines(source):
+        if INJECT.search(command):
+            direct.append(command.strip()[:100])
+        if DYNAMIC_SHELL.search(command):
+            uncertain.append("dynamic shell execution (eval/exec or shell -c)")
+        if LOCAL_SCRIPT.search(command):
+            uncertain.append("local or remote script invoked without recursive data-flow analysis")
+    if direct:
+        return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
+    if uncertain:
+        return "MANUAL", f"{name}: " + "; ".join(sorted(set(uncertain))[:6])
+    return "PASS", f"{name}: no direct untrusted expressions or unanalysed shell/action paths found"
 
 
 def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:

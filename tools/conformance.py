@@ -694,7 +694,10 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         ok = bool(changelog_text.strip()) and release_ok and known_ok and semver
         put("SC-05", ok, f"impact evidence: {impact_evidence}; changelog: {'yes' if chg else 'no'}; release notes: {'yes' if release_ok else 'no'}; known issues: {'yes' if known_ok else 'no'}; semantic version: {'yes' if semver else 'no'}")
 
-    put("SC-06", bool(first(root, "CONTRIBUTING.md", "CONTRIBUTING")), "CONTRIBUTING found" if first(root, "CONTRIBUTING.md", "CONTRIBUTING") else "no CONTRIBUTING file")
+    contributing = first(root, "CONTRIBUTING.md", "CONTRIBUTING")
+    contributing_words = len(read(contributing).split()) if contributing else 0
+    put("SC-06", contributing_words >= 20,
+        f"{contributing.relative_to(root)} contains {contributing_words} words" if contributing else "no CONTRIBUTING file")
     ci = [n for n, t in wfs if triggers(t) & {"push", "pull_request"}]
     put("SC-07", bool(ci), f"CI on push or pull request: {', '.join(ci) or 'none'}")
 

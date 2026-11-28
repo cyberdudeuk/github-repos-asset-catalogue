@@ -706,10 +706,18 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     ogl = [p for pat in ("*LICEN[CS]E*", "docs/*LICEN[CS]E*") for p in sorted(root.glob(pat)) if p.is_file() and "Open Government Licence" in read(p)]
     mit = bool(lic) and "Permission is hereby granted, free of charge" in read(lic)
     lic_ev = f"MIT: {'yes, ' + lic.name if mit else 'no'}; OGL: {'yes, ' + ogl[0].name if ogl else 'no'}"
+    license_meta = meta.get("license")
+    spdx = license_meta.get("spdx_id") if isinstance(license_meta, dict) else None
     if not visibility_known:
         put("SC-03", False, "repository visibility is not verified; licence applicability cannot be determined", manual=True)
+    elif not published:
+        put("SC-03", True, lic_ev + " (applies once the code is published; D-CONF-04)", na=True)
+    elif not spdx or spdx == "NOASSERTION":
+        put("SC-03", False, f"{lic_ev}; GitHub SPDX licence metadata is not asserted", manual=True)
+    elif spdx not in ("MIT", "OGL-UK-3.0"):
+        put("SC-03", False, f"{lic_ev}; GitHub SPDX licence metadata is {spdx}, not an accepted GDS Way licence")
     else:
-        put("SC-03", mit and bool(ogl), lic_ev if published else lic_ev + " (applies once the code is published; D-CONF-04)", na=not published)
+        put("SC-03", mit and bool(ogl), f"{lic_ev}; GitHub SPDX licence metadata {spdx}")
 
     sec = first(root, "SECURITY.md")
     sec_email = bool(sec) and bool(EMAIL.search(read(sec)))
@@ -1062,7 +1070,7 @@ def self_test() -> int:
         ".well-known/security.txt": "Contact: https://vdp.cabinetoffice.gov.uk/", "docs/adr/0001.md": "x",
         ".pre-commit-config.yaml": "detect-secrets",
     }
-    meta = {"visibility": "public", "default_branch": "main", "branch_protected": True, "has_pages": True, "private_vulnerability_reporting": True,
+    meta = {"visibility": "public", "license": {"spdx_id": "MIT"}, "default_branch": "main", "branch_protected": True, "has_pages": True, "private_vulnerability_reporting": True,
             "commit_summaries": ["Add the conformance checker"] * 10, "third_party_impact": True, "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact.md"}
     breaks = {
         "SC-01": ("README.md", None), "SC-03": ("LICENCE-CONTENT.md", None), "SC-04": ("SECURITY.md", "Use the form"),

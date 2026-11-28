@@ -87,6 +87,10 @@ class DependencyPolicyTests(unittest.TestCase):
         source = '{"packageRules": [{"matchPackageNames": ["*"], "minimumReleaseAge": "3 days"}], "prConcurrentLimit": 10}'
         self.assertEqual(self.assess("renovate.json", source)[1], "MANUAL")
 
+    def test_nested_zero_renovate_override_fails(self):
+        source = '{"minimumReleaseAge": "3 days", "packageRules": [{"matchPackageNames": ["*"], "minimumReleaseAge": "0 days"}], "prConcurrentLimit": 10}'
+        self.assertEqual(self.assess("renovate.json", source)[1], "FAIL")
+
     def test_missing_config_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

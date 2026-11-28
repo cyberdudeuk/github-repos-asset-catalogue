@@ -35,6 +35,7 @@ Requires PyYAML 6.0.3 for conservative YAML parsing. Each check records the defe
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import pathlib
 import re
@@ -872,13 +873,16 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             security_url = str(meta.get("security_txt_url", ""))
             security_sha = str(meta.get("security_txt_sha256", ""))
             expected_urls = {pages_url + "/.well-known/security.txt", pages_url + "/security.txt"} if pages_url else set()
-            verified = (
+            source_sha = hashlib.sha256(st[0].read_bytes()).hexdigest() if st else ""
+            metadata_complete = (
                 meta.get("security_txt_url_verified") is True
                 and pages_url.startswith("https://")
                 and security_url in expected_urls
                 and bool(re.fullmatch(r"[0-9a-f]{64}", security_sha))
             )
-            if verified:
+            if metadata_complete and security_sha != source_sha:
+                put("VD-01", False, f"published security.txt digest differs from {st[0].relative_to(root)}")
+            elif metadata_complete:
                 put("VD-01", True, f"published security.txt independently verified at {security_url} (SHA-256 {security_sha})")
             else:
                 put("VD-01", False, f"{st[0].relative_to(root)} points at vdp.cabinetoffice.gov.uk, but live publication/reachability evidence is incomplete", manual=True)

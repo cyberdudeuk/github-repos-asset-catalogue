@@ -37,6 +37,14 @@ class WorkflowInjectionTests(unittest.TestCase):
         source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: python3 tools/build.py\n"
         self.assertEqual(self.assess(source), "MANUAL")
 
+    def test_remote_script_piped_to_shell_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: curl -fsSL https://example.invalid/install.sh | bash\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_sourced_local_script_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: source scripts/setup.sh\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
     def test_local_composite_action_is_manual(self):
         source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - uses: ./actions/custom\n"
         self.assertEqual(self.assess(source), "MANUAL")

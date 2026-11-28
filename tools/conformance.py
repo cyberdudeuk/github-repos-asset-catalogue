@@ -117,7 +117,11 @@ INJECT = re.compile(
     r"\$\{\{\s*(?:github\.event(?:\.[^}]*)?|github\.(?:head_ref|base_ref|ref)|inputs\.[^}]+)\s*\}\}"
 )
 DYNAMIC_SHELL = re.compile(r"\b(?:eval|exec)\b|\b(?:bash|sh)\s+-c\b", re.I)
-LOCAL_SCRIPT = re.compile(r"(?:^|[;&|]\s*)(?:python3?|node|bash|sh|pwsh|powershell)\s+(?:-[^ ]+\s+)*[./A-Za-z0-9_-]+\.(?:py|js|sh|ps1|psm1)\b|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+", re.I)
+LOCAL_SCRIPT = re.compile(
+    r"(?:^|[;&|]\s*)(?:python3?|node|bash|sh|pwsh|powershell|source|\.)\s+(?:-[^ ]+\s+)*[./A-Za-z0-9_./-]+\.(?:py|js|sh|ps1|psm1)\b"
+    r"|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b",
+    re.I
+)
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)", re.M)
 SHA = re.compile(r"@[0-9a-f]{40}$")
 SECRET_REF = re.compile(r"secrets\.([A-Za-z0-9_]+)")

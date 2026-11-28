@@ -71,6 +71,18 @@ class SC05EvidenceTests(unittest.TestCase):
         (self.root / "CHANGELOG.md").write_text("## Unreleased\n", encoding="utf-8")
         self.assertEqual(self.status(), "FAIL")
 
+    def test_semver_token_outside_a_release_heading_is_not_enough(self):
+        (self.root / "CHANGELOG.md").write_text("This document mentions dependency 1.2.3 but has no release entry.\n", encoding="utf-8")
+        self.assertEqual(self.status(), "FAIL")
+
+    def test_empty_release_notes_are_not_evidence(self):
+        (self.root / "RELEASE_NOTES.md").write_text("  \n", encoding="utf-8")
+        self.assertEqual(self.status(), "FAIL")
+
+    def test_empty_known_issues_record_is_not_evidence(self):
+        (self.root / "KNOWN_ISSUES.md").write_text("  \n", encoding="utf-8")
+        self.assertEqual(self.status(), "FAIL")
+
     def test_metadata_flags_cannot_replace_release_records(self):
         (self.root / "RELEASE_NOTES.md").unlink()
         self.assertEqual(self.status({**self.meta, "release_notes_present": True}), "FAIL")

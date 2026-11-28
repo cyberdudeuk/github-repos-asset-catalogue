@@ -113,8 +113,11 @@ def links_to_vdp(text: str) -> bool:
 
 FIRST_PARTY = ("actions/", "github/", "alphagov/", "docker://")
 RISKY = ("pull_request_target", "workflow_run", "issue_comment", "issues", "discussion_comment", "discussion", "fork", "watch")
-INJECT = re.compile(r"\$\{\{\s*github\.(event\.(issue|pull_request|comment|review|review_comment|discussion|pages|commits|head_commit)[^}]*"
-                    r"(title|body|label|ref|message|name|email|page_name|default_branch)|head_ref)\s*\}\}")
+INJECT = re.compile(
+    r"\$\{\{\s*(?:github\.event(?:\.[^}]*)?|github\.(?:head_ref|base_ref|ref)|inputs\.[^}]+)\s*\}\}"
+)
+DYNAMIC_SHELL = re.compile(r"\b(?:eval|exec)\b|\b(?:bash|sh)\s+-c\b", re.I)
+LOCAL_SCRIPT = re.compile(r"(?:^|[;&|]\s*)(?:python3?|node|bash|sh|pwsh|powershell)\s+(?:-[^ ]+\s+)*[./A-Za-z0-9_-]+\.(?:py|js|sh|ps1|psm1)\b|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+", re.I)
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)", re.M)
 SHA = re.compile(r"@[0-9a-f]{40}$")
 SECRET_REF = re.compile(r"secrets\.([A-Za-z0-9_]+)")
@@ -404,7 +407,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, inj, pats, aws = set(), [], [], [], [], []
+        third_party, unpinned, risky, inj, inj_manual, pats, aws = set(), [], [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         for name, t in wfs:
@@ -425,9 +428,16 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             bad = events & set(RISKY)
             if bad:
                 risky.append(f"{name}: {', '.join(sorted(bad))}")
-            for line in run_lines(t):
+            script_lines = run_lines(t)
+            for line in script_lines:
                 if INJECT.search(line):
-                    inj.append(f"{name}: {line.strip()[:90]}")
+                    inj.append(f"{name}: direct untrusted expression in run: {line.strip()[:90]}")
+                if DYNAMIC_SHELL.search(line):
+                    inj_manual.append(f"{name}: dynamic shell execution needs manual review")
+                if LOCAL_SCRIPT.search(line):
+                    inj_manual.append(f"{name}: local script is invoked but its data flow is not analysed")
+            if re.search(r"^\\s*-?\\s*uses:\\s*['\"]?\\./", t, re.M):
+                inj_manual.append(f"{name}: local composite action is not recursively analysed")
             for s in SECRET_REF.findall(t):
                 if re.search(r"PAT\b|PERSONAL|_PAT_|GH_TOKEN_USER", s, re.I):
                     pats.append(f"{name}: secrets.{s}")
@@ -447,7 +457,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-03", False, "; ".join(trigger_evidence), manual=True)
         else:
             put("GA-03", True, "; ".join(trigger_evidence))
-        put("GA-04", not inj, "no user-controlled fields interpolated into commands" if not inj else f"possible injection: {inj[:3]}")
+        if inj:
+            put("GA-04", False, "; ".join(inj[:4]))
+        elif inj_manual:
+            put("GA-04", False, "; ".join(inj_manual[:4]), manual=True)
+        else:
+            put("GA-04", True, "no direct untrusted expressions or unanalysed shell/action paths found")
         put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")
         put("GA-06", not aws, "no AWS access keys" if not aws else f"AWS access keys: {aws}", na=not aws and not any("aws" in t.lower() for _, t in wfs))
         co = first(root, "CODEOWNERS")

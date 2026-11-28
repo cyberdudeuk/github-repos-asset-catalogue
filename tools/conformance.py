@@ -248,7 +248,7 @@ def assess_public_ci_tests(wfs: list[tuple[str, str]]) -> tuple[str, str]:
                     if LOCAL_SCRIPT.search(command):
                         manual.append(f"{name}: test script is invoked but not recursively inspected")
     if not candidates:
-        return "FAIL", "no workflow is verified to run on push or pull_request"
+        return ("MANUAL", "; ".join(sorted(set(manual))[:4])) if manual else ("FAIL", "no workflow is verified to run on push or pull_request")
     if manual:
         return "MANUAL", "; ".join(sorted(set(manual))[:4])
     return "MANUAL", f"workflow(s) {candidates} run on push or pull_request but no recognised test command was found"

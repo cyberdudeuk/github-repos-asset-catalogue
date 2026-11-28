@@ -105,7 +105,7 @@ URL = re.compile(r"https?://([A-Za-z0-9.-]+)(/[^\s)>\]\"'#?]*)?")
 def links_to_vdp(text: str) -> bool:
     for host, path in URL.findall(text):
         h = host.lower().rstrip(".")
-        if any(h == th and (path or "/").startswith(tp or "/") for th, tp in VDP_TARGETS):
+        if any(h == th and ((path or "/") == (tp or "/") or (path or "/").startswith((tp or "/").rstrip("/") + "/")) for th, tp in VDP_TARGETS):
             return True
     return False
 

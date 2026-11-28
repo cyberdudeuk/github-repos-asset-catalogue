@@ -182,6 +182,19 @@ def workflows(root: pathlib.Path) -> list[tuple[str, str]]:
     return [(p.name, read(p)) for p in sorted(d.glob("*.y*ml"))] if d.is_dir() else []
 
 
+def yaml_strings(value):
+    """Yield active scalar values from parsed YAML; comments are intentionally excluded."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from yaml_strings(key)
+            yield from yaml_strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from yaml_strings(item)
+
+
 class UniqueKeyLoader(yaml.SafeLoader):
     """Safe YAML loader preserving the GitHub Actions 'on' key and rejecting duplicate keys."""
 
@@ -485,7 +498,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, pats, aws = set(), [], [], [], []
+        third_party, unpinned, risky, pats, pat_manual, aws = set(), [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         injection_statuses, injection_evidence = [], []
@@ -510,14 +523,20 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             istatus, ievidence = assess_workflow_injection(name, t)
             injection_statuses.append(istatus)
             injection_evidence.append(ievidence)
-            for secret_match in SECRET_REF.finditer(t):
-                secret_name = secret_match.group(1) or secret_match.group(2)
-                if secret_name.upper() != "GITHUB_TOKEN" and PAT_SECRET.search(secret_name):
-                    pats.append(f"{name}: personal-token-like secret {secret_name}")
-                if re.search(r"AWS_(ACCESS|SECRET)", secret_name, re.I):
-                    aws.append(f"{name}: AWS key-like secret {secret_name}")
-            if PAT_LITERAL.search(t):
-                pats.append(f"{name}: hard-coded GitHub personal-token pattern")
+            try:
+                parsed_workflow = yaml.load(t, Loader=UniqueKeyLoader)
+            except (yaml.YAMLError, TypeError, ValueError):
+                pat_manual.append(f"{name}: YAML cannot be safely parsed for token scanning")
+            else:
+                for value in yaml_strings(parsed_workflow):
+                    for secret_match in SECRET_REF.finditer(value):
+                        secret_name = secret_match.group(1) or secret_match.group(2)
+                        if secret_name.upper() != "GITHUB_TOKEN" and PAT_SECRET.search(secret_name):
+                            pats.append(f"{name}: personal-token-like secret {secret_name}")
+                        if re.search(r"AWS_(ACCESS|SECRET)", secret_name, re.I):
+                            aws.append(f"{name}: AWS key-like secret {secret_name}")
+                    if PAT_LITERAL.search(value):
+                        pats.append(f"{name}: hard-coded GitHub personal-token pattern")
         put("GA-01", not unpinned, "all third-party actions pinned to a SHA" if not unpinned else f"{len(unpinned)} not pinned: {unpinned[:4]}")
         ga02 = "FAIL" if "FAIL" in permission_statuses else "MANUAL" if "MANUAL" in permission_statuses else "PASS"
         if ga02 == "FAIL":
@@ -538,7 +557,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence, strict=True) if s == "MANUAL"), manual=True)
         else:
             put("GA-04", True, "; ".join(injection_evidence))
-        put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")
+        if pats:
+            put("GA-05", False, f"personal access token indicators: {pats[:4]}")
+        elif pat_manual:
+            put("GA-05", False, "; ".join(pat_manual), manual=True)
+        else:
+            put("GA-05", True, "no personal access token references or token literals found in active workflow YAML")
         put("GA-06", not aws, "no AWS access keys" if not aws else f"AWS access keys: {aws}", na=not aws and not any("aws" in t.lower() for _, t in wfs))
         co = first(root, "CODEOWNERS")
         cov = bool(co) and bool(re.search(r"^\s*(\*|/?\.github/|/?\.github/workflows/?)\s+@", read(co), re.M))

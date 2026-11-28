@@ -38,6 +38,23 @@ class SC05EvidenceTests(unittest.TestCase):
     def test_referenced_no_impact_is_not_applicable(self):
         self.assertEqual(self.status({**self.meta, "third_party_impact": False}), "N/A")
 
+    def test_owner_evidence_must_include_a_date(self):
+        meta = {**self.meta, "third_party_impact_evidence": "Owner assessment: docs/impact.md"}
+        self.assertEqual(self.status(meta), "MANUAL")
+
+    def test_owner_evidence_date_must_be_a_real_calendar_date(self):
+        meta = {**self.meta, "third_party_impact_evidence": "Owner assessment 2026-02-30: docs/impact.md"}
+        self.assertEqual(self.status(meta), "MANUAL")
+
+    def test_owner_evidence_must_include_a_reference(self):
+        meta = {**self.meta, "third_party_impact_evidence": "Owner assessment 2026-11-28"}
+        self.assertEqual(self.status(meta), "MANUAL")
+
+    def test_owner_evidence_accepts_a_dated_url(self):
+        meta = {**self.meta, "third_party_impact": False,
+                "third_party_impact_evidence": "Owner assessment 2026-11-28: https://example.invalid/impact"}
+        self.assertEqual(self.status(meta), "N/A")
+
     def test_each_required_record_is_independently_required(self):
         for name in ("CHANGELOG.md", "RELEASE_NOTES.md", "KNOWN_ISSUES.md"):
             with self.subTest(missing=name):

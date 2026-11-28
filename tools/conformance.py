@@ -144,6 +144,19 @@ def first(root: pathlib.Path, *names: str) -> pathlib.Path | None:
     return None
 
 
+def valid_owner_evidence_reference(value: str) -> bool:
+    """Require a real calendar date and a reviewable URL or repository-style path."""
+    date_match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", value)
+    reference_match = re.search(r"(?:https?://[^\s]+|(?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+)", value)
+    if not date_match or not reference_match:
+        return False
+    try:
+        dt.date.fromisoformat(date_match.group(1))
+    except ValueError:
+        return False
+    return True
+
+
 def load_exceptions(root: pathlib.Path) -> dict:
     """docs/compliance/exceptions.yaml: an exception counts only with check, rationale, reviewed and reference."""
     text = read(root / "docs" / "compliance" / "exceptions.yaml")
@@ -440,8 +453,8 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     impact_evidence = str(meta.get("third_party_impact_evidence", "")).strip()
     if not published:
         put("SC-05", True, "applies once the code is published", na=True)
-    elif third not in (True, False) or not impact_evidence:
-        put("SC-05", False, "third-party impact and a dated owner evidence reference are not supplied", manual=True)
+    elif third not in (True, False) or not valid_owner_evidence_reference(impact_evidence):
+        put("SC-05", False, "third-party impact and a valid dated owner evidence URL/path are required", manual=True)
     elif third is False:
         put("SC-05", True, f"owner attests no third-party impact: {impact_evidence}", na=True)
     else:

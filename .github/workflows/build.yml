@@ -22,6 +22,8 @@ jobs:
           npx eslint .
       - name: Independent SC-03 licence metadata regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc03.py" -v
+      - name: Independent GT-02 commit summary regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_gt02.py" -v
       - name: Independent SC-05 conformance regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc05.py" -v
       - name: Independent SC-06 contributing guidance tests

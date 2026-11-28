@@ -50,6 +50,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_visibility.py" -v
       - name: Independent security.txt publication regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_vd01.py" -v
+      - name: Conformance metadata collector shell syntax
+        run: sh -n tools/conformance_meta.sh
       - name: Service design checks
         run: |
           cd build/dama

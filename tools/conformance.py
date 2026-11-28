@@ -460,10 +460,14 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     else:
         # Only repository artefacts are evidence here. Metadata flags and release-tag
         # strings are caller-supplied claims, not independently verified GitHub evidence.
-        semver = bool(re.search(r"\b\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\b", read(chg))) if chg else False
-        release_ok = bool(release_notes)
-        known_ok = bool(known_issues)
-        ok = bool(chg) and release_ok and known_ok and semver
+        changelog_text = read(chg) if chg else ""
+        semver = bool(re.search(
+            r"(?m)^\s*(?:#{1,6}\s*)?\[?v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\]?(?:\s|$)",
+            changelog_text
+        ))
+        release_ok = bool(release_notes) and bool(read(release_notes).strip())
+        known_ok = bool(known_issues) and bool(read(known_issues).strip())
+        ok = bool(changelog_text.strip()) and release_ok and known_ok and semver
         put("SC-05", ok, f"impact evidence: {impact_evidence}; changelog: {'yes' if chg else 'no'}; release notes: {'yes' if release_ok else 'no'}; known issues: {'yes' if known_ok else 'no'}; semantic version: {'yes' if semver else 'no'}")
 
     put("SC-06", bool(first(root, "CONTRIBUTING.md", "CONTRIBUTING")), "CONTRIBUTING found" if first(root, "CONTRIBUTING.md", "CONTRIBUTING") else "no CONTRIBUTING file")

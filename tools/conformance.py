@@ -226,10 +226,11 @@ def parse_dependency_config(path: pathlib.Path):
 
 def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str]:
     if renovate:
+        values = list(nested_config_values(document, "minimumReleaseAge"))
         if "minimumReleaseAge" not in document:
-            nested = list(nested_config_values(document, "minimumReleaseAge"))
-            return ("MANUAL", "Renovate minimumReleaseAge is scoped to package rules; universal coverage is not established") if nested else ("FAIL", "Renovate minimumReleaseAge is not configured")
-        values = [document["minimumReleaseAge"]]
+            return ("MANUAL", "Renovate minimumReleaseAge is scoped to package rules; universal coverage is not established") if values else ("FAIL", "Renovate minimumReleaseAge is not configured")
+        if not values:
+            return "FAIL", "Renovate minimumReleaseAge is not configured"
         for value in values:
             if isinstance(value, (int, float)):
                 if value <= 0:

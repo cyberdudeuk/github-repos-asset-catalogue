@@ -22,7 +22,7 @@ SECURITY_URL=""
 SECURITY_SHA=""
 VERIFIED=false
 if [ -n "$PAGE" ] && command -v curl >/dev/null 2>&1; then
-  BASE=\${PAGE%/}
+  BASE=${PAGE%/}
   for SUFFIX in /.well-known/security.txt /security.txt; do
     if curl --fail --silent --show-error --location --max-time 10 "$BASE$SUFFIX" -o /tmp/cm_security 2>/dev/null; then
       if grep -Eiq 'https?://(vdp\.cabinetoffice\.gov\.uk|www\.gov\.uk/help/report-vulnerability|gov\.uk/help/report-vulnerability)(/|[[:space:]]|$)' /tmp/cm_security; then

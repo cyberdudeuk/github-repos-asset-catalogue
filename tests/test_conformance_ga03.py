@@ -59,6 +59,9 @@ class WorkflowTriggerParsingTests(unittest.TestCase):
     def test_ambiguous_trigger_shape_is_manual(self):
         self.assertEqual(CONFORMANCE.workflow_trigger_events("name: ci\non: 7\njobs: {}\n")[0], "MANUAL")
 
+    def test_unknown_event_name_is_manual(self):
+        self.assertEqual(CONFORMANCE.workflow_trigger_events("name: ci\non: not_a_real_github_event\njobs: {}\n")[0], "MANUAL")
+
 
 if __name__ == "__main__":
     unittest.main()

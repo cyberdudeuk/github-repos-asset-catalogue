@@ -33,6 +33,14 @@ class WorkflowInjectionTests(unittest.TestCase):
         source = "name: ci\non: [workflow_dispatch]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ inputs.title }}\n        run: eval \"$TITLE\"\n"
         self.assertEqual(self.assess(source), "MANUAL")
 
+    def test_unquoted_tainted_env_variable_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: echo $TITLE\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_tainted_env_expression_used_directly_in_run_fails(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: echo ${{ env.TITLE }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
     def test_local_script_invocation_is_manual(self):
         source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: python3 tools/build.py\n"
         self.assertEqual(self.assess(source), "MANUAL")

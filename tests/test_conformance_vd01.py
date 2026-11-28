@@ -1,4 +1,5 @@
 """Independent tests for live security.txt publication evidence."""
+import hashlib
 import importlib.util
 import pathlib
 import tempfile
@@ -30,8 +31,10 @@ class SecurityTxtPublicationTests(unittest.TestCase):
     def test_published_security_txt_with_verified_url_passes(self):
         files = {".well-known/security.txt": "Contact: https://vdp.cabinetoffice.gov.uk/\n"}
         pages = "https://example.invalid"
+        source = files[".well-known/security.txt"].encode("utf-8")
         meta = {"has_pages": True, "pages_url": pages, "security_txt_url_verified": True,
-                "security_txt_url": pages + "/.well-known/security.txt", "security_txt_sha256": "a" * 64}
+                "security_txt_url": pages + "/.well-known/security.txt",
+                "security_txt_sha256": hashlib.sha256(source).hexdigest()}
         self.assertEqual(self.evaluate(files, meta), "PASS")
 
     def test_verification_flag_without_digest_is_manual(self):
@@ -40,6 +43,14 @@ class SecurityTxtPublicationTests(unittest.TestCase):
                 "security_txt_url_verified": True,
                 "security_txt_url": "https://example.invalid/.well-known/security.txt"}
         self.assertEqual(self.evaluate(files, meta), "MANUAL")
+
+    def test_published_digest_mismatch_fails(self):
+        files = {".well-known/security.txt": "Contact: https://vdp.cabinetoffice.gov.uk/\n"}
+        meta = {"has_pages": True, "pages_url": "https://example.invalid",
+                "security_txt_url_verified": True,
+                "security_txt_url": "https://example.invalid/.well-known/security.txt",
+                "security_txt_sha256": "a" * 64}
+        self.assertEqual(self.evaluate(files, meta), "FAIL")
 
     def test_published_site_without_security_txt_fails(self):
         self.assertEqual(self.evaluate({}, {"has_pages": True}), "FAIL")

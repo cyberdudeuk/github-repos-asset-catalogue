@@ -198,6 +198,8 @@ def yaml_strings(value):
 
 def workflow_uses(document: dict) -> tuple[list[str], list[str]]:
     """Extract active job and step uses references from parsed workflow YAML."""
+    if not isinstance(document, dict):
+        return [], ["workflow document is not a mapping"]
     jobs = document.get("jobs")
     if not isinstance(jobs, dict):
         return [], ["jobs mapping is missing or malformed"]

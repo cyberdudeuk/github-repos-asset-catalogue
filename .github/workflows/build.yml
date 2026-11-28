@@ -24,6 +24,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc05.py" -v
       - name: Independent SC-06 contributing guidance tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc06.py" -v
+      - name: Independent SC-07 public CI tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc07.py" -v
       - name: Independent GA-01 action pinning regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga01.py" -v
       - name: Independent SC-04 disclosure route regression tests

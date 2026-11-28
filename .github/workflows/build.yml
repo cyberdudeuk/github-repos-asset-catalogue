@@ -22,6 +22,8 @@ jobs:
           npx eslint .
       - name: Independent SC-05 conformance regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc05.py" -v
+      - name: Independent SC-04 disclosure route regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc04.py" -v
       - name: Service design checks
         run: |
           cd build/dama

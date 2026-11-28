@@ -36,7 +36,7 @@ This page sets out how to show, with evidence anyone can check, that a repositor
      "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact-assessment.md"
    }
    ```
-   Use `false` only where the cited assessment establishes that no third party depends on the repository. If the decision or evidence is missing, SC-05 is MANUAL. Where impact exists, provide a changelog, release notes and a known-issues record (or explicit metadata attestation to those records), plus a semantic version in the changelog or a release tag in metadata. A release tag supplied in metadata must itself be checked against the repository's actual GitHub release before relying on it.
+   Use `false` only where the cited assessment establishes that no third party depends on the repository. If the decision or evidence is missing, SC-05 is MANUAL. Where impact exists, provide repository artefacts: a changelog containing a semantic version, release notes and a known-issues record. Metadata flags or a release-tag string do not replace these artefacts; the checker does not independently verify GitHub releases.
 3. Run `python3 -I tools/conformance.py PATH/TO/REPO --meta meta.json --write`.
 4. Fix each FAIL, or record the decision behind it.
 5. Commit `docs/conformance/` and add the badge to the README:

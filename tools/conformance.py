@@ -531,7 +531,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc, aws_manual = set(), [], [], [], [], [], [], [], []
+        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc, aws_missing_oidc, aws_manual = set(), [], [], [], [], [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         injection_statuses, injection_evidence = [], []
@@ -567,6 +567,8 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                     aws_usage.append(name)
                     if workflow_has_aws_oidc(parsed_workflow):
                         aws_oidc.append(name)
+                    else:
+                        aws_missing_oidc.append(name)
                 for value in values:
                     for secret_match in SECRET_REF.finditer(value):
                         secret_name = secret_match.group(1) or secret_match.group(2)
@@ -610,8 +612,10 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-06", False, "; ".join(aws_manual), manual=True)
         elif not aws_usage:
             put("GA-06", True, "no AWS integration detected", na=True)
+        elif aws_missing_oidc:
+            put("GA-06", False, f"AWS workflows without verified OIDC role assumption: {sorted(set(aws_missing_oidc))}", manual=True)
         elif aws_oidc:
-            put("GA-06", True, f"AWS OIDC role assumption configured in: {sorted(set(aws_oidc))}")
+            put("GA-06", True, f"AWS OIDC role assumption configured in every detected workflow: {sorted(set(aws_oidc))}")
         else:
             put("GA-06", False, f"AWS integration needs OIDC and role-to-assume verification: {sorted(set(aws_usage))}", manual=True)
         co = first(root, "CODEOWNERS")

@@ -888,7 +888,7 @@ def self_test() -> int:
         "README.md": "word " * 60, "LICENSE": "MIT License\nPermission is hereby granted, free of charge, to any person",
         "LICENCE-CONTENT.md": "Open Government Licence v3.0", "SECURITY.md": "Report to security" + "@example.org",
         "CHANGELOG.md": "## 1.0.0", "RELEASE_NOTES.md": "Release 1.0.0", "KNOWN_ISSUES.md": "No known issues", "CONTRIBUTING.md": "x", ".github/workflows/ci.yml": good_wf,
-        ".github/CODEOWNERS": "* @owner", ".github/dependabot.yml": "open-pull-requests-limit: 10\ncooldown: {default-days: 7}",
+        ".github/CODEOWNERS": "* @owner", ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    open-pull-requests-limit: 10\n    cooldown:\n      default-days: 7\n",
         ".well-known/security.txt": "Contact: https://vdp.cabinetoffice.gov.uk/", "docs/adr/0001.md": "x",
         ".pre-commit-config.yaml": "detect-secrets",
     }
@@ -901,7 +901,7 @@ def self_test() -> int:
         "GA-03": (".github/workflows/ci.yml", good_wf.replace("  pull_request:\n", "  pull_request_target:\n")),
         "GA-04": (".github/workflows/ci.yml", good_wf.replace("echo ok", "echo ${{ github.event.pull_request.title }}")),
         "GA-05": (".github/workflows/ci.yml", good_wf.replace("echo ok", "echo ${{ secrets.MY_PAT }}")),
-        "TD-03": (".github/dependabot.yml", "cooldown: {}"), "VD-01": (".well-known/security.txt", None),
+        "TD-03": (".github/dependabot.yml", "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: weekly\n    open-pull-requests-limit: 5\n    cooldown:\n      default-days: 7\n"), "VD-01": (".well-known/security.txt", None),
     }
     fails = []
     with tempfile.TemporaryDirectory() as t:

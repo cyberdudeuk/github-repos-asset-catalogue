@@ -178,7 +178,7 @@ class UniqueKeyLoader(yaml.BaseLoader):
 
 PERMISSION_SCOPES = {
     "actions", "attestations", "checks", "contents", "deployments", "discussions",
-    "id-token", "issues", "packages", "pages", "pull-requests", "repository-projects",
+    "id-token", "issues", "models", "packages", "pages", "pull-requests", "repository-projects",
     "security-events", "statuses"
 }
 
@@ -208,7 +208,7 @@ def assess_workflow_permissions(name: str, source: str, repository_default: str 
         elif "permissions" in document:
             effective, origin = workflow_permissions, "workflow"
         elif repository_default == "read":
-            effective, origin = "read-all", "verified repository default (read)"
+            effective, origin = {"contents": "read", "packages": "read"}, "verified repository default (read)"
         elif repository_default == "write":
             statuses.append("FAIL")
             findings.append(f"{job_name}: verified repository default is write")

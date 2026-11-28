@@ -861,9 +861,16 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     st = [p for p in (root / ".well-known" / "security.txt", root / "security.txt", root / "dist" / ".well-known" / "security.txt", root / "public" / ".well-known" / "security.txt") if p.is_file()]
     if pages is False:
         put("VD-01", True, "no published site", na=True)
+    elif pages is None:
+        put("VD-01", False, "Pages status is not verified; publication cannot be assessed", manual=True)
     else:
         good = any(links_to_vdp(read(p)) for p in st)
-        put("VD-01", good, f"{st[0].relative_to(root)} points at vdp.cabinetoffice.gov.uk" if good else "no security.txt pointing at vdp.cabinetoffice.gov.uk", manual=pages is None and not good)
+        if not good:
+            put("VD-01", False, "no repository security.txt points at vdp.cabinetoffice.gov.uk")
+        elif meta.get("security_txt_url_verified") is True:
+            put("VD-01", True, f"published security.txt independently verified at {meta.get('security_txt_url', 'the recorded URL')}")
+        else:
+            put("VD-01", False, f"{st[0].relative_to(root)} points at vdp.cabinetoffice.gov.uk, but live publication/reachability is unverified", manual=True)
 
     adr = [d for d in (root / "docs" / "adr", root / "docs" / "decisions", root / "adr") if d.is_dir() and any(d.iterdir())]
     put("AD-01", bool(adr), f"{adr[0].relative_to(root)}" if adr else "no decision records folder")

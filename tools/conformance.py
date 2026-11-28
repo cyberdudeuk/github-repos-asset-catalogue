@@ -217,6 +217,10 @@ def parse_dependency_config(path: pathlib.Path):
         return None, "MANUAL", "dependency configuration cannot be parsed"
     if not isinstance(document, dict):
         return None, "MANUAL", "dependency configuration is not a mapping"
+    if path.name != "renovate.json" and (
+        document.get("version") != 2 or not isinstance(document.get("updates"), list) or not document["updates"]
+    ):
+        return None, "MANUAL", "Dependabot configuration must declare version 2 and a non-empty updates list"
     return document, "PASS", "dependency configuration parsed"
 
 
@@ -225,9 +229,18 @@ def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str
         values = list(nested_config_values(document, "minimumReleaseAge"))
         if not values:
             return "FAIL", "Renovate minimumReleaseAge is not configured"
-        valid = [isinstance(v, (int, float)) and v > 0 or isinstance(v, str) and bool(v.strip()) for v in values]
-        if not all(valid):
-            return "MANUAL", "Renovate minimumReleaseAge has unsupported values"
+        for value in values:
+            if isinstance(value, (int, float)):
+                if value <= 0:
+                    return "FAIL", "Renovate minimumReleaseAge must be positive"
+            elif isinstance(value, str):
+                match = re.fullmatch(r"\\s*(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|days?|weeks?)\\s*", value, re.I)
+                if not match:
+                    return "MANUAL", "Renovate minimumReleaseAge has an unsupported duration format"
+                if float(match.group(1)) <= 0:
+                    return "FAIL", "Renovate minimumReleaseAge must be positive"
+            else:
+                return "MANUAL", "Renovate minimumReleaseAge has unsupported values"
         return "PASS", f"Renovate minimumReleaseAge configured in {len(values)} rule(s)"
     updates = document.get("updates")
     if not isinstance(updates, list) or not updates:

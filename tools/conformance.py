@@ -1120,6 +1120,7 @@ def self_test() -> int:
         (root / "SECURITY.md").write_text("Report at https://evil.example/vdp.cabinetoffice.gov.uk or https://vdp.cabinetoffice.gov.uk.evil.example/")
         if evaluate(root, {**meta, "private_vulnerability_reporting": False})["checks"]["SC-04"][0] != "FAIL":
             fails.append("D-CONF-09: a look-alike URL was accepted as the vulnerability disclosure programme")
+        (root / "SECURITY.md").write_text("Report through the [programme](https://www.gov.uk/help/report-vulnerability)")
         (root / "docs" / "compliance" / "exceptions.yaml").write_text("exceptions:\n  - check: SC-04\n    rationale: owner rule\n")
         if evaluate(root, meta)["checks"]["SC-04"][0] != "FAIL":
             fails.append("an exception without review date and reference was accepted")

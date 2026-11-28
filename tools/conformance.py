@@ -367,7 +367,7 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
                         position = command.find(form)
                         while position >= 0:
                             previous = command[position - 1] if position else ""
-                            if previous not in ("\\'", "\\\""):
+                            if previous not in (chr(39), chr(34)):
                                 uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
                                 break
                             position = command.find(form, position + len(form))

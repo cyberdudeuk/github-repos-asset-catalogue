@@ -226,9 +226,10 @@ def parse_dependency_config(path: pathlib.Path):
 
 def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str]:
     if renovate:
-        values = list(nested_config_values(document, "minimumReleaseAge"))
-        if not values:
-            return "FAIL", "Renovate minimumReleaseAge is not configured"
+        if "minimumReleaseAge" not in document:
+            nested = list(nested_config_values(document, "minimumReleaseAge"))
+            return ("MANUAL", "Renovate minimumReleaseAge is scoped to package rules; universal coverage is not established") if nested else ("FAIL", "Renovate minimumReleaseAge is not configured")
+        values = [document["minimumReleaseAge"]]
         for value in values:
             if isinstance(value, (int, float)):
                 if value <= 0:
@@ -241,7 +242,7 @@ def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str
                     return "FAIL", "Renovate minimumReleaseAge must be positive"
             else:
                 return "MANUAL", "Renovate minimumReleaseAge has unsupported values"
-        return "PASS", f"Renovate minimumReleaseAge configured in {len(values)} rule(s)"
+        return "PASS", "Renovate global minimumReleaseAge configured"
     updates = document.get("updates")
     if not isinstance(updates, list) or not updates:
         return "MANUAL", "Dependabot updates list is missing or malformed"
@@ -256,7 +257,8 @@ def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str
             missing.append(index)
             continue
         values = {k: v for k, v in cooldown.items() if k in allowed}
-        if not values or any(not isinstance(v, int) or v < 1 for v in values.values()):
+        covered = "default-days" in values or {"semver-major-days", "semver-minor-days", "semver-patch-days"}.issubset(values)
+        if not covered or any(not isinstance(v, int) or v < 1 for v in values.values()):
             invalid.append(index)
     if invalid:
         return "MANUAL", f"Dependabot cooldown has unsupported values in update entries {invalid}"

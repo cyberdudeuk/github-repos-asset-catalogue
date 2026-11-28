@@ -125,7 +125,9 @@ LOCAL_SCRIPT = re.compile(
 ENV_EXPR = re.compile(r"\$\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)", re.M)
 SHA = re.compile(r"@[0-9a-f]{40}$")
-SECRET_REF = re.compile(r"secrets\.([A-Za-z0-9_]+)")
+SECRET_REF = re.compile(r"secrets(?:\.([A-Za-z0-9_]+)|\[['"]([A-Za-z0-9_]+)['"]\])")
+PAT_SECRET = re.compile(r"(?:PAT|PERSONAL|GH_TOKEN)", re.I)
+PAT_LITERAL = re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
@@ -508,11 +510,14 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             istatus, ievidence = assess_workflow_injection(name, t)
             injection_statuses.append(istatus)
             injection_evidence.append(ievidence)
-            for s in SECRET_REF.findall(t):
-                if re.search(r"PAT\b|PERSONAL|_PAT_|GH_TOKEN_USER", s, re.I):
-                    pats.append(f"{name}: secrets.{s}")
-                if re.search(r"AWS_(ACCESS|SECRET)", s):
-                    aws.append(f"{name}: secrets.{s}")
+            for secret_match in SECRET_REF.finditer(t):
+                secret_name = secret_match.group(1) or secret_match.group(2)
+                if secret_name.upper() != "GITHUB_TOKEN" and PAT_SECRET.search(secret_name):
+                    pats.append(f"{name}: personal-token-like secret {secret_name}")
+                if re.search(r"AWS_(ACCESS|SECRET)", secret_name, re.I):
+                    aws.append(f"{name}: AWS key-like secret {secret_name}")
+            if PAT_LITERAL.search(t):
+                pats.append(f"{name}: hard-coded GitHub personal-token pattern")
         put("GA-01", not unpinned, "all third-party actions pinned to a SHA" if not unpinned else f"{len(unpinned)} not pinned: {unpinned[:4]}")
         ga02 = "FAIL" if "FAIL" in permission_statuses else "MANUAL" if "MANUAL" in permission_statuses else "PASS"
         if ga02 == "FAIL":

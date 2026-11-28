@@ -585,7 +585,7 @@ def verdict(res: dict) -> dict:
     else:
         v = "READY"
     scored = [s for s in must.values() if s != "N/A"]
-    sscored = [s for s in should.values() if s not in ("N/A", "MANUAL")]
+    sscored = [s for s in should.values() if s != "N/A"]
     return {"verdict": v, "must_met": sum(s in ("PASS", "EXCEPTION") for s in scored), "must_total": len(scored),
             "should_met": sum(s == "PASS" for s in sscored), "should_total": len(sscored),
             "failing": fails, "manual": manual, "exceptions": excs}

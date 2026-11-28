@@ -301,28 +301,6 @@ def triggers(text: str) -> set[str]:
     return workflow_trigger_events(text)[1]
 
 
-def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
-    """Detect direct untrusted interpolation; keep indirect execution paths MANUAL."""
-    try:
-        yaml.load(source, Loader=UniqueKeyLoader)
-    except (yaml.YAMLError, TypeError, ValueError) as exc:
-        return "MANUAL", f"{name}: YAML cannot be safely interpreted for script analysis ({type(exc).__name__})"
-    direct, uncertain = [], []
-    for line in run_lines(source):
-        command = re.sub(r"^\\s*(?:-\\s*)?run:\\s*", "", line).strip()
-        if INJECT.search(line):
-            direct.append(command[:100])
-        if DYNAMIC_SHELL.search(command):
-            uncertain.append("dynamic shell execution (eval/exec or shell -c)")
-        if LOCAL_SCRIPT.search(command):
-            uncertain.append("local script invoked without recursive data-flow analysis")
-    if direct:
-        return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
-    if uncertain:
-        return "MANUAL", f"{name}: " + "; ".join(sorted(set(uncertain)))
-    return "PASS", f"{name}: no direct untrusted expressions or unanalysed shell/action paths found"
-
-
 def run_lines(text: str) -> list[str]:
     """Extract actual run: scripts from parsed workflow steps, including YAML block scalars."""
     document = yaml.load(text, Loader=UniqueKeyLoader)
@@ -512,7 +490,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         else:
             put("GA-03", True, "; ".join(trigger_evidence))
         if "FAIL" in injection_statuses:
-            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence) if s == "FAIL"))
+            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence, strict=True) if s == "FAIL"))
         elif "MANUAL" in injection_statuses:
             put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence) if s == "MANUAL"), manual=True)
         else:

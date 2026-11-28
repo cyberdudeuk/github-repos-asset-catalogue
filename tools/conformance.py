@@ -244,23 +244,35 @@ def assess_workflow_permissions(name: str, source: str, repository_default: str 
     return status, "; ".join(findings)
 
 
+def workflow_trigger_events(text: str) -> tuple[str, set[str], str]:
+    """Read event names from YAML, preserving YAML 1.2 'on' semantics and failing closed."""
+    try:
+        document = yaml.load(text, Loader=UniqueKeyLoader)
+    except (yaml.YAMLError, TypeError, ValueError) as exc:
+        return "MANUAL", set(), f"workflow YAML cannot be safely interpreted ({type(exc).__name__})"
+    if not isinstance(document, dict):
+        return "FAIL", set(), "workflow document is not a mapping"
+    if "on" not in document:
+        return "FAIL", set(), "workflow has no 'on' trigger declaration"
+    configured = document["on"]
+    if isinstance(configured, str):
+        events = {configured}
+    elif isinstance(configured, list) and all(isinstance(item, str) for item in configured):
+        events = set(configured)
+    elif isinstance(configured, dict) and all(isinstance(key, str) for key in configured):
+        events = set(configured)
+    else:
+        return "MANUAL", set(), "unsupported or ambiguous 'on' trigger shape"
+    if not events:
+        return "FAIL", set(), "workflow trigger declaration is empty"
+    if any(not re.fullmatch(r"[a-z_]+", event) for event in events):
+        return "MANUAL", events, f"unrecognised event key(s): {sorted(events)}"
+    return "PASS", events, f"events: {', '.join(sorted(events))}"
+
+
 def triggers(text: str) -> set[str]:
-    """Trigger names from the on: key, in flow, list or mapping form."""
-    m = re.search(r"^(?:on|\"on\"|'on'|true):[ \t]*(.*)$", text, re.M)  # [ \t], not \s: \s crossed the newline and hid mapping-form triggers
-    if not m:
-        return set()
-    rest = m.group(1).strip()
-    if rest:
-        return set(re.findall(r"[a-z_]+", rest))
-    out, started = set(), False
-    for line in text[m.end():].splitlines():
-        if line.strip() and not line.startswith((" ", "\t", "-")):
-            break
-        started = started or bool(line.strip())
-        k = re.match(r"^\s{2}(?:-\s*)?([a-z_]+)\s*:?", line)
-        if k and (len(line) - len(line.lstrip())) <= 4:
-            out.add(k.group(1))
-    return out
+    """Compatibility wrapper for consumers that need only parsed event names."""
+    return workflow_trigger_events(text)[1]
 
 
 def run_lines(text: str) -> list[str]:
@@ -375,6 +387,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     else:
         third_party, unpinned, risky, inj, pats, aws = set(), [], [], [], [], []
         permission_statuses, permission_evidence = [], []
+        trigger_statuses, trigger_evidence = [], []
         for name, t in wfs:
             for u in USES.findall(t):
                 if u.startswith("./") or u.startswith(FIRST_PARTY):
@@ -387,7 +400,10 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             )
             permission_statuses.append(pstatus)
             permission_evidence.append(pevidence)
-            bad = triggers(t) & set(RISKY)
+            trigger_status, events, trigger_detail = workflow_trigger_events(t)
+            trigger_statuses.append(trigger_status)
+            trigger_evidence.append(f"{name}: {trigger_detail}")
+            bad = events & set(RISKY)
             if bad:
                 risky.append(f"{name}: {', '.join(sorted(bad))}")
             for line in run_lines(t):
@@ -406,7 +422,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-02", False, "; ".join(permission_evidence), manual=True)
         else:
             put("GA-02", True, "; ".join(permission_evidence))
-        put("GA-03", not risky, "no risky triggers" if not risky else f"risky triggers need a recorded security review: {risky}")
+        if risky or "FAIL" in trigger_statuses:
+            put("GA-03", False, "; ".join(risky or trigger_evidence))
+        elif "MANUAL" in trigger_statuses:
+            put("GA-03", False, "; ".join(trigger_evidence), manual=True)
+        else:
+            put("GA-03", True, "; ".join(trigger_evidence))
         put("GA-04", not inj, "no user-controlled fields interpolated into commands" if not inj else f"possible injection: {inj[:3]}")
         put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")
         put("GA-06", not aws, "no AWS access keys" if not aws else f"AWS access keys: {aws}", na=not aws and not any("aws" in t.lower() for _, t in wfs))

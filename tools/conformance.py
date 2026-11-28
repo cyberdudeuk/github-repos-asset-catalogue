@@ -196,6 +196,37 @@ def yaml_strings(value):
             yield from yaml_strings(item)
 
 
+def workflow_uses(document: dict) -> tuple[list[str], list[str]]:
+    """Extract active job and step uses references from parsed workflow YAML."""
+    jobs = document.get("jobs")
+    if not isinstance(jobs, dict):
+        return [], ["jobs mapping is missing or malformed"]
+    found, manual = [], []
+    for job_name, job in jobs.items():
+        if not isinstance(job, dict):
+            manual.append(f"{job_name}: job structure is unsupported")
+            continue
+        if "uses" in job:
+            if isinstance(job["uses"], str):
+                found.append(job["uses"])
+            else:
+                manual.append(f"{job_name}: reusable workflow uses value is not a string")
+        steps = job.get("steps", [])
+        if not isinstance(steps, list):
+            manual.append(f"{job_name}: steps are not a list")
+            continue
+        for step in steps:
+            if not isinstance(step, dict):
+                manual.append(f"{job_name}: step structure is unsupported")
+                continue
+            if "uses" in step:
+                if isinstance(step["uses"], str):
+                    found.append(step["uses"])
+                else:
+                    manual.append(f"{job_name}: action uses value is not a string")
+    return found, manual
+
+
 def nested_config_values(value, key: str):
     if isinstance(value, dict):
         if key in value:
@@ -673,17 +704,24 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc, aws_missing_oidc, aws_manual = set(), [], [], [], [], [], [], [], [], []
+        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc, aws_missing_oidc, aws_manual, uses_manual = set(), [], [], [], [], [], [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         injection_statuses, injection_evidence = [], []
         for name, t in wfs:
-            for u in USES.findall(t):
-                if u.startswith("./") or u.startswith(FIRST_PARTY):
-                    continue
-                third_party.add(u.split("@")[0])
-                if not SHA.search(u):
-                    unpinned.append(f"{name}: {u}")
+            try:
+                uses_document = yaml.load(t, Loader=UniqueKeyLoader)
+            except (yaml.YAMLError, TypeError, ValueError):
+                uses_manual.append(f"{name}: YAML cannot be safely parsed for action pinning")
+            else:
+                use_values, use_errors = workflow_uses(uses_document)
+                uses_manual.extend(f"{name}: {error}" for error in use_errors)
+                for use_value in use_values:
+                    if use_value.startswith("./") or use_value.startswith(FIRST_PARTY):
+                        continue
+                    third_party.add(use_value.split("@")[0])
+                    if not SHA.search(use_value):
+                        unpinned.append(f"{name}: {use_value}")
             pstatus, pevidence = assess_workflow_permissions(
                 name, t, meta.get("default_workflow_permissions")
             )
@@ -722,7 +760,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                         pats.append(f"{name}: hard-coded GitHub personal-token pattern")
                     if AWS_KEY_LITERAL.search(value):
                         aws_keys.append(f"{name}: hard-coded AWS access-key identifier")
-        put("GA-01", not unpinned, "all third-party actions pinned to a SHA" if not unpinned else f"{len(unpinned)} not pinned: {unpinned[:4]}")
+        if unpinned:
+            put("GA-01", False, f"{len(unpinned)} third-party actions not pinned: {unpinned[:4]}")
+        elif uses_manual:
+            put("GA-01", False, "; ".join(uses_manual[:4]), manual=True)
+        else:
+            put("GA-01", True, "all active third-party action and reusable-workflow references are SHA-pinned")
         ga02 = "FAIL" if "FAIL" in permission_statuses else "MANUAL" if "MANUAL" in permission_statuses else "PASS"
         if ga02 == "FAIL":
             put("GA-02", False, "; ".join(permission_evidence))

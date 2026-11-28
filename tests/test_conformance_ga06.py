@@ -84,6 +84,28 @@ jobs:
 """
         self.assertEqual(self.status(source), "MANUAL")
 
+    def test_every_aws_workflow_needs_oidc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            folder = root / ".github" / "workflows"
+            folder.mkdir(parents=True)
+            good = """name: deploy
+on: [push]
+permissions:
+  id-token: write
+jobs:
+  deploy:
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/deploy
+      - run: aws s3 ls
+"""
+            bad = "name: other\non: [push]\njobs:\n  deploy:\n    steps:\n      - run: aws s3 ls\n"
+            (folder / "good.yml").write_text(good, encoding="utf-8")
+            (folder / "bad.yml").write_text(bad, encoding="utf-8")
+            self.assertEqual(CONFORMANCE.evaluate(root, {"visibility": "public"})["checks"]["GA-06"][0], "MANUAL")
+
 
 if __name__ == "__main__":
     unittest.main()

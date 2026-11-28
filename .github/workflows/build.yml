@@ -40,6 +40,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga06.py" -v
       - name: Independent GA-07 CODEOWNERS regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga07.py" -v
+      - name: Independent dependency policy regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_td.py" -v
       - name: Service design checks
         run: |
           cd build/dama

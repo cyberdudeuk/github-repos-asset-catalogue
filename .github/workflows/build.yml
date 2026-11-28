@@ -26,6 +26,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga01.py" -v
       - name: Independent SC-04 disclosure route regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_sc04.py" -v
+      - name: Independent SC-04 private route regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc04_routes.py" -v
       - name: Independent GA-02 effective permissions regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga02.py" -v
       - name: Independent GA-03 YAML trigger regression tests

@@ -1105,12 +1105,13 @@ def self_test() -> int:
             fails.append("SC-05 accepted a no-impact assertion without its evidence reference")
         if evaluate(root, {**meta, "third_party_impact": False, "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact.md"})["checks"]["SC-05"][0] != "N/A":
             fails.append("SC-05 did not honour a referenced owner no-impact assessment")
-        build({"SECURITY.md": "Use the form"})
+        build({"SECURITY.md": "Report at https://vdp.cabinetoffice.gov.uk/"})
         (root / "docs" / "compliance").mkdir(parents=True, exist_ok=True)
         (root / "docs" / "compliance" / "exceptions.yaml").write_text("exceptions:\n  - check: SC-04\n    rationale: owner rule\n    reviewed: 2026-11-27\n    reference: docs/x.md\n")
         r = evaluate(root, {**meta, "private_vulnerability_reporting": False})
         if r["checks"]["SC-04"][0] != "EXCEPTION" or r["verdict"]["verdict"] != "READY WITH EXCEPTIONS":
             fails.append(f"recorded exception not honoured: {r['checks']['SC-04'][0]} {r['verdict']['verdict']}")
+        (root / "SECURITY.md").write_text("Use the form")
         if evaluate(root, {**meta, "private_vulnerability_reporting": False})["checks"]["SC-04"][0] != "FAIL":
             fails.append("D-CONF-06: 'no email' exception accepted with no working private route")
         (root / "SECURITY.md").write_text("Report through the [programme](https://www.gov.uk/help/report-vulnerability)")

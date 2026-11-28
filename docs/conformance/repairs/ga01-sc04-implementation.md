@@ -4,7 +4,7 @@
 
 - Workflow YAML is parsed before action references are assessed; comments no longer create false action findings.
 - Both step-level actions and job-level reusable workflows are checked.
-- Local actions and the documented first-party namespaces remain exempt; third-party actions and reusable workflows require a full 40-character commit SHA.
+- Local actions and GitHub-maintained actions under actions/ or github/ remain exempt. GOV.UK organisation actions are not assumed first-party. Other third-party actions and reusable workflows require a full 40-character commit SHA; Docker actions require an immutable sha256 digest.
 - Malformed or empty workflow YAML is MANUAL, not PASS.
 - Independent tests cover pinned/unpinned actions, comments, first-party and local actions, reusable workflows and malformed/empty YAML.
 

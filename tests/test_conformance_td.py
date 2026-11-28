@@ -27,6 +27,7 @@ updates:
     cooldown:
       semver-major-days: 30
       semver-minor-days: 7
+      semver-patch-days: 3
 """
 
 

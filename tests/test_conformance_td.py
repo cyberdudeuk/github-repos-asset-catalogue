@@ -68,6 +68,10 @@ class DependencyPolicyTests(unittest.TestCase):
         source = VALID_DEPENDABOT.replace("    open-pull-requests-limit: 10\n", "")
         self.assertEqual(self.assess("dependabot.yml", source)[2], "FAIL")
 
+    def test_missing_required_dependabot_update_fields_is_manual(self):
+        source = "version: 2\nupdates:\n  - open-pull-requests-limit: 10\n    cooldown: {default-days: 7}\n"
+        self.assertEqual(self.assess("dependabot.yml", source), ("MANUAL", "MANUAL", "MANUAL"))
+
     def test_malformed_yaml_is_manual(self):
         self.assertEqual(self.assess("dependabot.yml", "version: [\n"), ("MANUAL", "MANUAL", "MANUAL"))
 

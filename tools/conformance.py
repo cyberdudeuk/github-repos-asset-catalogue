@@ -363,9 +363,14 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
                 if LOCAL_SCRIPT.search(command):
                     uncertain.append(f"{job_name}: local or remote script invoked without recursive data-flow analysis")
                 for var in step_tainted:
-                    unquoted = re.compile(r"(?<![\"'])\$(?:\\{" + re.escape(var) + r"\\}|" + re.escape(var) + r"\\b)")
-                    if unquoted.search(command):
-                        uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
+                    for form in ("$" + var, "${" + var + "}"):
+                        position = command.find(form)
+                        while position >= 0:
+                            previous = command[position - 1] if position else ""
+                            if previous not in ("\\'", "\\\""):
+                                uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
+                                break
+                            position = command.find(form, position + len(form))
             if isinstance(step.get("uses"), str) and step["uses"].startswith("./"):
                 uncertain.append(f"{job_name}: local composite action is not recursively analysed")
     if direct:

@@ -508,7 +508,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         if "FAIL" in injection_statuses:
             put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence, strict=True) if s == "FAIL"))
         elif "MANUAL" in injection_statuses:
-            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence) if s == "MANUAL"), manual=True)
+            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence, strict=True) if s == "MANUAL"), manual=True)
         else:
             put("GA-04", True, "; ".join(injection_evidence))
         put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")

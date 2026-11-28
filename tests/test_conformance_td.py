@@ -49,7 +49,7 @@ class DependencyPolicyTests(unittest.TestCase):
         self.assertEqual(self.assess("dependabot.yml", source)[1], "FAIL")
 
     def test_every_update_entry_needs_cooldown(self):
-        source = VALID_DEPENDABOT.replace("    cooldown:\n      semver-major-days: 30\n      semver-minor-days: 7\n", "")
+        source = VALID_DEPENDABOT.replace("    cooldown:\n      semver-major-days: 30\n      semver-minor-days: 7\n      semver-patch-days: 3\n", "")
         self.assertEqual(self.assess("dependabot.yml", source)[1], "FAIL")
 
     def test_invalid_cooldown_values_are_manual(self):

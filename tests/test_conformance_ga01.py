@@ -52,6 +52,9 @@ class ActionPinningTests(unittest.TestCase):
     def test_malformed_workflow_yaml_is_manual(self):
         self.assertEqual(self.status("name: ci\non: [\njobs: {}\n"), "MANUAL")
 
+    def test_empty_workflow_yaml_is_manual(self):
+        self.assertEqual(self.status(""), "MANUAL")
+
 
 if __name__ == "__main__":
     unittest.main()

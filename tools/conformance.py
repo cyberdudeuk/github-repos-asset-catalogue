@@ -723,7 +723,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     elif published and not route:  # D-CONF-06: an exception for 'no email' holds only if another private route works
         res["SC-04"] = ("FAIL", sec_ev + (" (GitHub private vulnerability reporting is off)" if pvr is False else ""))
     else:
-        put("SC-04", route, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
+        put("SC-04", sec_email, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
 
     chg = first(root, "CHANGELOG.md", "CHANGELOG", "CHANGES.md", "HISTORY.md")
     release_notes = first(root, "RELEASE_NOTES.md", "RELEASENOTES.md", "docs/RELEASE_NOTES.md")
@@ -1089,7 +1089,8 @@ def self_test() -> int:
             fails.append(f"clean fixture is not READY: {base['verdict']} {[(c, s) for c, (s, _) in base['checks'].items() if s not in ('PASS', 'N/A')]}")
         for cid, (path, content) in breaks.items():
             build({path: content})
-            s = evaluate(root, meta)["checks"][cid][0]
+            check_meta = {**meta, "private_vulnerability_reporting": False} if cid == "SC-04" else meta
+            s = evaluate(root, check_meta)["checks"][cid][0]
             expected = "MANUAL" if cid == "GA-02" else "FAIL"
             if s != expected:
                 fails.append(f"{cid} not caught when broken (expected {expected}, got {s})")
@@ -1107,7 +1108,7 @@ def self_test() -> int:
         build({"SECURITY.md": "Use the form"})
         (root / "docs" / "compliance").mkdir(parents=True, exist_ok=True)
         (root / "docs" / "compliance" / "exceptions.yaml").write_text("exceptions:\n  - check: SC-04\n    rationale: owner rule\n    reviewed: 2026-11-27\n    reference: docs/x.md\n")
-        r = evaluate(root, meta)
+        r = evaluate(root, {**meta, "private_vulnerability_reporting": False})
         if r["checks"]["SC-04"][0] != "EXCEPTION" or r["verdict"]["verdict"] != "READY WITH EXCEPTIONS":
             fails.append(f"recorded exception not honoured: {r['checks']['SC-04'][0]} {r['verdict']['verdict']}")
         if evaluate(root, {**meta, "private_vulnerability_reporting": False})["checks"]["SC-04"][0] != "FAIL":

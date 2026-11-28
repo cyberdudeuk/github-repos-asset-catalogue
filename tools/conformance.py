@@ -198,14 +198,14 @@ def yaml_strings(value):
 
 
 TEST_COMMAND = re.compile(
-    r"(?im)(?:^|[;&|]\\s*)(?:"
-    r"python(?:3)?\\s+-m\\s+(?:pytest|unittest)|uv\\s+run\\s+(?:pytest|unittest)|"
-    r"poetry\\s+run\\s+pytest|pipenv\\s+run\\s+pytest|pytest|"
-    r"npm\\s+(?:run\\s+)?test|pnpm\\s+(?:run\\s+)?test|yarn\\s+test|"
-    r"go\\s+test|cargo\\s+test|mvn\\s+test|gradle\\s+test|dotnet\\s+test|"
-    r"tox|nox|make\\s+test|ctest|phpunit|rspec|jest|vitest|playwright\\s+test|"
-    r"cypress\\s+run|bundle\\s+exec\\s+(?:rspec|rake\\s+test)|rake\\s+test"
-    r")\\b"
+    r"(?im)(?:^|[;&|]\s*)(?:"
+    r"python(?:3)?\s+-m\s+(?:pytest|unittest)|uv\s+run\s+(?:pytest|unittest)|"
+    r"poetry\s+run\s+pytest|pipenv\s+run\s+pytest|pytest|"
+    r"npm\s+(?:run\s+)?test|pnpm\s+(?:run\s+)?test|yarn\s+test|"
+    r"go\s+test|cargo\s+test|mvn\s+test|gradle\s+test|dotnet\s+test|"
+    r"tox|nox|make\s+test|ctest|phpunit|rspec|jest|vitest|playwright\s+test|"
+    r"cypress\s+run|bundle\s+exec\s+(?:rspec|rake\s+test)|rake\s+test"
+    r")\b"
 )
 
 

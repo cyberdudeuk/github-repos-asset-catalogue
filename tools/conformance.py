@@ -249,6 +249,19 @@ def assess_workflow_permissions(name: str, source: str, repository_default: str 
     return status, "; ".join(findings)
 
 
+KNOWN_EVENTS = {
+    "branch_protection_rule", "check_run", "check_suite", "code_scanning_alert",
+    "commit_comment", "create", "delete", "dependabot_alert", "deployment",
+    "deployment_protection_rule", "deployment_status", "discussion", "discussion_comment",
+    "fork", "gollum", "issue_comment", "issues", "label", "merge_group", "milestone",
+    "page_build", "public", "pull_request", "pull_request_review",
+    "pull_request_review_comment", "pull_request_target", "push", "registry_package",
+    "release", "repository_dispatch", "repository_vulnerability_alert",
+    "secret_scanning_alert", "secret_scanning_scan", "security_advisory", "status",
+    "watch", "workflow_call", "workflow_dispatch", "workflow_run"
+}
+
+
 def workflow_trigger_events(text: str) -> tuple[str, set[str], str]:
     """Read event names from YAML, preserving YAML 1.2 'on' semantics and failing closed."""
     try:
@@ -270,8 +283,9 @@ def workflow_trigger_events(text: str) -> tuple[str, set[str], str]:
         return "MANUAL", set(), "unsupported or ambiguous 'on' trigger shape"
     if not events:
         return "FAIL", set(), "workflow trigger declaration is empty"
-    if any(not re.fullmatch(r"[a-z_]+", event) for event in events):
-        return "MANUAL", events, f"unrecognised event key(s): {sorted(events)}"
+    unknown = events - KNOWN_EVENTS
+    if unknown:
+        return "MANUAL", events, f"unrecognised event key(s): {sorted(unknown)}"
     return "PASS", events, f"events: {', '.join(sorted(events))}"
 
 

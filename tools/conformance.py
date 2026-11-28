@@ -159,8 +159,13 @@ def workflows(root: pathlib.Path) -> list[tuple[str, str]]:
     return [(p.name, read(p)) for p in sorted(d.glob("*.y*ml"))] if d.is_dir() else []
 
 
-class UniqueKeyLoader(yaml.BaseLoader):
-    """YAML loader that preserves the GitHub Actions 'on' key and rejects duplicate keys."""
+class UniqueKeyLoader(yaml.SafeLoader):
+    """Safe YAML loader preserving the GitHub Actions 'on' key and rejecting duplicate keys."""
+
+    yaml_implicit_resolvers = {
+        first: [(tag, regexp) for tag, regexp in resolvers if tag != "tag:yaml.org,2002:bool"]
+        for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+    }
 
     def construct_mapping(self, node, deep=False):
         self.flatten_mapping(node)

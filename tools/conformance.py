@@ -195,6 +195,38 @@ def yaml_strings(value):
             yield from yaml_strings(item)
 
 
+def workflow_has_aws_oidc(document: dict) -> bool:
+    """Require id-token: write and a configured AWS credentials action with role-to-assume."""
+    workflow_permissions = document.get("permissions", {})
+    jobs = document.get("jobs", {})
+    if not isinstance(jobs, dict):
+        return False
+    for job in jobs.values():
+        if not isinstance(job, dict):
+            continue
+        permissions = job.get("permissions", workflow_permissions)
+        if permissions == "write-all":
+            id_token_write = True
+        elif isinstance(permissions, dict):
+            id_token_write = permissions.get("id-token") == "write"
+        else:
+            id_token_write = False
+        if not id_token_write:
+            continue
+        steps = job.get("steps", [])
+        if not isinstance(steps, list):
+            continue
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            uses = step.get("uses", "")
+            with_values = step.get("with", {})
+            if (isinstance(uses, str) and uses.startswith("aws-actions/configure-aws-credentials@")
+                    and isinstance(with_values, dict) and with_values.get("role-to-assume")):
+                return True
+    return False
+
+
 class UniqueKeyLoader(yaml.SafeLoader):
     """Safe YAML loader preserving the GitHub Actions 'on' key and rejecting duplicate keys."""
 
@@ -498,7 +530,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, pats, pat_manual, aws = set(), [], [], [], [], []
+        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc = set(), [], [], [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         injection_statuses, injection_evidence = [], []
@@ -528,15 +560,22 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             except (yaml.YAMLError, TypeError, ValueError):
                 pat_manual.append(f"{name}: YAML cannot be safely parsed for token scanning")
             else:
-                for value in yaml_strings(parsed_workflow):
+                values = list(yaml_strings(parsed_workflow))
+                if any("aws" in value.lower() for value in values):
+                    aws_usage.append(name)
+                    if workflow_has_aws_oidc(parsed_workflow):
+                        aws_oidc.append(name)
+                for value in values:
                     for secret_match in SECRET_REF.finditer(value):
                         secret_name = secret_match.group(1) or secret_match.group(2)
                         if secret_name.upper() != "GITHUB_TOKEN" and PAT_SECRET.search(secret_name):
                             pats.append(f"{name}: personal-token-like secret {secret_name}")
                         if re.search(r"AWS_(ACCESS|SECRET)", secret_name, re.I):
-                            aws.append(f"{name}: AWS key-like secret {secret_name}")
+                            aws_keys.append(f"{name}: AWS key-like secret {secret_name}")
                     if PAT_LITERAL.search(value):
                         pats.append(f"{name}: hard-coded GitHub personal-token pattern")
+                    if AWS_KEY_LITERAL.search(value):
+                        aws_keys.append(f"{name}: hard-coded AWS access-key identifier")
         put("GA-01", not unpinned, "all third-party actions pinned to a SHA" if not unpinned else f"{len(unpinned)} not pinned: {unpinned[:4]}")
         ga02 = "FAIL" if "FAIL" in permission_statuses else "MANUAL" if "MANUAL" in permission_statuses else "PASS"
         if ga02 == "FAIL":
@@ -563,7 +602,14 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-05", False, "; ".join(pat_manual), manual=True)
         else:
             put("GA-05", True, "no personal access token references or token literals found in active workflow YAML")
-        put("GA-06", not aws, "no AWS access keys" if not aws else f"AWS access keys: {aws}", na=not aws and not any("aws" in t.lower() for _, t in wfs))
+        if not aws_usage:
+            put("GA-06", True, "no AWS integration detected", na=True)
+        elif aws_keys:
+            put("GA-06", False, f"AWS long-lived key indicators: {aws_keys[:4]}")
+        elif aws_oidc:
+            put("GA-06", True, f"AWS OIDC role assumption configured in: {sorted(set(aws_oidc))}")
+        else:
+            put("GA-06", False, f"AWS integration needs OIDC and role-to-assume verification: {sorted(set(aws_usage))}", manual=True)
         co = first(root, "CODEOWNERS")
         cov = bool(co) and bool(re.search(r"^\s*(\*|/?\.github/|/?\.github/workflows/?)\s+@", read(co), re.M))
         put("GA-07", cov, f"{co.relative_to(root)} covers workflows" if cov else "CODEOWNERS missing or does not cover .github/workflows")

@@ -16,9 +16,9 @@ Current analysis is regex-based and inspects extracted `run:` lines/blocks. It c
 - Expanded direct untrusted-expression detection to all github.event payload fields, github.ref/head_ref/base_ref and workflow inputs when interpolated directly into run commands.
 - Parses workflow YAML structurally to extract actual step run scripts, including block scalars with trailing comments.
 - Added MANUAL outcomes for dynamic shell execution (eval/exec or shell -c), local/remote script invocation without recursive analysis, local composite actions and called reusable workflows that are not recursively inspected.
-- Kept safe transfer through env followed by ordinary quoted data use as PASS; it is not treated as shell interpolation merely because the env assignment contains an expression.
+- Tracks workflow-, job- and step-level env values sourced from untrusted event/input expressions. Direct env-context interpolation into run fails; unquoted tainted-variable use is MANUAL; ordinary quoted data use remains PASS.
 - Malformed YAML is MANUAL for this assessment.
-- Added independent regression tests for direct event data, workflow inputs, branch refs, safe env transfer, eval, local scripts, sourced scripts, remote scripts piped to a shell, local composite actions, external reusable workflows, block-scalar comments, benign commands and malformed YAML.
+- Added independent regression tests for direct event data, workflow inputs, branch refs, safe env transfer, eval, local scripts, sourced scripts, remote scripts piped to a shell, local composite actions, external reusable workflows, block-scalar comments, tainted env flows, quoted/unquoted expansions, benign commands and malformed YAML.
 
 ## Limits still requiring review
 

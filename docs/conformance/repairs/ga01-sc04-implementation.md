@@ -10,8 +10,8 @@
 
 ## SC-04 — security disclosure routes
 
-- A public repository passes when it provides a security contact email or a verified alternative route: GitHub private vulnerability reporting or the Cabinet Office VDP route.
-- A repository with no email and no alternative private route fails.
+- A public repository passes the MUST only when it provides a security contact email.
+- GitHub private vulnerability reporting or the Cabinet Office VDP route does not replace the email requirement; it can support a recorded SC-04 exception. Without an email or a working private route, the check fails even if an exception is recorded.
 - Private/internal repositories receive N/A; unknown visibility remains MANUAL.
 - Independent route tests cover email, GitHub private reporting, Cabinet Office VDP, no-route failure and private-repository N/A.
 

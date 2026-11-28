@@ -867,10 +867,21 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         good = any(links_to_vdp(read(p)) for p in st)
         if not good:
             put("VD-01", False, "no repository security.txt points at vdp.cabinetoffice.gov.uk")
-        elif meta.get("security_txt_url_verified") is True:
-            put("VD-01", True, f"published security.txt independently verified at {meta.get('security_txt_url', 'the recorded URL')}")
         else:
-            put("VD-01", False, f"{st[0].relative_to(root)} points at vdp.cabinetoffice.gov.uk, but live publication/reachability is unverified", manual=True)
+            pages_url = str(meta.get("pages_url", "")).rstrip("/")
+            security_url = str(meta.get("security_txt_url", ""))
+            security_sha = str(meta.get("security_txt_sha256", ""))
+            expected_urls = {pages_url + "/.well-known/security.txt", pages_url + "/security.txt"} if pages_url else set()
+            verified = (
+                meta.get("security_txt_url_verified") is True
+                and pages_url.startswith("https://")
+                and security_url in expected_urls
+                and bool(re.fullmatch(r"[0-9a-f]{64}", security_sha))
+            )
+            if verified:
+                put("VD-01", True, f"published security.txt independently verified at {security_url} (SHA-256 {security_sha})")
+            else:
+                put("VD-01", False, f"{st[0].relative_to(root)} points at vdp.cabinetoffice.gov.uk, but live publication/reachability evidence is incomplete", manual=True)
 
     adr = [d for d in (root / "docs" / "adr", root / "docs" / "decisions", root / "adr") if d.is_dir() and any(d.iterdir())]
     put("AD-01", bool(adr), f"{adr[0].relative_to(root)}" if adr else "no decision records folder")

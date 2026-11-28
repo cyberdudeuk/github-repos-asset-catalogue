@@ -297,6 +297,30 @@ def triggers(text: str) -> set[str]:
     return workflow_trigger_events(text)[1]
 
 
+def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
+    """Detect direct untrusted interpolation; keep indirect execution paths MANUAL."""
+    try:
+        yaml.load(source, Loader=UniqueKeyLoader)
+    except (yaml.YAMLError, TypeError, ValueError) as exc:
+        return "MANUAL", f"{name}: YAML cannot be safely interpreted for script analysis ({type(exc).__name__})"
+    direct, uncertain = [], []
+    for line in run_lines(source):
+        command = re.sub(r"^\\s*(?:-\\s*)?run:\\s*", "", line).strip()
+        if INJECT.search(line):
+            direct.append(command[:100])
+        if DYNAMIC_SHELL.search(command):
+            uncertain.append("dynamic shell execution (eval/exec or shell -c)")
+        if LOCAL_SCRIPT.search(command):
+            uncertain.append("local script invoked without recursive data-flow analysis")
+    if re.search(r"^\\s*-?\\s*uses:\\s*['\\"]?\\./", source, re.M):
+        uncertain.append("local composite action invoked without recursive analysis")
+    if direct:
+        return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
+    if uncertain:
+        return "MANUAL", f"{name}: " + "; ".join(sorted(set(uncertain)))
+    return "PASS", f"{name}: no direct untrusted expressions or unanalysed shell/action paths found"
+
+
 def run_lines(text: str) -> list[str]:
     """Lines that the runner executes as a script: a run: value and its indented block.
 
@@ -407,9 +431,10 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, inj, inj_manual, pats, aws = set(), [], [], [], [], [], []
+        third_party, unpinned, risky, pats, aws = set(), [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
+        injection_statuses, injection_evidence = [], []
         for name, t in wfs:
             for u in USES.findall(t):
                 if u.startswith("./") or u.startswith(FIRST_PARTY):
@@ -428,16 +453,9 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             bad = events & set(RISKY)
             if bad:
                 risky.append(f"{name}: {', '.join(sorted(bad))}")
-            script_lines = run_lines(t)
-            for line in script_lines:
-                if INJECT.search(line):
-                    inj.append(f"{name}: direct untrusted expression in run: {line.strip()[:90]}")
-                if DYNAMIC_SHELL.search(line):
-                    inj_manual.append(f"{name}: dynamic shell execution needs manual review")
-                if LOCAL_SCRIPT.search(line):
-                    inj_manual.append(f"{name}: local script is invoked but its data flow is not analysed")
-            if re.search(r"^\\s*-?\\s*uses:\\s*['\"]?\\./", t, re.M):
-                inj_manual.append(f"{name}: local composite action is not recursively analysed")
+            istatus, ievidence = assess_workflow_injection(name, t)
+            injection_statuses.append(istatus)
+            injection_evidence.append(ievidence)
             for s in SECRET_REF.findall(t):
                 if re.search(r"PAT\b|PERSONAL|_PAT_|GH_TOKEN_USER", s, re.I):
                     pats.append(f"{name}: secrets.{s}")
@@ -457,12 +475,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-03", False, "; ".join(trigger_evidence), manual=True)
         else:
             put("GA-03", True, "; ".join(trigger_evidence))
-        if inj:
-            put("GA-04", False, "; ".join(inj[:4]))
-        elif inj_manual:
-            put("GA-04", False, "; ".join(inj_manual[:4]), manual=True)
+        if "FAIL" in injection_statuses:
+            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence) if s == "FAIL"))
+        elif "MANUAL" in injection_statuses:
+            put("GA-04", False, "; ".join(e for s, e in zip(injection_statuses, injection_evidence) if s == "MANUAL"), manual=True)
         else:
-            put("GA-04", True, "no direct untrusted expressions or unanalysed shell/action paths found")
+            put("GA-04", True, "; ".join(injection_evidence))
         put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")
         put("GA-06", not aws, "no AWS access keys" if not aws else f"AWS access keys: {aws}", na=not aws and not any("aws" in t.lower() for _, t in wfs))
         co = first(root, "CODEOWNERS")

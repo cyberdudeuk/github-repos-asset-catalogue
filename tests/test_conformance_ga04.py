@@ -53,6 +53,14 @@ class WorkflowInjectionTests(unittest.TestCase):
         source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: echo hello\n"
         self.assertEqual(self.assess(source), "PASS")
 
+    def test_block_scalar_with_comment_is_still_scanned(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: | # shell script\n          echo ${{ github.event.issue.body }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_external_reusable_workflow_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    uses: example/repo/.github/workflows/build.yml@main\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
     def test_malformed_yaml_is_manual(self):
         self.assertEqual(self.assess("name: ci\non: [\njobs: {}\n"), "MANUAL")
 

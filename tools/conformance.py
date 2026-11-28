@@ -531,7 +531,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc = set(), [], [], [], [], [], [], []
+        third_party, unpinned, risky, pats, pat_manual, aws_usage, aws_keys, aws_oidc, aws_manual = set(), [], [], [], [], [], [], [], []
         permission_statuses, permission_evidence = [], []
         trigger_statuses, trigger_evidence = [], []
         injection_statuses, injection_evidence = [], []
@@ -560,6 +560,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                 parsed_workflow = yaml.load(t, Loader=UniqueKeyLoader)
             except (yaml.YAMLError, TypeError, ValueError):
                 pat_manual.append(f"{name}: YAML cannot be safely parsed for token scanning")
+                aws_manual.append(f"{name}: YAML cannot be safely parsed for AWS authentication scanning")
             else:
                 values = list(yaml_strings(parsed_workflow))
                 if any("aws" in value.lower() for value in values):
@@ -603,10 +604,12 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-05", False, "; ".join(pat_manual), manual=True)
         else:
             put("GA-05", True, "no personal access token references or token literals found in active workflow YAML")
-        if not aws_usage:
-            put("GA-06", True, "no AWS integration detected", na=True)
-        elif aws_keys:
+        if aws_keys:
             put("GA-06", False, f"AWS long-lived key indicators: {aws_keys[:4]}")
+        elif aws_manual:
+            put("GA-06", False, "; ".join(aws_manual), manual=True)
+        elif not aws_usage:
+            put("GA-06", True, "no AWS integration detected", na=True)
         elif aws_oidc:
             put("GA-06", True, f"AWS OIDC role assumption configured in: {sorted(set(aws_oidc))}")
         else:

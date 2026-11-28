@@ -23,9 +23,9 @@ class SecurityDisclosureRouteTests(unittest.TestCase):
     def test_private_vulnerability_reporting_does_not_replace_required_email(self):
         self.assertEqual(self.evaluate({}, {"visibility": "public", "private_vulnerability_reporting": True}), "FAIL")
 
-    def test_cabinet_office_vdp_route_is_valid_without_email(self):
+    def test_cabinet_office_vdp_route_does_not_replace_required_email(self):
         files = {"SECURITY.md": "Report vulnerabilities at https://vdp.cabinetoffice.gov.uk/\n"}
-        self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "PASS")
+        self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "FAIL")
 
     def test_no_email_and_no_private_route_fails(self):
         files = {"SECURITY.md": "# Security\nPlease contact the maintainers through ordinary issues.\n"}
@@ -37,15 +37,25 @@ class SecurityDisclosureRouteTests(unittest.TestCase):
 
     def test_private_route_allows_a_recorded_sc04_exception(self):
         files = {
-            "SECURITY.md": "Report at https://vdp.cabinetoffice.gov.uk/\\n",
-            "docs/compliance/exceptions.yaml": "exceptions:\\n  - check: SC-04\\n    rationale: owner-approved route alternative\\n    reviewed: 2026-11-27\\n    reference: docs/security-decision.md\\n"
+            "SECURITY.md": "Report at https://vdp.cabinetoffice.gov.uk/\n",
+            "docs/compliance/exceptions.yaml": """exceptions:
+  - check: SC-04
+    rationale: owner-approved route alternative
+    reviewed: 2026-11-27
+    reference: docs/security-decision.md
+"""
         }
         self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "EXCEPTION")
 
     def test_no_private_route_does_not_allow_exception(self):
         files = {
-            "SECURITY.md": "Use ordinary issues\\n",
-            "docs/compliance/exceptions.yaml": "exceptions:\\n  - check: SC-04\\n    rationale: owner-approved route alternative\\n    reviewed: 2026-11-27\\n    reference: docs/security-decision.md\\n"
+            "SECURITY.md": "Use ordinary issues\n",
+            "docs/compliance/exceptions.yaml": """exceptions:
+  - check: SC-04
+    rationale: owner-approved route alternative
+    reviewed: 2026-11-27
+    reference: docs/security-decision.md
+"""
         }
         self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "FAIL")
 

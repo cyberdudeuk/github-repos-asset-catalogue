@@ -29,7 +29,7 @@ Verdict:
 --write puts docs/conformance/report.md, result.json, badge.svg and badge.json (for a
 shields.io endpoint badge) into the repository, so the evidence sits next to the code.
 
-Standard library only. Each check records the defect or rule that made it exist (DEFECTS), and
+Requires PyYAML 6.0.3 for conservative YAML parsing. Each check records the defect or rule that made it exist (DEFECTS), and
 --self-test proves every check still fails when its defect is put back.
 """
 from __future__ import annotations
@@ -40,6 +40,8 @@ import pathlib
 import re
 import sys
 import tempfile
+
+import yaml
 
 GW = "https://gds-way.digital.cabinet-office.gov.uk/standards/"
 SRC = "alphagov/gds-way@7bc40fb (25 Nov 2026)"
@@ -155,6 +157,91 @@ def load_exceptions(root: pathlib.Path) -> dict:
 def workflows(root: pathlib.Path) -> list[tuple[str, str]]:
     d = root / ".github" / "workflows"
     return [(p.name, read(p)) for p in sorted(d.glob("*.y*ml"))] if d.is_dir() else []
+
+
+class UniqueKeyLoader(yaml.BaseLoader):
+    """YAML loader that preserves the GitHub Actions 'on' key and rejects duplicate keys."""
+
+    def construct_mapping(self, node, deep=False):
+        self.flatten_mapping(node)
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if key in mapping:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping", node.start_mark,
+                    f"duplicate key {key!r}", key_node.start_mark
+                )
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+
+PERMISSION_SCOPES = {
+    "actions", "attestations", "checks", "contents", "deployments", "discussions",
+    "id-token", "issues", "packages", "pages", "pull-requests", "repository-projects",
+    "security-events", "statuses"
+}
+
+
+def assess_workflow_permissions(name: str, source: str, repository_default: str | None) -> tuple[str, str]:
+    """Assess each job's declared token permissions; uncertainty is MANUAL."""
+    try:
+        document = yaml.load(source, Loader=UniqueKeyLoader)
+    except (yaml.YAMLError, TypeError, ValueError) as exc:
+        return "MANUAL", f"{name}: YAML cannot be safely interpreted ({type(exc).__name__})"
+    if not isinstance(document, dict):
+        return "FAIL", f"{name}: workflow document is not a mapping"
+    jobs = document.get("jobs")
+    if not isinstance(jobs, dict) or not jobs:
+        return "FAIL", f"{name}: jobs mapping is missing or empty"
+    workflow_permissions = document.get("permissions")
+    if "permissions" in document and not isinstance(workflow_permissions, (dict, str)):
+        return "MANUAL", f"{name}: unsupported workflow-level permissions shape"
+    findings, statuses = [], []
+    for job_name, job in jobs.items():
+        if not isinstance(job, dict):
+            statuses.append("MANUAL")
+            findings.append(f"{job_name}: job definition is not a mapping")
+            continue
+        if "permissions" in job:
+            effective, origin = job["permissions"], "job"
+        elif "permissions" in document:
+            effective, origin = workflow_permissions, "workflow"
+        elif repository_default == "read":
+            effective, origin = "read-all", "verified repository default (read)"
+        elif repository_default == "write":
+            statuses.append("FAIL")
+            findings.append(f"{job_name}: verified repository default is write")
+            continue
+        else:
+            statuses.append("MANUAL")
+            findings.append(f"{job_name}: no explicit permissions and repository default is unverified")
+            continue
+        if isinstance(effective, str):
+            if effective == "write-all":
+                statuses.append("FAIL")
+                findings.append(f"{job_name}: {origin} permissions are write-all")
+            elif effective == "read-all":
+                statuses.append("PASS")
+                findings.append(f"{job_name}: {origin} permissions are read-all")
+            else:
+                statuses.append("MANUAL")
+                findings.append(f"{job_name}: unsupported permissions value {effective!r}")
+        elif isinstance(effective, dict):
+            unknown = sorted(set(effective) - PERMISSION_SCOPES)
+            invalid = {k: v for k, v in effective.items() if v not in ("read", "write", "none")}
+            if unknown or invalid:
+                statuses.append("MANUAL")
+                findings.append(f"{job_name}: unknown scopes {unknown}; invalid values {invalid}")
+            else:
+                statuses.append("PASS")
+                summary = ", ".join(f"{k}={v}" for k, v in sorted(effective.items())) or "all none"
+                findings.append(f"{job_name}: {origin} permissions ({summary})")
+        else:
+            statuses.append("MANUAL")
+            findings.append(f"{job_name}: unsupported permissions shape")
+    status = "FAIL" if "FAIL" in statuses else "MANUAL" if "MANUAL" in statuses else "PASS"
+    return status, "; ".join(findings)
 
 
 def triggers(text: str) -> set[str]:
@@ -286,7 +373,8 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         for cid in ("GA-01", "GA-02", "GA-03", "GA-04", "GA-05", "GA-06", "GA-07", "DX-02"):
             put(cid, True, "no workflows", na=True)
     else:
-        third_party, unpinned, noperm, writeall, risky, inj, pats, aws = set(), [], [], [], [], [], [], []
+        third_party, unpinned, risky, inj, pats, aws = set(), [], [], [], [], []
+        permission_statuses, permission_evidence = [], []
         for name, t in wfs:
             for u in USES.findall(t):
                 if u.startswith("./") or u.startswith(FIRST_PARTY):
@@ -294,10 +382,11 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                 third_party.add(u.split("@")[0])
                 if not SHA.search(u):
                     unpinned.append(f"{name}: {u}")
-            if not re.search(r"^permissions:", t, re.M):
-                noperm.append(name)
-            if re.search(r"permissions:\s*write-all", t):
-                writeall.append(name)
+            pstatus, pevidence = assess_workflow_permissions(
+                name, t, meta.get("default_workflow_permissions")
+            )
+            permission_statuses.append(pstatus)
+            permission_evidence.append(pevidence)
             bad = triggers(t) & set(RISKY)
             if bad:
                 risky.append(f"{name}: {', '.join(sorted(bad))}")
@@ -310,7 +399,13 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                 if re.search(r"AWS_(ACCESS|SECRET)", s):
                     aws.append(f"{name}: secrets.{s}")
         put("GA-01", not unpinned, "all third-party actions pinned to a SHA" if not unpinned else f"{len(unpinned)} not pinned: {unpinned[:4]}")
-        put("GA-02", not noperm and not writeall, "top-level permissions set in every workflow" if not (noperm or writeall) else f"no top-level permissions: {noperm}; write-all: {writeall}")
+        ga02 = "FAIL" if "FAIL" in permission_statuses else "MANUAL" if "MANUAL" in permission_statuses else "PASS"
+        if ga02 == "FAIL":
+            put("GA-02", False, "; ".join(permission_evidence))
+        elif ga02 == "MANUAL":
+            put("GA-02", False, "; ".join(permission_evidence), manual=True)
+        else:
+            put("GA-02", True, "; ".join(permission_evidence))
         put("GA-03", not risky, "no risky triggers" if not risky else f"risky triggers need a recorded security review: {risky}")
         put("GA-04", not inj, "no user-controlled fields interpolated into commands" if not inj else f"possible injection: {inj[:3]}")
         put("GA-05", not pats, "only GITHUB_TOKEN or app tokens" if not pats else f"personal access tokens: {pats}")

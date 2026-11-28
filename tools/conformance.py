@@ -265,10 +265,11 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     elif third is False:
         put("SC-05", True, f"owner attests no third-party impact: {impact_evidence}", na=True)
     else:
-        semver = bool(re.search(r"\b\d+\.\d+\.\d+\b", read(chg))) if chg else False
-        semver = semver or bool(re.fullmatch(r"v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", str(meta.get("latest_release_tag", ""))))
-        release_ok = bool(release_notes) or meta.get("release_notes_present") is True
-        known_ok = bool(known_issues) or meta.get("known_issues_present") is True
+        # Only repository artefacts are evidence here. Metadata flags and release-tag
+        # strings are caller-supplied claims, not independently verified GitHub evidence.
+        semver = bool(re.search(r"\b\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\b", read(chg))) if chg else False
+        release_ok = bool(release_notes)
+        known_ok = bool(known_issues)
         ok = bool(chg) and release_ok and known_ok and semver
         put("SC-05", ok, f"impact evidence: {impact_evidence}; changelog: {'yes' if chg else 'no'}; release notes: {'yes' if release_ok else 'no'}; known issues: {'yes' if known_ok else 'no'}; semantic version: {'yes' if semver else 'no'}")
 

@@ -112,7 +112,8 @@ def links_to_vdp(text: str) -> bool:
             return True
     return False
 
-FIRST_PARTY = ("actions/", "github/", "alphagov/", "docker://")
+FIRST_PARTY = ("actions/", "github/")
+DOCKER_DIGEST = re.compile(r"@sha256:[0-9a-f]{64}$", re.I)
 RISKY = ("pull_request_target", "workflow_run", "issue_comment", "issues", "discussion_comment", "discussion", "fork", "watch")
 INJECT = re.compile(
     r"\$\{\{\s*(?:github\.event(?:\.[^}]*)?|github\.(?:head_ref|base_ref|ref)|inputs\.[^}]+)\s*\}\}"
@@ -788,7 +789,10 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                     if use_value.startswith("./") or use_value.startswith(FIRST_PARTY):
                         continue
                     third_party.add(use_value.split("@")[0])
-                    if not SHA.search(use_value):
+                    if use_value.startswith("docker://"):
+                        if not DOCKER_DIGEST.search(use_value):
+                            unpinned.append(f"{name}: Docker action lacks an immutable sha256 digest: {use_value}")
+                    elif not SHA.search(use_value):
                         unpinned.append(f"{name}: {use_value}")
             pstatus, pevidence = assess_workflow_permissions(
                 name, t, meta.get("default_workflow_permissions")

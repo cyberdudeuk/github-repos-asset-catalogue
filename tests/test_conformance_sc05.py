@@ -54,6 +54,16 @@ class SC05EvidenceTests(unittest.TestCase):
         (self.root / "CHANGELOG.md").write_text("## Unreleased\n", encoding="utf-8")
         self.assertEqual(self.status(), "FAIL")
 
+    def test_metadata_flags_cannot_replace_release_records(self):
+        (self.root / "RELEASE_NOTES.md").unlink()
+        self.assertEqual(self.status({**self.meta, "release_notes_present": True}), "FAIL")
+        (self.root / "KNOWN_ISSUES.md").unlink()
+        self.assertEqual(self.status({**self.meta, "known_issues_present": True}), "FAIL")
+
+    def test_unverified_release_tag_cannot_replace_changelog_version(self):
+        (self.root / "CHANGELOG.md").write_text("## Unreleased\\n", encoding="utf-8")
+        self.assertEqual(self.status({**self.meta, "latest_release_tag": "v1.2.3"}), "FAIL")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -14,10 +14,10 @@
 - No AWS integration in active workflow YAML is N/A.
 - AWS access-key secret references and recognisable hard-coded AKIA identifiers fail.
 - AWS integration without verifiable OIDC configuration is MANUAL, not PASS.
-- PASS requires id-token: write effective for the deploying job and aws-actions/configure-aws-credentials configured with role-to-assume.
+- PASS requires every detected AWS workflow to have id-token: write effective for the deploying job and aws-actions/configure-aws-credentials configured with role-to-assume.
 - A job-level permissions override is respected; workflow-level id-token: write does not grant OIDC to a job that overrides permissions without it.
 - Malformed YAML is MANUAL.
-- Independent tests cover no-AWS N/A, AWS use without OIDC, secret and literal long-lived keys, valid OIDC, missing id-token permission and job-level override.
+- Independent tests cover no-AWS N/A, AWS use without OIDC, secret and literal long-lived keys, valid OIDC, missing id-token permission and job-level override, and a mixed multi-workflow case where one AWS workflow lacks OIDC.
 
 ## Limits
 

@@ -254,16 +254,23 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         put("SC-04", sec_email, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
 
     chg = first(root, "CHANGELOG.md", "CHANGELOG", "CHANGES.md", "HISTORY.md")
+    release_notes = first(root, "RELEASE_NOTES.md", "RELEASENOTES.md", "docs/RELEASE_NOTES.md")
+    known_issues = first(root, "KNOWN_ISSUES.md", "KNOWN-ISSUES.md", "docs/KNOWN_ISSUES.md")
     third = meta.get("third_party_impact")
+    impact_evidence = str(meta.get("third_party_impact_evidence", "")).strip()
     if not published:
         put("SC-05", True, "applies once the code is published", na=True)
+    elif third not in (True, False) or not impact_evidence:
+        put("SC-05", False, "third-party impact and a dated owner evidence reference are not supplied", manual=True)
     elif third is False:
-        put("SC-05", True, "owner states no third party depends on it", na=True)
+        put("SC-05", True, f"owner attests no third-party impact: {impact_evidence}", na=True)
     else:
-        semver = bool(re.search(r"\b\d+\.\d+\.\d+\b", read(chg))) if chg else False
-        known = bool(meta.get("has_issues", True))
-        ok = bool(chg) and semver and known
-        put("SC-05", ok, f"changelog: {chg.name if chg else 'none'}; semantic version in it: {'yes' if semver else 'no'}; public issues: {'yes' if known else 'off'}")
+        semver = bool(re.search(r"\\b\\d+\\.\\d+\\.\\d+\\b", read(chg))) if chg else False
+        semver = semver or bool(re.fullmatch(r"v?\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?", str(meta.get("latest_release_tag", ""))))
+        release_ok = bool(release_notes) or meta.get("release_notes_present") is True
+        known_ok = bool(known_issues) or meta.get("known_issues_present") is True
+        ok = bool(chg) and release_ok and known_ok and semver
+        put("SC-05", ok, f"impact evidence: {impact_evidence}; changelog: {'yes' if chg else 'no'}; release notes: {'yes' if release_ok else 'no'}; known issues: {'yes' if known_ok else 'no'}; semantic version: {'yes' if semver else 'no'}")
 
     put("SC-06", bool(first(root, "CONTRIBUTING.md", "CONTRIBUTING")), "CONTRIBUTING found" if first(root, "CONTRIBUTING.md", "CONTRIBUTING") else "no CONTRIBUTING file")
     ci = [n for n, t in wfs if triggers(t) & {"push", "pull_request"}]
@@ -435,13 +442,13 @@ def self_test() -> int:
     files = {
         "README.md": "word " * 60, "LICENSE": "MIT License\nPermission is hereby granted, free of charge, to any person",
         "LICENCE-CONTENT.md": "Open Government Licence v3.0", "SECURITY.md": "Report to security" + "@example.org",
-        "CHANGELOG.md": "## 1.0.0", "CONTRIBUTING.md": "x", ".github/workflows/ci.yml": good_wf,
+        "CHANGELOG.md": "## 1.0.0", "RELEASE_NOTES.md": "Release 1.0.0", "KNOWN_ISSUES.md": "No known issues", "CONTRIBUTING.md": "x", ".github/workflows/ci.yml": good_wf,
         ".github/CODEOWNERS": "* @owner", ".github/dependabot.yml": "open-pull-requests-limit: 10\ncooldown: {default-days: 7}",
         ".well-known/security.txt": "Contact: https://vdp.cabinetoffice.gov.uk/", "docs/adr/0001.md": "x",
         ".pre-commit-config.yaml": "detect-secrets",
     }
     meta = {"visibility": "public", "default_branch": "main", "branch_protected": True, "has_pages": True, "private_vulnerability_reporting": True,
-            "commit_summaries": ["Add the conformance checker"] * 10}
+            "commit_summaries": ["Add the conformance checker"] * 10, "third_party_impact": True, "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact.md"}
     breaks = {
         "SC-01": ("README.md", None), "SC-03": ("LICENCE-CONTENT.md", None), "SC-04": ("SECURITY.md", "Use the form"),
         "SC-05": ("CHANGELOG.md", None), "GA-01": (".github/workflows/ci.yml", good_wf.replace("@" + "a" * 40, "@v5")),
@@ -474,6 +481,17 @@ def self_test() -> int:
             s = evaluate(root, meta)["checks"][cid][0]
             if s != "FAIL":
                 fails.append(f"{cid} not caught when broken ({s})")
+        for path in ("CHANGELOG.md", "RELEASE_NOTES.md", "KNOWN_ISSUES.md"):
+            build({path: None})
+            if evaluate(root, meta)["checks"]["SC-05"][0] != "FAIL":
+                fails.append(f"SC-05 did not fail when {path} was absent")
+        build()
+        if evaluate(root, {k: v for k, v in meta.items() if k not in ("third_party_impact", "third_party_impact_evidence")})["checks"]["SC-05"][0] != "MANUAL":
+            fails.append("SC-05 assumed third-party impact when owner evidence was absent")
+        if evaluate(root, {**meta, "third_party_impact": False})["checks"]["SC-05"][0] != "MANUAL":
+            fails.append("SC-05 accepted a no-impact assertion without its evidence reference")
+        if evaluate(root, {**meta, "third_party_impact": False, "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact.md"})["checks"]["SC-05"][0] != "N/A":
+            fails.append("SC-05 did not honour a referenced owner no-impact assessment")
         build({"SECURITY.md": "Use the form"})
         (root / "docs" / "compliance").mkdir(parents=True, exist_ok=True)
         (root / "docs" / "compliance" / "exceptions.yaml").write_text("exceptions:\n  - check: SC-04\n    rationale: owner rule\n    reviewed: 2026-11-27\n    reference: docs/x.md\n")

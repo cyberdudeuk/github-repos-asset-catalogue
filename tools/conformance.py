@@ -663,7 +663,7 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     elif published and not route:  # D-CONF-06: an exception for 'no email' holds only if another private route works
         res["SC-04"] = ("FAIL", sec_ev + (" (GitHub private vulnerability reporting is off)" if pvr is False else ""))
     else:
-        put("SC-04", sec_email, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
+        put("SC-04", route, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
 
     chg = first(root, "CHANGELOG.md", "CHANGELOG", "CHANGES.md", "HISTORY.md")
     release_notes = first(root, "RELEASE_NOTES.md", "RELEASENOTES.md", "docs/RELEASE_NOTES.md")

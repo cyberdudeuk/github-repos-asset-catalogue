@@ -14,5 +14,7 @@ if [ "$P" != "true" ] && gh api "repos/$R/rules/branches/$B" --jq 'length > 0' >
 fi
 V=null
 if gh api "repos/$R/private-vulnerability-reporting" --jq .enabled > /tmp/cm_pvr 2>/dev/null; then V=$(cat /tmp/cm_pvr); fi
+D=null
+if gh api "repos/$R/actions/permissions/workflow" --jq .default_workflow_permissions > /tmp/cm_default 2>/dev/null; then D=$(cat /tmp/cm_default); fi
 gh api "repos/$R/commits?per_page=30&sha=$B" --jq '[.[].commit.message | split("\n")[0]]' > /tmp/cm_commits.json
-jq --argjson p "$P" --argjson v "$V" --slurpfile c /tmp/cm_commits.json '. + {branch_protected: $p, private_vulnerability_reporting: $v, commit_summaries: $c[0]}' /tmp/cm_repo.json
+jq --argjson p "$P" --argjson v "$V" --argjson d "$D" --slurpfile c /tmp/cm_commits.json '. + {branch_protected: $p, private_vulnerability_reporting: $v, default_workflow_permissions: $d, commit_summaries: $c[0]}' /tmp/cm_repo.json

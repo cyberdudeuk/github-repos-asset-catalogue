@@ -70,6 +70,14 @@ class DependencyPolicyTests(unittest.TestCase):
         source = '{"minimumReleaseAge": "3 days", "prConcurrentLimit": 10}'
         self.assertEqual(self.assess("renovate.json", source), ("PASS", "PASS", "PASS"))
 
+    def test_zero_renovate_release_age_fails(self):
+        source = '{"minimumReleaseAge": "0 days", "prConcurrentLimit": 10}'
+        self.assertEqual(self.assess("renovate.json", source)[1], "FAIL")
+
+    def test_unrecognised_renovate_duration_is_manual(self):
+        source = '{"minimumReleaseAge": "soon", "prConcurrentLimit": 10}'
+        self.assertEqual(self.assess("renovate.json", source)[1], "MANUAL")
+
     def test_missing_config_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

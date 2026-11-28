@@ -10,8 +10,8 @@
 ## TD-01 to TD-03 — dependency update policy
 
 - Dependabot YAML and Renovate JSON are parsed, not scanned for matching words in comments.
-- Dependabot must declare version 2 and a non-empty updates list.
-- Every Dependabot update entry must have a positive cooldown: default-days, or all three semver-major/minor/patch day values.
+- Dependabot must declare version 2, a non-empty updates list, and required ecosystem, directory and schedule fields for each update entry.
+- Every Dependabot update entry must have a positive cooldown: default-days, or all three semver-major/minor/patch day values. Partial category coverage is MANUAL.
 - Every Dependabot update entry must set open-pull-requests-limit to at least 10; the GitHub default of 5 is treated as a failure.
 - Renovate must declare a positive global minimumReleaseAge and prConcurrentLimit of at least 10. Package-rule-only age settings are MANUAL because universal coverage is not established; nested overrides are checked for zero/invalid values.
 - Malformed YAML/JSON or unsupported values are MANUAL.

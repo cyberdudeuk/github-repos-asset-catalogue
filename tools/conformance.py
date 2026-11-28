@@ -552,7 +552,7 @@ KNOWN_EVENTS = {
     "pull_request_review_comment", "pull_request_target", "push", "registry_package",
     "release", "repository_dispatch", "repository_vulnerability_alert",
     "secret_scanning_alert", "secret_scanning_scan", "security_advisory", "status",
-    "watch", "workflow_call", "workflow_dispatch", "workflow_run"
+    "schedule", "watch", "workflow_call", "workflow_dispatch", "workflow_run"
 }
 
 

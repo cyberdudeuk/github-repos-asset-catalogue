@@ -196,6 +196,85 @@ def yaml_strings(value):
             yield from yaml_strings(item)
 
 
+def nested_config_values(value, key: str):
+    if isinstance(value, dict):
+        if key in value:
+            yield value[key]
+        for item in value.values():
+            yield from nested_config_values(item, key)
+    elif isinstance(value, list):
+        for item in value:
+            yield from nested_config_values(item, key)
+
+
+def parse_dependency_config(path: pathlib.Path):
+    try:
+        if path.name == "renovate.json":
+            document = json.loads(read(path))
+        else:
+            document = yaml.load(read(path), Loader=UniqueKeyLoader)
+    except (ValueError, yaml.YAMLError, TypeError):
+        return None, "MANUAL", "dependency configuration cannot be parsed"
+    if not isinstance(document, dict):
+        return None, "MANUAL", "dependency configuration is not a mapping"
+    return document, "PASS", "dependency configuration parsed"
+
+
+def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str]:
+    if renovate:
+        values = list(nested_config_values(document, "minimumReleaseAge"))
+        if not values:
+            return "FAIL", "Renovate minimumReleaseAge is not configured"
+        valid = [isinstance(v, (int, float)) and v > 0 or isinstance(v, str) and bool(v.strip()) for v in values]
+        if not all(valid):
+            return "MANUAL", "Renovate minimumReleaseAge has unsupported values"
+        return "PASS", f"Renovate minimumReleaseAge configured in {len(values)} rule(s)"
+    updates = document.get("updates")
+    if not isinstance(updates, list) or not updates:
+        return "MANUAL", "Dependabot updates list is missing or malformed"
+    missing, invalid = [], []
+    allowed = {"default-days", "semver-major-days", "semver-minor-days", "semver-patch-days"}
+    for index, update in enumerate(updates):
+        if not isinstance(update, dict):
+            invalid.append(index)
+            continue
+        cooldown = update.get("cooldown")
+        if not isinstance(cooldown, dict):
+            missing.append(index)
+            continue
+        values = {k: v for k, v in cooldown.items() if k in allowed}
+        if not values or any(not isinstance(v, int) or v < 1 for v in values.values()):
+            invalid.append(index)
+    if invalid:
+        return "MANUAL", f"Dependabot cooldown has unsupported values in update entries {invalid}"
+    if missing:
+        return "FAIL", f"Dependabot cooldown missing from update entries {missing}"
+    return "PASS", f"valid cooldown configured for all {len(updates)} update entries"
+
+
+def assess_open_pr_limit(document: dict, renovate: bool) -> tuple[str, str]:
+    if renovate:
+        value = document.get("prConcurrentLimit")
+        if value is None:
+            return "FAIL", "Renovate prConcurrentLimit is not configured"
+        if not isinstance(value, int):
+            return "MANUAL", "Renovate prConcurrentLimit is not an integer"
+        return ("PASS", f"Renovate prConcurrentLimit {value}") if value >= 10 else ("FAIL", f"Renovate prConcurrentLimit {value} is below 10")
+    updates = document.get("updates")
+    if not isinstance(updates, list) or not updates:
+        return "MANUAL", "Dependabot updates list is missing or malformed"
+    limits = []
+    for index, update in enumerate(updates):
+        if not isinstance(update, dict):
+            return "MANUAL", f"Dependabot update entry {index} is malformed"
+        value = update.get("open-pull-requests-limit", 5)
+        if not isinstance(value, int):
+            return "MANUAL", f"Dependabot open-pull-requests-limit in entry {index} is not an integer"
+        limits.append(value)
+    low = [v for v in limits if v < 10]
+    return ("FAIL", f"Dependabot update limits below 10: {low}") if low else ("PASS", f"all {len(limits)} Dependabot update limits are at least 10")
+
+
 def codeowners_workflow_coverage(text: str) -> tuple[str, str]:
     """Recognise only CODEOWNERS patterns that provably cover every workflow file."""
     partial = []
@@ -664,11 +743,33 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         put("DX-02", True, "third-party actions to allowlist: " + (", ".join(sorted(third_party)) or "none"), manual=bool(third_party))
 
     dep = first(root, "dependabot.yml", "dependabot.yaml", "renovate.json")
-    dtext = read(dep) if dep else ""
-    put("TD-01", bool(dep), f"{dep.relative_to(root)}" if dep else "no Dependabot or Renovate config")
-    put("TD-02", "cooldown" in dtext or "minimumReleaseAge" in dtext, "cooldown set" if "cooldown" in dtext else "no cooldown")
-    limits = [int(x) for x in re.findall(r"open-pull-requests-limit:\s*(\d+)", dtext)]
-    put("TD-03", bool(limits) and min(limits) >= 10, f"limit {min(limits)}" if limits else "default limit of 5")
+    if not dep:
+        put("TD-01", False, "no Dependabot or Renovate config")
+        put("TD-02", False, "no dependency update config to assess")
+        put("TD-03", False, "no dependency update config to assess")
+    else:
+        dependency_doc, parse_status, parse_evidence = parse_dependency_config(dep)
+        if parse_status != "PASS":
+            put("TD-01", False, f"{dep.relative_to(root)}: {parse_evidence}", manual=True)
+            put("TD-02", False, parse_evidence, manual=True)
+            put("TD-03", False, parse_evidence, manual=True)
+        else:
+            put("TD-01", True, f"{dep.relative_to(root)} parsed successfully")
+            renovate = dep.name == "renovate.json"
+            cooldown_status, cooldown_evidence = assess_dependency_cooldown(dependency_doc, renovate)
+            if cooldown_status == "PASS":
+                put("TD-02", True, cooldown_evidence)
+            elif cooldown_status == "MANUAL":
+                put("TD-02", False, cooldown_evidence, manual=True)
+            else:
+                put("TD-02", False, cooldown_evidence)
+            limit_status, limit_evidence = assess_open_pr_limit(dependency_doc, renovate)
+            if limit_status == "PASS":
+                put("TD-03", True, limit_evidence)
+            elif limit_status == "MANUAL":
+                put("TD-03", False, limit_evidence, manual=True)
+            else:
+                put("TD-03", False, limit_evidence)
 
     vis = meta.get("visibility")
     hi = (root / "HANDLING_INSTRUCTIONS.md").is_file()

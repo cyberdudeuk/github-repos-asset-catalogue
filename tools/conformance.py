@@ -197,6 +197,63 @@ def yaml_strings(value):
             yield from yaml_strings(item)
 
 
+TEST_COMMAND = re.compile(
+    r"(?im)(?:^|[;&|]\\s*)(?:"
+    r"python(?:3)?\\s+-m\\s+(?:pytest|unittest)|uv\\s+run\\s+(?:pytest|unittest)|"
+    r"poetry\\s+run\\s+pytest|pipenv\\s+run\\s+pytest|pytest|"
+    r"npm\\s+(?:run\\s+)?test|pnpm\\s+(?:run\\s+)?test|yarn\\s+test|"
+    r"go\\s+test|cargo\\s+test|mvn\\s+test|gradle\\s+test|dotnet\\s+test|"
+    r"tox|nox|make\\s+test|ctest|phpunit|rspec|jest|vitest|playwright\\s+test|"
+    r"cypress\\s+run|bundle\\s+exec\\s+(?:rspec|rake\\s+test)|rake\\s+test"
+    r")\\b"
+)
+
+
+def assess_public_ci_tests(wfs: list[tuple[str, str]]) -> tuple[str, str]:
+    candidates, manual = [], []
+    for name, source in wfs:
+        events = triggers(source)
+        if not events:
+            manual.append(f"{name}: trigger configuration could not be established")
+            continue
+        if not events.intersection({"push", "pull_request"}):
+            continue
+        candidates.append(name)
+        try:
+            document = yaml.load(source, Loader=UniqueKeyLoader)
+        except (yaml.YAMLError, TypeError, ValueError):
+            manual.append(f"{name}: workflow YAML cannot be parsed")
+            continue
+        if not isinstance(document, dict) or not isinstance(document.get("jobs"), dict):
+            manual.append(f"{name}: jobs structure is unsupported")
+            continue
+        for job in document["jobs"].values():
+            if not isinstance(job, dict):
+                manual.append(f"{name}: job structure is unsupported")
+                continue
+            if "uses" in job:
+                manual.append(f"{name}: reusable workflow test execution is not recursively inspected")
+            steps = job.get("steps", [])
+            if not isinstance(steps, list):
+                manual.append(f"{name}: steps are not a list")
+                continue
+            for step in steps:
+                if not isinstance(step, dict):
+                    manual.append(f"{name}: step structure is unsupported")
+                    continue
+                command = step.get("run")
+                if isinstance(command, str):
+                    if TEST_COMMAND.search(command):
+                        return "PASS", f"{name}: recognised test command runs on push or pull_request"
+                    if LOCAL_SCRIPT.search(command):
+                        manual.append(f"{name}: test script is invoked but not recursively inspected")
+    if not candidates:
+        return "FAIL", "no workflow is verified to run on push or pull_request"
+    if manual:
+        return "MANUAL", "; ".join(sorted(set(manual))[:4])
+    return "MANUAL", f"workflow(s) {candidates} run on push or pull_request but no recognised test command was found"
+
+
 def workflow_uses(document: dict) -> tuple[list[str], list[str]]:
     """Extract active job and step uses references from parsed workflow YAML."""
     if not isinstance(document, dict):
@@ -698,8 +755,13 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     contributing_words = len(read(contributing).split()) if contributing else 0
     put("SC-06", contributing_words >= 20,
         f"{contributing.relative_to(root)} contains {contributing_words} words" if contributing else "no CONTRIBUTING file")
-    ci = [n for n, t in wfs if triggers(t) & {"push", "pull_request"}]
-    put("SC-07", bool(ci), f"CI on push or pull request: {', '.join(ci) or 'none'}")
+    ci_status, ci_evidence = assess_public_ci_tests(wfs)
+    if ci_status == "PASS":
+        put("SC-07", True, ci_evidence)
+    elif ci_status == "MANUAL":
+        put("SC-07", False, ci_evidence, manual=True)
+    else:
+        put("SC-07", False, ci_evidence)
 
     br = meta.get("default_branch")
     put("GT-01", br == "main", f"default branch {br}" if br else "not supplied", manual=br is None)

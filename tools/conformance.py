@@ -234,7 +234,7 @@ def assess_dependency_cooldown(document: dict, renovate: bool) -> tuple[str, str
                 if value <= 0:
                     return "FAIL", "Renovate minimumReleaseAge must be positive"
             elif isinstance(value, str):
-                match = re.fullmatch(r"\\s*(\\d+(?:\\.\\d+)?)\\s*(seconds?|minutes?|hours?|days?|weeks?)\\s*", value, re.I)
+                match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(seconds?|minutes?|hours?|days?|weeks?)\s*", value, re.I)
                 if not match:
                     return "MANUAL", "Renovate minimumReleaseAge has an unsupported duration format"
                 if float(match.group(1)) <= 0:

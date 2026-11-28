@@ -122,6 +122,7 @@ LOCAL_SCRIPT = re.compile(
     r"|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b",
     re.I
 )
+ENV_EXPR = re.compile(r"\$\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)", re.M)
 SHA = re.compile(r"@[0-9a-f]{40}$")
 SECRET_REF = re.compile(r"secrets\.([A-Za-z0-9_]+)")
@@ -301,23 +302,6 @@ def triggers(text: str) -> set[str]:
     return workflow_trigger_events(text)[1]
 
 
-def run_lines(text: str) -> list[str]:
-    """Extract actual run: scripts from parsed workflow steps, including YAML block scalars."""
-    document = yaml.load(text, Loader=UniqueKeyLoader)
-    jobs = document.get("jobs", {}) if isinstance(document, dict) else {}
-    out = []
-    if isinstance(jobs, dict):
-        for job in jobs.values():
-            if not isinstance(job, dict):
-                continue
-            steps = job.get("steps", [])
-            if isinstance(steps, list):
-                for step in steps:
-                    if isinstance(step, dict) and isinstance(step.get("run"), str):
-                        out.append(step["run"])
-    return out
-
-
 def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
     """Detect direct untrusted interpolation; keep indirect execution paths MANUAL."""
     try:
@@ -326,13 +310,31 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
         return "MANUAL", f"{name}: YAML cannot be safely interpreted for script analysis ({type(exc).__name__})"
     if not isinstance(document, dict) or not isinstance(document.get("jobs"), dict):
         return "MANUAL", f"{name}: jobs cannot be structurally inspected"
-    direct, uncertain = [], []
+
+    uncertain, direct = [], []
+    workflow_env = document.get("env", {})
+    if not isinstance(workflow_env, dict):
+        return "MANUAL", f"{name}: workflow env structure is unsupported"
+    workflow_tainted = {
+        key for key, value in workflow_env.items()
+        if isinstance(key, str) and isinstance(value, str) and INJECT.search(value)
+    }
+    if any(not isinstance(key, str) or not isinstance(value, str) for key, value in workflow_env.items()):
+        uncertain.append("workflow env contains unsupported values")
+
     for job_name, job in document["jobs"].items():
         if not isinstance(job, dict):
             uncertain.append(f"{job_name}: job structure is unsupported")
             continue
         if "uses" in job:
             uncertain.append(f"{job_name}: reusable workflow is not recursively inspected")
+        job_env = job.get("env", {})
+        if not isinstance(job_env, dict):
+            uncertain.append(f"{job_name}: job env structure is unsupported")
+            job_env = {}
+        tainted = set(workflow_tainted)
+        tainted.update(key for key, value in job_env.items()
+                       if isinstance(key, str) and isinstance(value, str) and INJECT.search(value))
         steps = job.get("steps", [])
         if not isinstance(steps, list):
             uncertain.append(f"{job_name}: steps are not a list")
@@ -341,17 +343,31 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
             if not isinstance(step, dict):
                 uncertain.append(f"{job_name}: step structure is unsupported")
                 continue
+            step_env = step.get("env", {})
+            if not isinstance(step_env, dict):
+                uncertain.append(f"{job_name}: step env structure is unsupported")
+                step_env = {}
+            step_tainted = set(tainted)
+            step_tainted.update(key for key, value in step_env.items()
+                                if isinstance(key, str) and isinstance(value, str) and INJECT.search(value))
             if "run" in step and not isinstance(step["run"], str):
                 uncertain.append(f"{job_name}: run value is not a string")
+            command = step.get("run")
+            if isinstance(command, str):
+                if INJECT.search(command):
+                    direct.append(command.strip()[:100])
+                if any(var in ENV_EXPR.findall(command) for var in step_tainted):
+                    direct.append("tainted env value interpolated directly into run")
+                if DYNAMIC_SHELL.search(command):
+                    uncertain.append(f"{job_name}: dynamic shell execution (eval/exec or shell -c)")
+                if LOCAL_SCRIPT.search(command):
+                    uncertain.append(f"{job_name}: local or remote script invoked without recursive data-flow analysis")
+                for var in step_tainted:
+                    unquoted = re.compile(r"(?<![\"'])\$(?:\\{" + re.escape(var) + r"\\}|" + re.escape(var) + r"\\b)")
+                    if unquoted.search(command):
+                        uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
             if isinstance(step.get("uses"), str) and step["uses"].startswith("./"):
                 uncertain.append(f"{job_name}: local composite action is not recursively analysed")
-    for command in run_lines(source):
-        if INJECT.search(command):
-            direct.append(command.strip()[:100])
-        if DYNAMIC_SHELL.search(command):
-            uncertain.append("dynamic shell execution (eval/exec or shell -c)")
-        if LOCAL_SCRIPT.search(command):
-            uncertain.append("local or remote script invoked without recursive data-flow analysis")
     if direct:
         return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
     if uncertain:

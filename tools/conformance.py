@@ -196,6 +196,38 @@ def yaml_strings(value):
             yield from yaml_strings(item)
 
 
+def codeowners_workflow_coverage(text: str) -> tuple[str, str]:
+    """Recognise only CODEOWNERS patterns that provably cover every workflow file."""
+    partial = []
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        fields = line.split()
+        if len(fields) < 2 or not any(owner.startswith("@") for owner in fields[1:]):
+            continue
+        pattern = fields[0]
+        normal = pattern.lstrip("/")
+        if pattern in ("*", "**", "/**") or normal in (
+            ".github", ".github/", ".github/workflows", ".github/workflows/",
+            ".github/workflows/*", ".github/workflows/**"
+        ):
+            return "PASS", f"CODEOWNERS pattern {pattern} covers all workflow files"
+        if normal.startswith(".github/workflows/") or normal in (".github/*.yml", ".github/*.yaml"):
+            partial.append(pattern)
+    if partial:
+        return "MANUAL", f"partial workflow ownership patterns need review: {partial[:4]}"
+    return "FAIL", "no CODEOWNERS pattern covers .github/workflows"
+
+
+def codeowners_file(root: pathlib.Path) -> pathlib.Path | None:
+    """GitHub precedence: .github/CODEOWNERS, root CODEOWNERS, then docs/CODEOWNERS."""
+    for path in (root / ".github" / "CODEOWNERS", root / "CODEOWNERS", root / "docs" / "CODEOWNERS"):
+        if path.is_file():
+            return path
+    return None
+
+
 def workflow_has_aws_oidc(document: dict) -> bool:
     """Require id-token: write and a configured AWS credentials action with role-to-assume."""
     workflow_permissions = document.get("permissions", {})
@@ -618,9 +650,17 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
             put("GA-06", True, f"AWS OIDC role assumption configured in every detected workflow: {sorted(set(aws_oidc))}")
         else:
             put("GA-06", False, f"AWS integration needs OIDC and role-to-assume verification: {sorted(set(aws_usage))}", manual=True)
-        co = first(root, "CODEOWNERS")
-        cov = bool(co) and bool(re.search(r"^\s*(\*|/?\.github/|/?\.github/workflows/?)\s+@", read(co), re.M))
-        put("GA-07", cov, f"{co.relative_to(root)} covers workflows" if cov else "CODEOWNERS missing or does not cover .github/workflows")
+        co = codeowners_file(root)
+        if not co:
+            put("GA-07", False, "CODEOWNERS missing")
+        else:
+            coverage, coverage_evidence = codeowners_workflow_coverage(read(co))
+            if coverage == "PASS":
+                put("GA-07", True, f"{co.relative_to(root)}: {coverage_evidence}")
+            elif coverage == "MANUAL":
+                put("GA-07", False, f"{co.relative_to(root)}: {coverage_evidence}", manual=True)
+            else:
+                put("GA-07", False, f"{co.relative_to(root)}: {coverage_evidence}")
         put("DX-02", True, "third-party actions to allowlist: " + (", ".join(sorted(third_party)) or "none"), manual=bool(third_party))
 
     dep = first(root, "dependabot.yml", "dependabot.yaml", "renovate.json")

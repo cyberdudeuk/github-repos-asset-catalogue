@@ -692,11 +692,18 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     if msgs is None:
         put("SC-02", False, "commit history not supplied (--meta commit_summaries)", manual=True)
         put("GT-02", False, "commit history not supplied", manual=True)
+    elif not msgs:
+        put("SC-02", False, "no recent commit summaries supplied", manual=True)
+        put("GT-02", False, "no recent commit summaries supplied", manual=True)
     else:
         weak = [m for m in msgs if len(m.strip()) < 10 or re.fullmatch(r"(?i)(update|fix|wip|changes?|misc|test)( [\w./-]+)?", m.strip())]
         put("SC-02", len(weak) <= len(msgs) * 0.1, f"{len(msgs) - len(weak)} of {len(msgs)} recent summaries say what changed" + (f"; weak: {weak[:3]}" if weak else ""))
-        long = [m for m in msgs if len(m) > 50]
-        put("GT-02", len(long) <= len(msgs) * 0.2, f"{len(msgs) - len(long)} of {len(msgs)} recent summaries are 50 characters or fewer")
+        empty = [m for m in msgs if not m.strip()]
+        long = [m for m in msgs if len(m.strip()) > 50]
+        within = len(msgs) - len(empty) - len(long)
+        gt02_ok = not empty and len(long) <= len(msgs) * 0.2
+        evidence = f"{within} of {len(msgs)} recent summaries are non-empty and 50 characters or fewer; {len(long)} exceed 50; {len(empty)} are empty"
+        put("GT-02", gt02_ok, evidence)
 
     visibility = meta.get("visibility")
     visibility_known = visibility in ("public", "private", "internal")

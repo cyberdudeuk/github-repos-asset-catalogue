@@ -584,13 +584,18 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
         long = [m for m in msgs if len(m) > 50]
         put("GT-02", len(long) <= len(msgs) * 0.2, f"{len(msgs) - len(long)} of {len(msgs)} recent summaries are 50 characters or fewer")
 
-    published = meta.get("visibility", "public") == "public"
+    visibility = meta.get("visibility")
+    visibility_known = visibility in ("public", "private", "internal")
+    published = visibility == "public"
     lic = first(root, "LICENSE", "LICENSE.md", "LICENCE", "LICENCE.md")
     # D-CONF-05: the OGL file may sit anywhere at the top level or in docs/ under any *LICEN* name (docs/CONTENT-LICENCE.md was missed)
     ogl = [p for pat in ("*LICEN[CS]E*", "docs/*LICEN[CS]E*") for p in sorted(root.glob(pat)) if p.is_file() and "Open Government Licence" in read(p)]
     mit = bool(lic) and "Permission is hereby granted, free of charge" in read(lic)
     lic_ev = f"MIT: {'yes, ' + lic.name if mit else 'no'}; OGL: {'yes, ' + ogl[0].name if ogl else 'no'}"
-    put("SC-03", mit and bool(ogl), lic_ev if published else lic_ev + " (applies once the code is published; D-CONF-04)", na=not published)
+    if not visibility_known:
+        put("SC-03", False, "repository visibility is not verified; licence applicability cannot be determined", manual=True)
+    else:
+        put("SC-03", mit and bool(ogl), lic_ev if published else lic_ev + " (applies once the code is published; D-CONF-04)", na=not published)
 
     sec = first(root, "SECURITY.md")
     sec_email = bool(sec) and bool(EMAIL.search(read(sec)))
@@ -600,7 +605,9 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     route = sec_email or vdp or pvr is True
     if not sec_email:
         sec_ev += "; private route: " + ", ".join(x for x, on in (("GitHub private vulnerability reporting", pvr is True), ("Cabinet Office VDP", vdp)) if on) if route else "; no working private route"
-    if published and not route:  # D-CONF-06: an exception for 'no email' holds only if another private route works
+    if not visibility_known:
+        put("SC-04", False, "repository visibility is not verified; disclosure-route applicability cannot be determined", manual=True)
+    elif published and not route:  # D-CONF-06: an exception for 'no email' holds only if another private route works
         res["SC-04"] = ("FAIL", sec_ev + (" (GitHub private vulnerability reporting is off)" if pvr is False else ""))
     else:
         put("SC-04", sec_email, sec_ev if published else sec_ev + " (applies once the code is published)", na=not published)
@@ -610,7 +617,9 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
     known_issues = first(root, "KNOWN_ISSUES.md", "KNOWN-ISSUES.md", "docs/KNOWN_ISSUES.md")
     third = meta.get("third_party_impact")
     impact_evidence = str(meta.get("third_party_impact_evidence", "")).strip()
-    if not published:
+    if not visibility_known:
+        put("SC-05", False, "repository visibility is not verified; third-party impact applicability cannot be determined", manual=True)
+    elif not published:
         put("SC-05", True, "applies once the code is published", na=True)
     elif third not in (True, False) or not valid_owner_evidence_reference(impact_evidence):
         put("SC-05", False, "third-party impact and a valid dated owner evidence URL/path are required", manual=True)
@@ -772,11 +781,14 @@ def evaluate(root: pathlib.Path, meta: dict | None = None) -> dict:
                 put("TD-03", False, limit_evidence)
 
     vis = meta.get("visibility")
-    hi = (root / "HANDLING_INSTRUCTIONS.md").is_file()
-    if vis == "public":
+    hi_path = root / "HANDLING_INSTRUCTIONS.md"
+    hi = hi_path.is_file() and bool(read(hi_path).strip())
+    if not visibility_known:
+        put("MS-01", False, "repository visibility is not verified; handling requirements cannot be determined", manual=True)
+    elif vis == "public":
         put("MS-01", True, "public repository", na=True)
     else:
-        put("MS-01", hi, f"{vis or 'visibility not supplied'}; HANDLING_INSTRUCTIONS.md {'present' if hi else 'missing'}", manual=vis is None and not hi)
+        put("MS-01", hi, f"{vis}; non-empty HANDLING_INSTRUCTIONS.md {'present' if hi else 'missing or empty'}")
 
     pages = meta.get("has_pages")
     st = [p for p in (root / ".well-known" / "security.txt", root / "security.txt", root / "dist" / ".well-known" / "security.txt", root / "public" / ".well-known" / "security.txt") if p.is_file()]

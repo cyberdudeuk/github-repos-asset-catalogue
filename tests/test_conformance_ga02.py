@@ -54,7 +54,8 @@ class EffectivePermissionsTests(unittest.TestCase):
         self.assertEqual(self.assess("permissions:\n  contents: read\npermissions:\n  contents: write\n")[0], "MANUAL")
 
     def test_anchors_and_aliases_are_resolved(self):
-        status, _ = self.assess("permissions: &least { contents: read }\njobs:\n  build:\n    permissions: *least\n")
+        source = "name: test\non: [push]\npermissions: &least { contents: read }\njobs:\n  build:\n    permissions: *least\n"
+        status, _ = CONFORMANCE.assess_workflow_permissions("ci.yml", source, None)
         self.assertEqual(status, "PASS")
 
     def test_unknown_scope_is_manual_not_pass(self):
@@ -62,7 +63,7 @@ class EffectivePermissionsTests(unittest.TestCase):
 
     def test_one_unresolved_job_makes_workflow_manual(self):
         jobs = "  safe:\n    permissions: { contents: read }\n  unknown:\n    runs-on: ubuntu-latest\n"
-        self.assertEqual(self.assess("permissions: { contents: read }\n", jobs)[0], "PASS")
+        self.assertEqual(self.assess(None, jobs)[0], "MANUAL")
 
 
 if __name__ == "__main__":

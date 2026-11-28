@@ -217,10 +217,16 @@ def parse_dependency_config(path: pathlib.Path):
         return None, "MANUAL", "dependency configuration cannot be parsed"
     if not isinstance(document, dict):
         return None, "MANUAL", "dependency configuration is not a mapping"
-    if path.name != "renovate.json" and (
-        document.get("version") != 2 or not isinstance(document.get("updates"), list) or not document["updates"]
-    ):
-        return None, "MANUAL", "Dependabot configuration must declare version 2 and a non-empty updates list"
+    if path.name != "renovate.json":
+        updates = document.get("updates")
+        if document.get("version") != 2 or not isinstance(updates, list) or not updates:
+            return None, "MANUAL", "Dependabot configuration must declare version 2 and a non-empty updates list"
+        for index, update in enumerate(updates):
+            schedule = update.get("schedule") if isinstance(update, dict) else None
+            if (not isinstance(update, dict) or not isinstance(update.get("package-ecosystem"), str)
+                    or not isinstance(update.get("directory"), str) or not update.get("directory")
+                    or not isinstance(schedule, dict) or not isinstance(schedule.get("interval"), str)):
+                return None, "MANUAL", f"Dependabot update entry {index} is missing required ecosystem, directory or schedule fields"
     return document, "PASS", "dependency configuration parsed"
 
 

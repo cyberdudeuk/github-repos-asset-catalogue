@@ -62,6 +62,17 @@ class WorkflowTriggerParsingTests(unittest.TestCase):
     def test_unknown_event_name_is_manual(self):
         self.assertEqual(CONFORMANCE.workflow_trigger_events("name: ci\non: not_a_real_github_event\njobs: {}\n")[0], "MANUAL")
 
+    def test_schedule_event_is_recognised(self):
+        source = "name: ci\non:\n  schedule:\n    - cron: '0 9 * * 1'\njobs: {}\n"
+        status, events, _ = CONFORMANCE.workflow_trigger_events(source)
+        self.assertEqual(status, "PASS")
+        self.assertEqual(events, {"schedule"})
+
+    def test_schedule_is_not_a_risky_trigger(self):
+        source = "name: ci\non:\n  schedule:\n    - cron: '0 9 * * 1'\njobs: {}\n"
+        events = CONFORMANCE.triggers(source)
+        self.assertFalse(events.intersection(CONFORMANCE.RISKY))
+
 
 if __name__ == "__main__":
     unittest.main()

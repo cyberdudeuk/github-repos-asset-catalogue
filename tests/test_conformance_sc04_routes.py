@@ -20,8 +20,8 @@ class SecurityDisclosureRouteTests(unittest.TestCase):
                 path.write_text(value, encoding="utf-8")
             return CONFORMANCE.evaluate(root, meta)["checks"]["SC-04"][0]
 
-    def test_private_vulnerability_reporting_is_a_valid_route_without_email(self):
-        self.assertEqual(self.evaluate({}, {"visibility": "public", "private_vulnerability_reporting": True}), "PASS")
+    def test_private_vulnerability_reporting_does_not_replace_required_email(self):
+        self.assertEqual(self.evaluate({}, {"visibility": "public", "private_vulnerability_reporting": True}), "FAIL")
 
     def test_cabinet_office_vdp_route_is_valid_without_email(self):
         files = {"SECURITY.md": "Report vulnerabilities at https://vdp.cabinetoffice.gov.uk/\n"}
@@ -34,6 +34,20 @@ class SecurityDisclosureRouteTests(unittest.TestCase):
     def test_security_email_is_valid_route(self):
         files = {"SECURITY.md": "Report vulnerabilities to security@example.org\n"}
         self.assertEqual(self.evaluate(files, {"visibility": "public"}), "PASS")
+
+    def test_private_route_allows_a_recorded_sc04_exception(self):
+        files = {
+            "SECURITY.md": "Report at https://vdp.cabinetoffice.gov.uk/\\n",
+            "docs/compliance/exceptions.yaml": "exceptions:\\n  - check: SC-04\\n    rationale: owner-approved route alternative\\n    reviewed: 2026-11-27\\n    reference: docs/security-decision.md\\n"
+        }
+        self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "EXCEPTION")
+
+    def test_no_private_route_does_not_allow_exception(self):
+        files = {
+            "SECURITY.md": "Use ordinary issues\\n",
+            "docs/compliance/exceptions.yaml": "exceptions:\\n  - check: SC-04\\n    rationale: owner-approved route alternative\\n    reviewed: 2026-11-27\\n    reference: docs/security-decision.md\\n"
+        }
+        self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "FAIL")
 
     def test_private_repository_route_check_is_not_applicable(self):
         self.assertEqual(self.evaluate({}, {"visibility": "private"}), "N/A")

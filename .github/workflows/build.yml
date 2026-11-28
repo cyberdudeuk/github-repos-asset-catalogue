@@ -28,6 +28,8 @@ jobs:
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga02.py" -v
       - name: Independent GA-03 YAML trigger regression tests
         run: python3 -I -m unittest discover -s tests -p "test_conformance_ga03.py" -v
+      - name: Independent GA-04 script injection regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga04.py" -v
       - name: Service design checks
         run: |
           cd build/dama

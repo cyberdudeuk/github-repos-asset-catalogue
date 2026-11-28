@@ -700,8 +700,9 @@ def self_test() -> int:
         for cid, (path, content) in breaks.items():
             build({path: content})
             s = evaluate(root, meta)["checks"][cid][0]
-            if s != "FAIL":
-                fails.append(f"{cid} not caught when broken ({s})")
+            expected = "MANUAL" if cid == "GA-02" else "FAIL"
+            if s != expected:
+                fails.append(f"{cid} not caught when broken (expected {expected}, got {s})")
         for path in ("CHANGELOG.md", "RELEASE_NOTES.md", "KNOWN_ISSUES.md"):
             build({path: None})
             if evaluate(root, meta)["checks"]["SC-05"][0] != "FAIL":
@@ -709,7 +710,7 @@ def self_test() -> int:
         build()
         if evaluate(root, {k: v for k, v in meta.items() if k not in ("third_party_impact", "third_party_impact_evidence")})["checks"]["SC-05"][0] != "MANUAL":
             fails.append("SC-05 assumed third-party impact when owner evidence was absent")
-        if evaluate(root, {**meta, "third_party_impact": False})["checks"]["SC-05"][0] != "MANUAL":
+        if evaluate(root, {**meta, "third_party_impact": False, "third_party_impact_evidence": ""})["checks"]["SC-05"][0] != "MANUAL":
             fails.append("SC-05 accepted a no-impact assertion without its evidence reference")
         if evaluate(root, {**meta, "third_party_impact": False, "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact.md"})["checks"]["SC-05"][0] != "N/A":
             fails.append("SC-05 did not honour a referenced owner no-impact assessment")

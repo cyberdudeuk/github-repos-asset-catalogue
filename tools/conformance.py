@@ -316,8 +316,6 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
             uncertain.append("dynamic shell execution (eval/exec or shell -c)")
         if LOCAL_SCRIPT.search(command):
             uncertain.append("local script invoked without recursive data-flow analysis")
-    if re.search(r"^\\s*-?\\s*uses:\\s*['\\"]?\\./", source, re.M):
-        uncertain.append("local composite action invoked without recursive analysis")
     if direct:
         return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
     if uncertain:

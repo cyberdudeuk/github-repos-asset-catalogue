@@ -27,7 +27,7 @@ This page sets out how to show, with evidence anyone can check, that a repositor
 
 ## Do it for your repository
 
-1. Run `python3 -I tools/conformance.py --self-test` to prove the checker still catches each problem it is meant to.
+1. Install the pinned YAML parser with `python3 -m pip install PyYAML==6.0.3`, then run `python3 -I tools/conformance.py --self-test` to prove the checker still catches each problem it is meant to.
 2. Run `sh tools/conformance_meta.sh OWNER/REPO > meta.json` (needs the GitHub CLI, signed in). It only reads settings.
    For a public repository, add an owner-reviewed impact decision to `meta.json` before running the checker. For example:
    ```json

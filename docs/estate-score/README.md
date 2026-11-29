@@ -107,6 +107,7 @@ Code scanning could not be seen from outside on 342 repositories (GitHub's built
 | D-RES-08 | Repositories whose owning team is recorded in a central register (GOV.UK repos.yml) failed AL-03 | A registered owner counts |
 | D-RES-09 | Code scanning set up through GitHub settings leaves no file, so outside scans marked it missing | Unknown where settings cannot be seen: left out of the score and the owner asked to confirm |
 | D-RES-10 | Where the owner's settings were readable, a repository with CodeQL default setup on still failed SH-03, and the remediation added a duplicate workflow that GitHub rejected | Default setup read from the API counts as code scanning; the duplicate workflow was removed from dam-policy-explorer |
+| D-RES-11 | Personal projects the owner runs alone by design were told to find a second maintainer, an action that cannot be taken | Where the owner declares a repository solo by design and it has a continuity note (MAINTAINERS.md), AL-02 is not applicable and listed as an accepted risk; tests cover both directions |
 ## Per-organisation reports
 
 - [gds-dtx: the new home](gds-dtx.md)

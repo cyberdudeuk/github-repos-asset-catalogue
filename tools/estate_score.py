@@ -241,7 +241,7 @@ def workflow_checks(repo: Repo) -> dict[str, bool | None]:
 
 def score_repo(repo: Repo, org_defaults: dict[str, bool], asof: dt.date, archived: bool = False,
                private: bool = False, owner_registered: bool = False, settings_visible: bool = True,
-               code_scanning_default: bool = False) -> dict:
+               code_scanning_default: bool = False, solo_by_design: bool = False) -> dict:
     fl = repo.lower
     res: dict[str, bool | None] = {}
     rn = readme_name(fl)
@@ -299,6 +299,14 @@ def score_repo(repo: Repo, org_defaults: dict[str, bool], asof: dt.date, archive
     recent = {e.lower() for d, e in commits if (asof - dt.date.fromisoformat(d[:10])).days <= 365
               and "[bot]" not in e and ("noreply" + "@" + "github.com") != e.lower()}
     res["AL-02"] = len(recent) >= 2
+    # D-RES-11: a personal project the owner has declared solo by design has no second maintainer to find. Asking for one
+    # is a non-action, so AL-02 becomes not applicable, but only where a continuity note (MAINTAINERS.md) says what
+    # happens if the owner is unavailable. The risk is still reported as accepted, never hidden.
+    accepted = []
+    if solo_by_design and not res["AL-02"]:
+        if has_any(fl, ["maintainers.md", "maintainers"]):
+            res["AL-02"] = None
+            accepted.append("AL-02")
     # D-RES-08: an owning team recorded in the organisation's central register (such as GOV.UK's repos.yml) counts.
     res["AL-03"] = res["DG-03"] or owner_registered or bool(OWNER_WORDS.search(readme)) or has_any(fl, ["maintainers.md", "maintainers", "owners"])
 
@@ -317,6 +325,8 @@ def score_repo(repo: Repo, org_defaults: dict[str, bool], asof: dt.date, archive
     earned = earned * 100 / possible if possible else 0.0
     return {
         "checks": res,
+        "accepted_risks": accepted,
+        "solo_by_design": solo_by_design,
         "score": round(earned, 1),
         "band": band(earned),
         "last_commit": last.isoformat() if last else None,
@@ -334,6 +344,9 @@ def actions_for(result: dict, kind: str) -> list[dict]:
                 continue  # an archived repository only needs to say so and keep its licence
             if result["checks"].get(cid) == "unknown":
                 action = "Confirm code scanning is on (Settings > Code security); if not, enable CodeQL default setup"
+            if cid == "AL-02" and result.get("solo_by_design"):
+                action = "Add MAINTAINERS.md: one maintainer by design, and what happens if the maintainer is unavailable"
+                effort = "10 minutes"
             out.append({"check": cid, "points": pts, "standard": std, "title": title, "action": action, "effort": effort})
     out.sort(key=lambda a: -a["points"])
     return out
@@ -376,7 +389,7 @@ def run(repos: list[str], out: Path, meta: dict, asof: dt.date, work: Path) -> l
             return {"repo": full, "error": "could not be read (private, renamed or deleted)"}
         res = score_repo(Repo(dest), defaults[owner], asof, m.get("archived", False), m.get("private", False),
                          m.get("owner_registered", False), m.get("settings_visible", False),
-                         m.get("code_scanning_default", False))
+                         m.get("code_scanning_default", False), m.get("solo_by_design", False))
         kind, inferred = classify(name, m.get("description", ""), m.get("archived", False), m.get("type"))
         target_band, target_score, why = TARGETS[kind]
         gap = None if target_score is None else max(0.0, round(target_score - res["score"], 1))
@@ -487,6 +500,20 @@ def selftest() -> int:
     bots = score_repo(Repo(_mk(GOOD, [("2026-11-01T00:00:00+00:00", "a@example.com"),
                                        ("2026-11-02T00:00:00+00:00", "49699333+dependabot[bot]" + "@" + "users.noreply.github.com")])), {}, ASOF)
     expect("AL-02 does not count a bot as a second maintainer", bots["checks"]["AL-02"] is False)
+    one_author = [("2026-11-01T00:00:00+00:00", "a@example.com")]
+    files = dict(GOOD); files["MAINTAINERS.md"] = "# Maintainers\n\nSole maintainer by design. Continuity: see below.\n"
+    solo_ok = score_repo(Repo(_mk(files, one_author)), {}, ASOF, solo_by_design=True)
+    expect("D-RES-11: solo by design with a continuity note makes AL-02 not applicable",
+           solo_ok["checks"]["AL-02"] is None and solo_ok["accepted_risks"] == ["AL-02"])
+    files = dict(GOOD); files.pop("MAINTAINERS.md", None)
+    solo_bare = score_repo(Repo(_mk(files, one_author)), {}, ASOF, solo_by_design=True)
+    expect("D-RES-11: solo by design without a continuity note still fails AL-02",
+           solo_bare["checks"]["AL-02"] is False and solo_bare["accepted_risks"] == [])
+    bare_action = next(a for a in actions_for(solo_bare, "tool") if a["check"] == "AL-02")["action"]
+    expect("D-RES-11: a solo-by-design repository is asked for a continuity note, not a second person",
+           bare_action.startswith("Add MAINTAINERS.md"))
+    expect("D-RES-11: without the owner's declaration a continuity note alone does not pass AL-02",
+           score_repo(Repo(_mk(dict(GOOD, **{"MAINTAINERS.md": "x"}), one_author)), {}, ASOF)["checks"]["AL-02"] is False)
     files = dict(GOOD); files.pop(".github/CODEOWNERS"); files["README.md"] = GOOD_README.replace("maintained by the Data team", "x")
     expect("AL-03 fails with no owner named", score_repo(Repo(_mk(files, TWO)), {}, ASOF)["checks"]["AL-03"] is False)
     # Organisation defaults: inherited files count, but a repository's own ISSUE_TEMPLATE folder hides the org's forms.
@@ -559,6 +586,8 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--repos")
     ap.add_argument("--meta")
+    ap.add_argument("--declarations", default="docs/estate-score/owner-declarations.json",
+                    help="owner decisions merged into --meta, such as solo_by_design")
     ap.add_argument("--out", default="out")
     ap.add_argument("--work", default=os.environ.get("RES_WORK", "/tmp/res-work"))
     ap.add_argument("--asof", default=dt.date.today().isoformat())
@@ -567,6 +596,11 @@ def main() -> int:
         return selftest()
     repos = [l.strip() for l in Path(a.repos).read_text().splitlines() if l.strip() and not l.startswith("#")]
     meta = json.loads(Path(a.meta).read_text()) if a.meta else {}
+    decl = Path(a.declarations)
+    if decl.exists():
+        # Owner decisions live in the repository, so a re-run anywhere applies them (D-RES-11).
+        for full, keys in json.loads(decl.read_text()).get("repos", {}).items():
+            meta.setdefault(full, {}).update({k: v for k, v in keys.items() if k != "why"})
     work = Path(a.work); work.mkdir(parents=True, exist_ok=True)
     rows = run(repos, Path(a.out), meta, dt.date.fromisoformat(a.asof), work)
     ok = [r for r in rows if "error" not in r]

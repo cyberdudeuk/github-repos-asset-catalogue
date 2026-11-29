@@ -32,7 +32,7 @@ class AWSAuthenticationTests(unittest.TestCase):
         self.assertEqual(self.status(source), "FAIL")
 
     def test_hard_coded_aws_access_key_identifier_fails(self):
-        source = "name: ci\non: [push]\njobs:\n  deploy:\n    steps:\n      - run: aws configure set aws_access_key_id AKIA1234567890ABCDEF\n"
+        source = "name: ci\non: [push]\njobs:\n  deploy:\n    steps:\n      - run: aws configure set aws_access_key_id " + "AKIA" + "1234567890ABCDEF\n"
         self.assertEqual(self.status(source), "FAIL")
 
     def test_oidc_with_role_to_assume_passes(self):

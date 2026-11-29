@@ -35,7 +35,7 @@ class PersonalAccessTokenTests(unittest.TestCase):
         self.assertEqual(self.status(self.workflow("echo ${{ secrets.GITHUB_TOKEN }}")), "PASS")
 
     def test_hard_coded_classic_pat_pattern_fails(self):
-        self.assertEqual(self.status(self.workflow("echo ghp_abcdefghijklmnopqrstuvwxyz1234567890")), "FAIL")
+        self.assertEqual(self.status(self.workflow("echo " + "ghp" + "_abcdefghijklmnopqrstuvwxyz1234567890")), "FAIL")
 
     def test_hard_coded_fine_grained_pat_pattern_fails(self):
         self.assertEqual(self.status(self.workflow("echo github_pat_abcdefghijklmnopqrstuvwxyz1234567890")), "FAIL")

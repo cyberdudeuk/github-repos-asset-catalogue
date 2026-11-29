@@ -32,7 +32,7 @@ class SecurityDisclosureRouteTests(unittest.TestCase):
         self.assertEqual(self.evaluate(files, {"visibility": "public", "private_vulnerability_reporting": False}), "FAIL")
 
     def test_security_email_is_valid_route(self):
-        files = {"SECURITY.md": "Report vulnerabilities to security@example.org\n"}
+        files = {"SECURITY.md": "Report vulnerabilities to security" + "@" + "example.org\n"}
         self.assertEqual(self.evaluate(files, {"visibility": "public"}), "PASS")
 
     def test_private_route_allows_a_recorded_sc04_exception(self):

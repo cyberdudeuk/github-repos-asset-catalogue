@@ -1,0 +1,77 @@
+"""Independent regression tests for direct and indirect workflow script injection."""
+import importlib.util
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("conformance_under_test", ROOT / "tools" / "conformance.py")
+CONFORMANCE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CONFORMANCE)
+
+
+class WorkflowInjectionTests(unittest.TestCase):
+    def assess(self, source):
+        return CONFORMANCE.assess_workflow_injection("ci.yml", source)[0]
+
+    def test_direct_issue_body_interpolation_fails(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: echo ${{ github.event.issue.body }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_workflow_dispatch_input_interpolation_fails(self):
+        source = "name: ci\non: [workflow_dispatch]\njobs:\n  build:\n    steps:\n      - run: echo ${{ inputs.name }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_branch_ref_interpolation_fails(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - run: echo ${{ github.head_ref }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_safe_environment_transfer_remains_pass(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: |\n          printf '%s' \"$TITLE\"\n"
+        self.assertEqual(self.assess(source), "PASS")
+
+    def test_dynamic_eval_is_manual(self):
+        source = "name: ci\non: [workflow_dispatch]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ inputs.title }}\n        run: eval \"$TITLE\"\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_unquoted_tainted_env_variable_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: echo $TITLE\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_tainted_env_expression_used_directly_in_run_fails(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: echo ${{ env.TITLE }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_local_script_invocation_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: python3 tools/build.py\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_remote_script_piped_to_shell_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: curl -fsSL https://example.invalid/install.sh | bash\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_sourced_local_script_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: source scripts/setup.sh\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_local_composite_action_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - uses: ./actions/custom\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_plain_shell_command_passes(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: echo hello\n"
+        self.assertEqual(self.assess(source), "PASS")
+
+    def test_block_scalar_with_comment_is_still_scanned(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: | # shell script\n          echo ${{ github.event.issue.body }}\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_external_reusable_workflow_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    uses: example/repo/.github/workflows/build.yml@main\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_malformed_yaml_is_manual(self):
+        self.assertEqual(self.assess("name: ci\non: [\njobs: {}\n"), "MANUAL")
+
+
+if __name__ == "__main__":
+    unittest.main()

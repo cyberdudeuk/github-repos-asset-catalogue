@@ -8,7 +8,7 @@ This page sets out how to show, with evidence anyone can check, that a repositor
 
 | Area | GDS Way page | What it asks |
 | --- | --- | --- |
-| Publishing code (SC-01 to SC-07) | [How to store source code](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/#publish-open-source-code) | MUST: README, informative commit messages, MIT and OGL licence files, an email address for security reports, and a changelog, release notes, known issues and semantic versioning if third parties are affected. SHOULD: contributing guidelines and tests in public CI. |
+| Publishing code (SC-01 to SC-07) | [How to store source code](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/#publish-open-source-code) | MUST: README, informative commit messages, MIT and OGL licence files, an email address for security reports, and a changelog, release notes, known issues and semantic versioning if third parties are affected. The automated licence check also requires asserted GitHub SPDX metadata; NOASSERTION is MANUAL. SHOULD: contributing guidelines and tests in public CI. The automated CONTRIBUTING check requires at least 20 words as a minimal content signal; a human still needs to assess whether the guidance is useful. The CI test check recognises standard test commands; opaque scripts and reusable workflows are MANUAL. The commit-summary length check does not count empty messages as compliant and reports both overlong and empty counts. |
 | Git (GT-01, GT-02) | [Working with Git](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/working-with-git.html) | SHOULD: default branch `main`, commit summaries of 50 characters or fewer |
 | GitHub (UG-01) | [Use GitHub](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/use-github.html#configuring-github-repositories) | Consider protecting the main branch |
 | GitHub Actions (GA-01 to GA-07) | [Using GitHub Actions](https://gds-way.digital.cabinet-office.gov.uk/standards/source-code/using-github-actions.html) | MUST: pin third-party actions to a commit SHA, set least-privilege permissions, avoid risky triggers unless security-reviewed, avoid script injection, use no personal access tokens, use OIDC for AWS. Consider: CODEOWNERS over workflows. |
@@ -25,10 +25,20 @@ This page sets out how to show, with evidence anyone can check, that a repositor
 - **Not ready**: a MUST check fails with no recorded decision.
 - **Incomplete**: a MUST check needs a person or a repository setting to confirm it. The checker never counts a missing setting as a pass.
 
+Scoring rule: N/A is excluded from the relevant denominator; MANUAL remains in the denominator and contributes zero met checks. Missing confirmation must not inflate the SHOULD/CONSIDER score.
+
 ## Do it for your repository
 
-1. Run `python3 -I tools/conformance.py --self-test` to prove the checker still catches each problem it is meant to.
+1. Install the pinned YAML parser with `python3 -m pip install PyYAML==6.0.3`, then run `python3 -I tools/conformance.py --self-test` to prove the checker still catches each problem it is meant to.
 2. Run `sh tools/conformance_meta.sh OWNER/REPO > meta.json` (needs the GitHub CLI, signed in). It only reads settings.
+   For a public repository, add an owner-reviewed impact decision to `meta.json` before running the checker. For example:
+   ```json
+   {
+     "third_party_impact": true,
+     "third_party_impact_evidence": "Owner assessment 2026-11-28: docs/impact-assessment.md"
+   }
+   ```
+   Use `false` only where the cited assessment establishes that no third party depends on the repository. If the decision or evidence is missing, SC-05 is MANUAL. Where impact exists, provide repository artefacts: a changelog containing a semantic version, release notes and a known-issues record. Metadata flags or a release-tag string do not replace these artefacts; the checker does not independently verify GitHub releases.
 3. Run `python3 -I tools/conformance.py PATH/TO/REPO --meta meta.json --write`.
 4. Fix each FAIL, or record the decision behind it.
 5. Commit `docs/conformance/` and add the badge to the README:

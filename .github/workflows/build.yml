@@ -13,13 +13,53 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: pip install qrcode==8.2 python-barcode==0.16.1
+      - run: pip install qrcode==8.2 python-barcode==0.16.1 pyyaml==6.0.3
       - name: Linters, failing on any finding (C-LINT-01, D-LINT-01)
         run: |
           pip install ruff==0.16.9
           ruff check .
           npm install --no-save --no-package-lock eslint@9.39.5 @eslint/js@9.39.5 globals@16.5.0
           npx eslint .
+      - name: Independent SC-03 licence metadata regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc03.py" -v
+      - name: Independent GT-02 commit summary regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_gt02.py" -v
+      - name: Independent SC-05 conformance regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc05.py" -v
+      - name: Independent SC-06 contributing guidance tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc06.py" -v
+      - name: Independent SC-07 public CI tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc07.py" -v
+      - name: Independent GA-01 action pinning regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga01.py" -v
+      - name: Independent SC-04 disclosure route regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc04.py" -v
+      - name: Independent SC-04 private route regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_sc04_routes.py" -v
+      - name: Independent GA-02 effective permissions regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga02.py" -v
+      - name: Independent GA-03 YAML trigger regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga03.py" -v
+      - name: Independent GA-04 script injection regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga04.py" -v
+      - name: Conformance checker self-test
+        run: python3 -I tools/conformance.py --self-test
+      - name: Independent conformance scoring regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_scoring.py" -v
+      - name: Independent GA-05 personal token regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga05.py" -v
+      - name: Independent GA-06 AWS OIDC regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga06.py" -v
+      - name: Independent GA-07 CODEOWNERS regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_ga07.py" -v
+      - name: Independent dependency policy regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_td.py" -v
+      - name: Independent visibility and handling regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_visibility.py" -v
+      - name: Independent security.txt publication regression tests
+        run: python3 -I -m unittest discover -s tests -p "test_conformance_vd01.py" -v
+      - name: Conformance metadata collector shell syntax
+        run: sh -n tools/conformance_meta.sh
       - name: Service design checks
         run: |
           cd build/dama
@@ -50,7 +90,6 @@ jobs:
         run: python3 -I build/tools/collect_decisions.py --self-test
       - name: publiccode.yml agrees with CITATION.cff, with its deliberate breaks (C-PC-01)
         run: |
-          pip install pyyaml==6.0.3
           python3 -I build/tools/check_publiccode.py --self-test
       - name: Sister portal check self-test (R73)
         run: python3 -I build/tools/check_sisters.py --self-test
@@ -78,7 +117,7 @@ jobs:
         run: git diff --exit-code -- build/dama build/geo build/catalogues build/v6 build/refresh/supplement.json build/refresh/supplement_checks.txt docs/user-guide docs/research .github/ISSUE_TEMPLATE
       - name: Security guardrails self-test (C-SEC-01n)
         run: cd build/dama && python3 -I security.py
-      - name: The published page is this commit's code, and the open edition (C-DIST-01, C-DIST-02)
+      - name: Published-page distribution verification (C-DIST-01 through C-DIST-05)
         # The full build needs internal-only inputs, so it runs in the private companion repository (ADR 0004).
         run: python3 -I build/tools/verify_dist.py
       - name: No personal or internal data (C-SAN-01)

@@ -106,3 +106,8 @@ Code scanning could not be seen from outside on 342 repositories (GitHub's built
 | D-RES-07 | Decision records named docs/arch/adr-001-*.md (alphagov's convention) failed DG-04 | Files named adr-NNN count wherever they sit |
 | D-RES-08 | Repositories whose owning team is recorded in a central register (GOV.UK repos.yml) failed AL-03 | A registered owner counts |
 | D-RES-09 | Code scanning set up through GitHub settings leaves no file, so outside scans marked it missing | Unknown where settings cannot be seen: left out of the score and the owner asked to confirm |
+## Per-organisation reports
+
+- [gds-dtx: the new home](gds-dtx.md)
+- [co-cddo: before deprecation](co-cddo.md)
+- [alphagov: GOV.UK register](alphagov.md)

@@ -1,0 +1,1 @@
+{"name": "CodeQL (pinned, least privilege)", "description": "Code scanning for public gds-dtx repositories, with actions pinned to commits and read-only tokens by default.", "iconName": "octicon shield-check", "categories": ["Code Scanning"]}

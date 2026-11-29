@@ -156,6 +156,8 @@ DEFECTS = [
      "A registered owner counts"),
     ("D-RES-09", "Code scanning set up through GitHub settings leaves no file, so outside scans marked it missing",
      "Unknown where settings cannot be seen: left out of the score and the owner asked to confirm"),
+    ("D-RES-10", "Where the owner's settings were readable, a repository with CodeQL default setup on still failed SH-03, and the remediation added a duplicate workflow that GitHub rejected",
+     "Default setup read from the API counts as code scanning; the duplicate workflow was removed from dam-policy-explorer"),
 ]
 
 if __name__ == "__main__":

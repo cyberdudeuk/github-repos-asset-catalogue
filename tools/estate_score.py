@@ -240,7 +240,8 @@ def workflow_checks(repo: Repo) -> dict[str, bool | None]:
 
 
 def score_repo(repo: Repo, org_defaults: dict[str, bool], asof: dt.date, archived: bool = False,
-               private: bool = False, owner_registered: bool = False, settings_visible: bool = True) -> dict:
+               private: bool = False, owner_registered: bool = False, settings_visible: bool = True,
+               code_scanning_default: bool = False) -> dict:
     fl = repo.lower
     res: dict[str, bool | None] = {}
     rn = readme_name(fl)
@@ -277,6 +278,10 @@ def score_repo(repo: Repo, org_defaults: dict[str, bool], asof: dt.date, archive
     res["SH-01"] = bool(repo.find(r"^\.github/dependabot\.ya?ml$")) or bool(
         repo.find(r"^(\.github/)?renovate(\.json5?|rc(\.json)?)?$|^\.renovaterc"))
     res.update(workflow_checks(repo))
+    if code_scanning_default and not res["SH-03"]:
+        # D-RES-10: GitHub's built-in CodeQL setup leaves no workflow file; where the owner's settings were read and it is
+        # on, code scanning is met. Adding a workflow there would be rejected as a duplicate configuration.
+        res["SH-03"] = True
     if not settings_visible and not res["SH-03"]:
         # D-RES-09: GitHub's built-in CodeQL setup leaves no file behind, and its settings cannot be read from outside,
         # so for repositories we cannot inspect a missing workflow is unknown, and those points leave the denominator.
@@ -370,7 +375,8 @@ def run(repos: list[str], out: Path, meta: dict, asof: dt.date, work: Path) -> l
         if not clone(full, dest):
             return {"repo": full, "error": "could not be read (private, renamed or deleted)"}
         res = score_repo(Repo(dest), defaults[owner], asof, m.get("archived", False), m.get("private", False),
-                         m.get("owner_registered", False), m.get("settings_visible", False))
+                         m.get("owner_registered", False), m.get("settings_visible", False),
+                         m.get("code_scanning_default", False))
         kind, inferred = classify(name, m.get("description", ""), m.get("archived", False), m.get("type"))
         target_band, target_score, why = TARGETS[kind]
         gap = None if target_score is None else max(0.0, round(target_score - res["score"], 1))
@@ -386,7 +392,7 @@ def run(repos: list[str], out: Path, meta: dict, asof: dt.date, work: Path) -> l
     with ThreadPoolExecutor(max_workers=int(os.environ.get("RES_WORKERS", "8"))) as pool:
         rows = list(pool.map(one, repos))
     (out / "scores.json").write_text(json.dumps({"asof": asof.isoformat(), "method": "tools/estate_score.py",
-                                                  "checks": [dict(zip(("id", "points", "standard", "title", "action", "effort"), c)) for c in CHECKS],
+                                                  "checks": [dict(zip(("id", "points", "standard", "title", "action", "effort"), c, strict=True)) for c in CHECKS],
                                                   "bands": BANDS, "targets": TARGETS, "org_defaults": defaults,
                                                   "rows": rows}, indent=1))
     with (out / "scores.csv").open("w", newline="") as fh:
@@ -539,6 +545,10 @@ def selftest() -> int:
     u = score_repo(Repo(_mk(f10, TWO)), {}, ASOF, settings_visible=False)
     expect("D-RES-09: unseen code scanning is unknown and leaves the denominator", u["checks"]["SH-03"] == "unknown" and u["score"] == 100)
     expect("D-RES-09: the action still asks the owner to confirm", any(a["check"] == "SH-03" for a in actions_for(u, "service or library")))
+    expect("D-RES-10: code scanning on through settings meets SH-03",
+           score_repo(Repo(_mk(f10, TWO)), {}, ASOF, code_scanning_default=True)["checks"]["SH-03"] is True)
+    expect("D-RES-10: without it, a visible repository with no scanning still fails",
+           score_repo(Repo(_mk(f10, TWO)), {}, ASOF, settings_visible=True)["checks"]["SH-03"] is False)
     expect("bands are ordered", [band(s) for s in (95, 80, 65, 45, 10)] == ["Exemplar", "Strong", "Sound", "Developing", "At risk"])
     print(f"{'FAIL' if fails else 'PASS'}: {fails} failure(s)")
     return 1 if fails else 0

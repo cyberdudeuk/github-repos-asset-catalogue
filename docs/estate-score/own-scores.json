@@ -1182,7 +1182,7 @@
    "target": "Exemplar",
    "target_reason": "Others build on it, so it should be the example they copy",
    "meets_target": false,
-   "gap": 13.0,
+   "gap": 8.0,
    "checks": {
     "FD-01": true,
     "FD-02": true,
@@ -1201,7 +1201,7 @@
     "DG-05": false,
     "SH-01": false,
     "SH-02": true,
-    "SH-03": false,
+    "SH-03": true,
     "SH-04": true,
     "SH-05": true,
     "SH-06": true,
@@ -1209,7 +1209,7 @@
     "AL-02": true,
     "AL-03": false
    },
-   "score": 77.0,
+   "score": 82.0,
    "band": "Strong",
    "last_commit": "2026-11-28",
    "recent_authors": 3,
@@ -1223,14 +1223,6 @@
      "title": "Dependency updates automated",
      "action": "Add .github/dependabot.yml for every package ecosystem used, including github-actions",
      "effort": "15 minutes"
-    },
-    {
-     "check": "SH-03",
-     "points": 5,
-     "standard": "OSSF SAST, GDSW",
-     "title": "Code scanning",
-     "action": "Add CodeQL (free for public repositories) or the OpenSSF Scorecard action",
-     "effort": "20 minutes"
     },
     {
      "check": "DG-03",

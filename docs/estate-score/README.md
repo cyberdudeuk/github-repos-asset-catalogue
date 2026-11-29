@@ -9,7 +9,7 @@ Scored on 2026-11-29 with [`tools/estate_score.py`](../../tools/estate_score.py)
 | gds-dtx | 34 | 41.7 | 42.6 | 1 | 0 | 1 | 3 | 14 | 16 |
 | co-cddo (being deprecated) | 117 | 46.5 | 44.2 | 3 | 0 | 4 | 24 | 40 | 49 |
 | alphagov (GOV.UK register) | 131 | 63.8 | 66.3 | 5 | 1 | 7 | 92 | 25 | 6 |
-| cyberdudeuk (this estate) | 30 | 85.4 | 86.0 | 16 | 13 | 13 | 3 | 1 | 0 |
+| cyberdudeuk (this estate) | 30 | 85.6 | 86.0 | 16 | 13 | 13 | 3 | 1 | 0 |
 | Other public-sector organisations in the catalogue | 92 | 55.3 | 54.8 | 2 | 0 | 14 | 24 | 42 | 12 |
 
 Archived repositories retired properly (archived, README says so, licence kept): 10 of 30.
@@ -40,8 +40,8 @@ Archived repositories retired properly (archived, README says so, licence kept):
 | CH-04 Security policy (own or organisation default) | 4 | 76 | 18% | Add SECURITY.md pointing to the vulnerability disclosure route | GH, OSSF Security-Policy, GDSW |
 | FD-02 README explains what it is | 4 | 34 | 8% | Open the README with two or three plain sentences on what this is and who it is for | GH, DTX |
 | FD-01 README present | 4 | 21 | 5% | Add a README.md | GH |
-| SH-03 Code scanning | 5 | 7 | 1% | Add CodeQL (free for public repositories) or the OpenSSF Scorecard action | OSSF SAST, GDSW |
 | SH-06 No secret-bearing files committed | 4 | 6 | 1% | Remove the file, rotate anything it held, and add it to .gitignore | GDSW, DTX |
+| SH-03 Code scanning | 5 | 6 | 1% | Add CodeQL (free for public repositories) or the OpenSSF Scorecard action | OSSF SAST, GDSW |
 
 Code scanning could not be seen from outside on 342 repositories (GitHub's built-in CodeQL setup leaves no file); those points are left out of their scores and the owner is asked to confirm.
 
@@ -106,6 +106,7 @@ Code scanning could not be seen from outside on 342 repositories (GitHub's built
 | D-RES-07 | Decision records named docs/arch/adr-001-*.md (alphagov's convention) failed DG-04 | Files named adr-NNN count wherever they sit |
 | D-RES-08 | Repositories whose owning team is recorded in a central register (GOV.UK repos.yml) failed AL-03 | A registered owner counts |
 | D-RES-09 | Code scanning set up through GitHub settings leaves no file, so outside scans marked it missing | Unknown where settings cannot be seen: left out of the score and the owner asked to confirm |
+| D-RES-10 | Where the owner's settings were readable, a repository with CodeQL default setup on still failed SH-03, and the remediation added a duplicate workflow that GitHub rejected | Default setup read from the API counts as code scanning; the duplicate workflow was removed from dam-policy-explorer |
 ## Per-organisation reports
 
 - [gds-dtx: the new home](gds-dtx.md)

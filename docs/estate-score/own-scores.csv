@@ -13,7 +13,7 @@ cyberdudeuk/knowledge-web,service or library,True,87.0,Strong,Exemplar,False,3.0
 cyberdudeuk/ndl-pubsec-mcp-private,service or library,True,80.0,Strong,Exemplar,False,10.0,2026-11-28,1,AL-02; FD-03; DG-03; DG-02; DG-04,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,,1,1,1,1,0,1
 cyberdudeuk/dam-returns-pipeline,service or library,True,62.0,Sound,Exemplar,False,28.0,2026-11-28,3,SH-01; CH-01; SH-02; FD-04; DG-03,1,1,1,0,1,0,1,1,1,0,1,0,0,1,0,0,0,,,,1,1,1,0
 cyberdudeuk/dcat-ap-uk,service or library,True,100.0,Exemplar,Exemplar,True,0.0,2026-11-28,2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-cyberdudeuk/dam-policy-explorer,service or library,True,77.0,Strong,Exemplar,False,13.0,2026-11-28,3,SH-01; SH-03; DG-03; AL-03; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,0
+cyberdudeuk/dam-policy-explorer,service or library,True,82.0,Strong,Exemplar,False,8.0,2026-11-28,3,SH-01; DG-03; AL-03; DG-04; DG-05,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,0
 cyberdudeuk/dq-commons,service or library,True,100.0,Exemplar,Exemplar,True,0.0,2026-11-28,3,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 cyberdudeuk/legacy-technology-observatory,service or library,True,88.0,Strong,Exemplar,False,2.0,2026-11-28,2,SH-03; DG-03; AL-03,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,0
 cyberdudeuk/pubsec-tech-hub,service or library,True,84.0,Strong,Exemplar,False,6.0,2026-11-28,1,SH-03; AL-02; DG-03; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,0,1

@@ -1,0 +1,17 @@
+{
+  "about": "Decisions only the repository owner can make, applied by tools/estate_score.py on every run. Each entry says why.",
+  "repos": {
+    "cyberdudeuk/cyberdudeuk.github.io": {
+      "solo_by_design": true,
+      "why": "Personal project with one maintainer by design and AI-assisted upkeep (owner, 29 Nov 2026). Needs MAINTAINERS.md to take effect."
+    },
+    "cyberdudeuk/black-mixed-heritage": {
+      "solo_by_design": true,
+      "why": "Personal project with one maintainer by design and AI-assisted upkeep (owner, 29 Nov 2026). Needs MAINTAINERS.md to take effect."
+    },
+    "cyberdudeuk/uk-youth-parliament-amplify": {
+      "solo_by_design": true,
+      "why": "Personal project with one maintainer by design and AI-assisted upkeep (owner, 29 Nov 2026). Needs MAINTAINERS.md to take effect."
+    }
+  }
+}

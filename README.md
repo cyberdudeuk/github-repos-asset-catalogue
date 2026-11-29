@@ -110,6 +110,7 @@ The hubs are in the order most people need them:
 
 ### Judging a project before you rely on it
 
+- **How well is it run?** The [Repository Excellence Score](docs/estate-score/README.md) rates 434 public-sector repositories out of 100: a clear front door, community files, documentation, security hygiene and signs that someone still looks after it. Each gets a band, the standard it should aim for, and the fixes that would close the gap. Score any repository yourself with `python3 tools/estate_score.py`.
 - **Is it part of a live service?** Every project has one of these labels, in plain words:
   - seen in live operations
   - likely supports a service

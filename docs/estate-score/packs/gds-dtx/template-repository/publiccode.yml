@@ -1,0 +1,19 @@
+# Machine-readable description so catalogues can find and reuse this repository (https://yml.publiccode.tools/).
+publiccodeYmlVersion: "0.4"
+name: Repository name
+url: "https://github.com/gds-dtx/repository-name"
+platforms: [web]
+developmentStatus: development
+softwareType: standalone/web
+description:
+  en:
+    shortDescription: One sentence on what this is.
+legal:
+  license: MIT
+  mainCopyrightOwner: Crown copyright
+maintenance:
+  type: internal
+  contacts: []
+localisation:
+  localisationReady: false
+  availableLanguages: [en]

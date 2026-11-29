@@ -1,0 +1,32 @@
+repo,kind,kind_inferred,score,band,target,meets_target,gap,last_commit,recent_authors,top_actions,FD-01,FD-02,FD-03,FD-04,FD-05,CH-01,CH-02,CH-03,CH-04,CH-05,DG-01,DG-02,DG-03,DG-04,DG-05,SH-01,SH-02,SH-03,SH-04,SH-05,SH-06,AL-01,AL-02,AL-03
+cyberdudeuk/govukOS,service or library,True,84.0,Strong,Exemplar,False,6.0,2026-11-27,1,AL-02; FD-03; SH-04; DG-02,1,1,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,,0,1,1,1,0,1
+cyberdudeuk/cdo-connect-hub,service or library,True,100.0,Exemplar,Exemplar,True,0.0,2026-11-29,3,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,,1,1,1,1,1,1
+cyberdudeuk/ndl-pubsec-mcp,service or library,True,95.0,Exemplar,Exemplar,True,0.0,2026-11-29,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/github-repos-asset-catalogue,tool or guidance,True,100.0,Exemplar,Strong,True,0.0,2026-11-29,2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+cyberdudeuk/cyberdudeuk.github.io,service or library,True,95.0,Exemplar,Exemplar,True,0.0,2026-11-29,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/start-a-business-uk,service or library,True,82.0,Strong,Exemplar,False,8.0,2026-11-29,3,SH-03; DG-01; DG-03; AL-03; DG-04,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,0
+cyberdudeuk/uk-youth-parliament-amplify,service or library,True,92.0,Exemplar,Exemplar,True,0.0,2026-11-24,2,DG-03; SH-04,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1
+cyberdudeuk/ai-capability-governance,service or library,True,95.0,Exemplar,Exemplar,True,0.0,2026-11-29,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/cyberdudeuk,profile or configuration,False,85.0,Strong,Sound,True,0.0,2026-11-28,2,DG-01; DG-03; CH-05; DG-04; DG-05,1,1,1,1,1,1,1,1,1,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1
+cyberdudeuk/dam-capability-playbooks,tool or guidance,True,95.0,Exemplar,Strong,True,0.0,2026-11-28,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/knowledge-web,service or library,True,87.0,Strong,Exemplar,False,3.0,2026-11-23,1,AL-02; DG-03; SH-04,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,1
+cyberdudeuk/ndl-pubsec-mcp-private,service or library,True,80.0,Strong,Exemplar,False,10.0,2026-11-28,1,AL-02; FD-03; DG-03; DG-02; DG-04,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,,1,1,1,1,0,1
+cyberdudeuk/dam-returns-pipeline,service or library,True,62.0,Sound,Exemplar,False,28.0,2026-11-28,3,SH-01; CH-01; SH-02; FD-04; DG-03,1,1,1,0,1,0,1,1,1,0,1,0,0,1,0,0,0,,,,1,1,1,0
+cyberdudeuk/dcat-ap-uk,service or library,True,100.0,Exemplar,Exemplar,True,0.0,2026-11-28,2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+cyberdudeuk/dam-policy-explorer,service or library,True,77.0,Strong,Exemplar,False,13.0,2026-11-28,3,SH-01; SH-03; DG-03; AL-03; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,0
+cyberdudeuk/dq-commons,service or library,True,100.0,Exemplar,Exemplar,True,0.0,2026-11-28,3,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+cyberdudeuk/legacy-technology-observatory,service or library,True,88.0,Strong,Exemplar,False,2.0,2026-11-28,2,SH-03; DG-03; AL-03,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,0
+cyberdudeuk/pubsec-tech-hub,service or library,True,84.0,Strong,Exemplar,False,6.0,2026-11-28,1,SH-03; AL-02; DG-03; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,0,1
+cyberdudeuk/github-repos-asset-catalogue-internal,tool or guidance,True,82.0,Strong,Strong,True,0.0,2026-11-28,2,CH-01; FD-04; FD-05; DG-04; DG-05,1,1,1,0,0,0,1,1,1,1,1,1,1,0,0,1,1,,1,1,1,1,1,1
+cyberdudeuk/chatbot,service or library,True,64.0,Sound,Exemplar,False,26.0,2026-11-24,1,SH-02; AL-02; FD-05; DG-01; DG-03,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,1,0,,,,1,1,0,0
+cyberdudeuk/plainspoken,service or library,True,94.0,Exemplar,Exemplar,True,0.0,2026-11-25,2,SH-04; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1
+cyberdudeuk/awards-and-recognition-hub,service or library,True,91.0,Exemplar,Exemplar,True,0.0,2026-11-24,1,AL-02; DG-01,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/opengovernment-uk,service or library,True,83.0,Strong,Exemplar,False,7.0,2026-11-24,2,SH-01; SH-03; DG-02; DG-04,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1
+cyberdudeuk/earning-learning-training,tool or guidance,True,85.0,Strong,Strong,True,0.0,2026-11-23,2,SH-03; DG-01; DG-03; DG-04,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,1
+cyberdudeuk/young-person-360,service or library,True,85.0,Strong,Exemplar,False,5.0,2026-11-23,2,SH-03; DG-01; DG-03; DG-04,1,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1,1,1,1
+cyberdudeuk/black-mixed-heritage,service or library,True,95.0,Exemplar,Exemplar,True,0.0,2026-11-22,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+cyberdudeuk/whole-life-360,service or library,True,91.0,Exemplar,Exemplar,True,0.0,2026-11-22,2,DG-03; DG-02; DG-04,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,,1,1,1,1,1,1
+cyberdudeuk/icip,service or library,True,72.0,Sound,Exemplar,False,18.0,2026-11-15,2,SH-01; CH-01; DG-03; CH-05; DG-02,1,1,1,1,1,0,1,1,1,0,1,0,0,0,1,0,1,,1,1,1,1,1,0
+cyberdudeuk/personal-portfolio,service or library,True,78.0,Strong,Exemplar,False,12.0,2026-11-15,2,CH-01; DG-01; DG-03; CH-05; DG-02,1,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,,1,1,1,1,1,1
+cyberdudeuk/innovation-lab,service or library,True,41.0,Developing,Exemplar,False,49.0,2026-05-26,1,SH-01; SH-02; AL-02; FD-01; FD-02,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,,,,1,1,0,0
+cyberdudeuk/legacy-code-observatory,archived,False,38.0,At risk,Retired properly,False,,2026-11-24,1,CH-01; FD-05,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,,,1,1,0,0

@@ -1,0 +1,463 @@
+repo,kind,kind_inferred,score,band,target,meets_target,gap,last_commit,recent_authors,top_actions,FD-01,FD-02,FD-03,FD-04,FD-05,CH-01,CH-02,CH-03,CH-04,CH-05,DG-01,DG-02,DG-03,DG-04,DG-05,SH-01,SH-02,SH-03,SH-04,SH-05,SH-06,AL-01,AL-02,AL-03
+Crown-Commercial-Service/ccs-contract-map,service or library,True,52.6,Developing,Exemplar,False,37.4,2026-11-19,5,SH-01; CH-01; SH-03; FD-04; CH-02,1,1,1,0,1,0,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,1,1,0
+DEFRA/cdp-uploader,service or library,True,58.9,Developing,Exemplar,False,31.1,2026-11-16,6,SH-01; SH-03; CH-02; DG-03; SH-04,1,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,1,?,0,0,1,1,1,0
+DEFRA/defra-identity-hapi-plugin,,,,unreadable
+DEFRA/digital-form-builder,service or library,True,40.0,Developing,Exemplar,False,50.0,2024-09-03,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+DEFRA/ffc-demo-calculation-service,prototype or experiment,True,42.1,Developing,Sound,False,17.9,2024-07-03,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,?,,,1,0,0,0
+DEFRA/flood-app,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-26,6,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,1,1,?,1,0,1,1,1,0
+DEFRA/fmp-app,service or library,True,58.9,Developing,Exemplar,False,31.1,2026-11-26,3,SH-01; SH-03; CH-02; DG-03; SH-04,1,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,1,?,0,0,1,1,1,0
+DEFRA/interactive-map,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-27,5,SH-03; FD-03; CH-02; SH-04; SH-05,1,1,0,1,1,1,0,0,1,1,1,0,1,0,0,1,1,?,0,0,1,1,1,1
+DEFRA/land-grants-api.,,,,unreadable
+DEFRA/os-map-ref,service or library,True,52.6,Developing,Exemplar,False,37.4,2022-05-06,0,AL-01; SH-03; AL-02; CH-02; DG-01,1,1,1,1,1,1,0,0,1,0,0,1,0,0,0,1,1,?,0,0,1,0,0,0
+DEFRA/pnpm-spike,prototype or experiment,True,57.9,Developing,Sound,False,2.1,2026-04-14,3,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,0
+DEFRA/quke,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-05-07,1,SH-03; AL-02; CH-02; DG-01; DG-03,1,1,1,1,1,1,0,0,1,0,0,1,0,0,0,1,1,?,0,0,1,1,0,0
+DFE-Digital/academy-transfers-api,service or library,True,51.0,Developing,Exemplar,False,39.0,2024-10-08,0,AL-01; CH-01; AL-02; FD-04; FD-05,1,1,1,0,0,0,0,1,1,0,0,1,1,0,0,1,1,1,0,0,1,0,0,1
+DFE-Digital/apply-for-teacher-training,service or library,True,76.0,Strong,Exemplar,False,14.0,2026-11-27,6,FD-03; CH-02; DG-03; SH-04; CH-05,1,1,0,1,1,1,0,1,1,0,1,1,0,1,0,1,1,1,0,1,1,1,1,0
+DFE-Digital/claim-additional-payments-for-teaching,service or library,True,82.0,Strong,Exemplar,False,8.0,2026-11-27,6,CH-02; DG-03; SH-04; SH-05; DG-05,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,0,1,1,1,1
+DFE-Digital/dfe-analytics,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-26,4,CH-01; SH-03; CH-02; DG-03; SH-04,1,1,1,1,1,0,0,1,1,0,1,1,0,1,0,1,1,?,0,0,1,1,1,1
+DFE-Digital/dfe-analytics.,,,,unreadable
+DFE-Digital/eapim-platform-api,service or library,True,30.5,At risk,Exemplar,False,59.5,2024-11-07,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+DFE-Digital/get-into-teaching-api,service or library,True,75.0,Strong,Exemplar,False,15.0,2026-11-12,8,CH-02; DG-03; SH-04; CH-05; DG-02,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,1,1,1,0,1,1,1,1,0
+DFE-Digital/login.dfe.jwt-strategies.,,,,unreadable
+DFE-Digital/teacher-training-api,service or library,True,83.0,Strong,Exemplar,False,7.0,2026-11-27,5,CH-02; SH-04; SH-05; DG-02; DG-05,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,1,1,1
+Defra/quke,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-05-07,1,SH-03; AL-02; CH-02; DG-01; DG-03,1,1,1,1,1,1,0,0,1,0,0,1,0,0,0,1,1,?,0,0,1,1,0,0
+LBHackney-IT/discretionary-business-grants,service or library,True,37.9,At risk,Exemplar,False,52.1,2024-09-05,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+LBHackney-IT/repairs-hub-frontend,service or library,True,49.5,Developing,Exemplar,False,40.5,2026-11-26,4,SH-01; CH-01; SH-02; SH-03; FD-03,1,1,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,?,,,1,1,1,1
+ONSdigital/aims-spark,,,,unreadable
+ONSdigital/dp-upload-service,,,,unreadable
+ONSdigital/log.go,,,,unreadable
+ONSdigital/zebedee,service or library,True,49.5,Developing,Exemplar,False,40.5,2026-11-23,4,SH-01; CH-01; SH-02; SH-03; FD-04,1,1,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,?,,,1,1,1,1
+OfqualGovUK/ofqual-register-api,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-10-29,2,SH-01; SH-02; SH-03; FD-03; DG-01,1,1,0,1,1,1,1,0,1,0,0,0,1,0,0,0,0,?,,,1,1,1,1
+OrdnanceSurvey/osbng-r,service or library,True,45.8,Developing,Exemplar,False,44.2,2025-07-07,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,0,1,0,0,0,0,1,0,0,0,1,0,0,?,,,1,0,0,0
+Public-Health-Scotland/Public-Health-Scotland,service or library,True,37.9,At risk,Exemplar,False,52.1,2026-08-26,2,SH-01; CH-01; SH-02; SH-03; FD-03,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,?,1,1,1,1,1,0
+Public-Health-Scotland/knowledge-base,service or library,True,65.3,Sound,Exemplar,False,24.7,2026-11-24,2,SH-01; SH-03; CH-04; DG-01; DG-03,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+Public-Health-Scotland/list-localities-profiles,service or library,True,65.3,Sound,Exemplar,False,24.7,2026-11-23,7,SH-03; FD-03; CH-02; CH-04; DG-01,1,1,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,?,0,1,1,1,1,1
+Public-Health-Scotland/phsstyles,service or library,True,55.8,Developing,Exemplar,False,34.2,2026-07-13,9,SH-02; SH-03; CH-02; CH-04; DG-01,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,?,0,1,1,1,1,0
+Public-Health-Scotland/phstemplates,tool or guidance,True,46.3,Developing,Strong,False,28.7,2026-09-21,1,SH-02; SH-03; AL-02; FD-04; CH-02,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,?,0,1,1,1,0,0
+Public-Health-Scotland/phsverse,service or library,True,47.4,Developing,Exemplar,False,42.6,2026-07-12,4,SH-02; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,?,0,1,1,1,1,0
+Public-Health-Scotland/slfhelper,service or library,True,63.2,Sound,Exemplar,False,26.8,2026-02-11,1,SH-03; AL-02; CH-04; DG-01; DG-03,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,1,1,?,0,0,1,1,0,0
+ScotGovAnalysis/RtoSQLServer,service or library,True,36.8,At risk,Exemplar,False,53.2,2026-05-01,1,SH-01; SH-03; AL-02; FD-04; FD-05,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,?,0,0,1,1,0,0
+SkillsFundingAgency/das-commitments,service or library,True,55.8,Developing,Exemplar,False,34.2,2026-11-27,9,SH-01; SH-02; SH-03; FD-04; CH-02,1,1,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,?,,,1,1,1,1
+SkillsFundingAgency/das-findapprenticeship-api,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-11-18,9,SH-01; SH-02; SH-03; CH-02; CH-04,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0,0,0,?,,,1,1,1,1
+The-Strategy-Unit/n,,,,unreadable
+The-Strategy-Unit/r,,,,unreadable
+UKForeignOffice/loi-application-service,service or library,True,40.0,Developing,Exemplar,False,50.0,2026-11-17,6,SH-01; CH-01; SH-03; FD-04; FD-05,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,?,0,0,1,1,1,0
+UKHomeOffice/clamav-http.,,,,unreadable
+UKHomeOffice/docker-clamav,service or library,True,43.2,Developing,Exemplar,False,46.8,2020-02-13,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+UKHomeOffice/modern-slavery,service or library,True,51.6,Developing,Exemplar,False,38.4,2026-11-13,11,SH-02; SH-03; CH-02; CH-04; DG-01,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,?,0,0,1,1,1,0
+UKHomeOfficeForms/hof,service or library,True,65.3,Sound,Exemplar,False,24.7,2026-11-13,9,SH-03; CH-02; CH-04; DG-03; SH-04,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,1,1,?,0,0,1,1,1,0
+acteng/atip,service or library,True,58.9,Developing,Exemplar,False,31.1,2026-08-19,3,SH-01; SH-03; CH-02; CH-04; DG-03,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,1,?,0,1,1,1,1,0
+alan-turing-institute/bridge-data-platform,service or library,True,33.7,At risk,Exemplar,False,56.3,2020-09-28,0,SH-01; AL-01; SH-03; AL-02; FD-04,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+alan-turing-institute/rsd-engineeringcourse,service or library,True,42.1,Developing,Exemplar,False,47.9,2024-06-03,0,SH-01; AL-01; SH-03; AL-02; FD-03,1,1,0,1,1,1,0,0,0,0,1,0,0,0,0,0,1,?,0,1,1,0,0,0
+alan-turing-institute/uatk-spc,service or library,True,41.1,Developing,Exemplar,False,48.9,2026-08-03,1,SH-01; SH-03; AL-02; FD-03; FD-05,1,1,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1,?,0,0,1,1,0,0
+alphagov/account-api,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-27,4,SH-03; FD-03; FD-04; CH-02; DG-03,1,1,0,0,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,0,1,1,1
+alphagov/asset-manager,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-24,8,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/authenticating-proxy,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-26,7,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/blinkenjs,service or library,True,47.4,Developing,Exemplar,False,42.6,2023-04-17,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/bouncer,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-11-24,5,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/bulk-changer,service or library,True,53.7,Developing,Exemplar,False,36.3,2026-11-19,7,CH-01; SH-03; FD-03; FD-05; CH-02,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/bulk-merger,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-19,6,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/collections,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-27,10,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/collections-publisher,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-27,8,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/content-block-manager,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-27,6,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/content-block-picker,service or library,True,61.1,Sound,Exemplar,False,28.9,2026-11-27,2,CH-01; SH-03; FD-04; CH-02; DG-01,1,1,1,0,1,0,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/content-data-admin,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-27,2,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/content-data-api,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-24,2,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/content-modelling-e2e,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-11-17,5,CH-01; SH-03; FD-04; CH-02; DG-01,1,1,1,0,1,0,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/content-store,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-24,8,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/content-tagger,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-19,10,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/courts-api,service or library,True,32.6,At risk,Exemplar,False,57.4,2015-07-03,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/data-community-tech-docs,tool or guidance,True,54.7,Developing,Strong,False,20.3,2026-11-19,6,SH-01; CH-01; SH-03; FD-03; CH-02,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,0,1,?,0,1,1,1,1,1
+alphagov/email-alert-api,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,8,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/email-alert-frontend,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,6,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/email-alert-service,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-27,5,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/fact-check-manager,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,8,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/fastly-dataform,,,,unreadable
+alphagov/feedback,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-27,6,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/finder-frontend,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-27,6,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/frontend,service or library,True,78.9,Strong,Exemplar,False,11.1,2026-11-27,5,SH-03; DG-03; SH-04; SH-05; CH-05,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/g,,,,unreadable
+alphagov/ga4-dataform,service or library,True,46.3,Developing,Exemplar,False,43.7,2026-09-28,7,SH-01; CH-01; SH-03; FD-03; FD-05,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/ga4-user-admin,,,,unreadable
+alphagov/gds-api-adapters,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-25,8,SH-03; FD-03; CH-02; DG-01; DG-03,1,1,0,1,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/gds-looker,,,,unreadable
+alphagov/gds-sso,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-20,10,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govspeak,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-24,9,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govspeak-preview,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-26,7,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govu,,,,unreadable
+alphagov/govuk-,,,,unreadable
+alphagov/govuk-ai-accelerator,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-10-14,7,SH-01; SH-03; FD-03; FD-04; DG-03,1,1,0,0,1,1,1,1,1,0,1,1,0,1,0,0,1,?,0,0,1,1,1,1
+alphagov/govuk-ai-accelerator-generator-e2e-testing-framework,,,,unreadable
+alphagov/govuk-ai-accelerator-tooling,,,,unreadable
+alphagov/govuk-ai-accelerator-tw-accelerator,,,,unreadable
+alphagov/govuk-ai-graph-tools,tool or guidance,True,50.5,Developing,Strong,False,24.5,2026-11-12,9,SH-01; CH-01; SH-03; FD-03; CH-02,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/govuk-browser-extension,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-10-21,12,CH-01; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-chat,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-25,6,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-chat-evaluation,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-11-23,3,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-chat-monitoring,,,,unreadable
+alphagov/govuk-chat-opensearch,service or library,True,56.8,Developing,Exemplar,False,33.2,2026-02-25,2,SH-01; CH-01; SH-02; SH-03; FD-04,1,1,1,0,1,0,0,1,1,0,1,0,0,0,0,0,0,?,,,1,1,1,1
+alphagov/govuk-chat-v1-iterations-2026,,,,unreadable
+alphagov/govuk-cli,tool or guidance,True,68.4,Sound,Strong,False,6.6,2026-11-26,9,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-content-api-docs,tool or guidance,True,60.0,Sound,Strong,False,15.0,2026-11-25,6,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-content-publishing-guidance,tool or guidance,True,64.2,Sound,Strong,False,10.8,2026-11-26,6,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-content-schemas,service or library,True,47.4,Developing,Exemplar,False,42.6,2022-11-24,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/govuk-crd-library,service or library,True,46.3,Developing,Exemplar,False,43.7,2026-11-17,2,SH-01; CH-01; SH-03; FD-04; FD-05,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/govuk-data-infrastructure,infrastructure as code,True,62.1,Sound,Strong,False,12.9,2026-11-27,4,CH-01; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,?,1,1,1,1,1,1
+alphagov/govuk-dependabot-merger,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-26,8,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-dependency-checker,service or library,True,53.7,Developing,Exemplar,False,36.3,2026-11-16,9,CH-01; SH-03; FD-03; FD-04; CH-02,1,1,0,0,1,0,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-design-guide,tool or guidance,True,69.5,Sound,Strong,False,5.5,2026-10-13,8,CH-01; SH-03; FD-05; CH-02; DG-03,1,1,1,1,0,0,0,1,1,1,1,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-developer-docs,tool or guidance,True,64.2,Sound,Strong,False,10.8,2026-11-26,17,SH-03; FD-03; CH-02; DG-01; DG-03,1,1,0,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-display-screen,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-09-08,2,CH-01; SH-03; FD-04; CH-02; DG-01,1,1,1,0,1,0,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-dns-tf,,,,unreadable
+alphagov/govuk-docker,service or library,True,86.3,Strong,Exemplar,False,3.7,2026-11-24,19,SH-03; DG-03; SH-04; CH-05; DG-05,1,1,1,1,1,1,1,1,1,0,1,1,0,1,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-e2e-tests,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-26,6,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-explore-prototype-2,prototype or experiment,True,30.5,At risk,Sound,False,29.5,2020-09-17,0,SH-01; AL-01; SH-02; SH-03; AL-02,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/govuk-fastly,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-24,10,CH-01; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,0,0,1,1,0,0,0,1,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-fastly-secrets,,,,unreadable
+alphagov/govuk-feedback-dataform,service or library,True,38.9,At risk,Exemplar,False,51.1,2026-11-26,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,?,,,1,1,0,1
+alphagov/govuk-feedback-processing,,,,unreadable
+alphagov/govuk-fron,,,,unreadable
+alphagov/govuk-frontend,service or library,True,91.6,Exemplar,Exemplar,True,0.0,2026-11-27,4,SH-03; SH-04; DG-04; DG-05,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-guix,service or library,True,30.5,At risk,Exemplar,False,59.5,2022-03-07,0,SH-01; AL-01; SH-02; SH-03; AL-02,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/govuk-helm-charts,infrastructure as code,True,68.4,Sound,Strong,False,6.6,2026-11-29,2,SH-03; FD-04; FD-05; CH-02; SH-04,1,1,1,0,0,1,0,1,1,0,1,0,1,0,0,1,1,?,0,1,0,1,1,1
+alphagov/govuk-infrastructure,infrastructure as code,True,71.0,Sound,Strong,False,4.0,2026-11-27,18,FD-04; FD-05; CH-02; SH-04; SH-05,1,1,1,0,0,1,0,1,1,1,1,0,1,1,0,1,1,1,0,0,0,1,1,1
+alphagov/govuk-job-request-operator,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-24,7,SH-03; CH-02; DG-01; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-knowledge-graph-gcp,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-24,2,SH-03; FD-03; CH-02; DG-03; SH-04,1,1,0,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-knowledge-graph-search,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-06,3,CH-01; SH-03; FD-04; CH-02; DG-01,1,1,1,0,1,0,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-measures-pipeline,,,,unreadable
+alphagov/govuk-mirror,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-27,4,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-pact-broker,service or library,True,55.8,Developing,Exemplar,False,34.2,2026-10-30,4,SH-03; FD-03; FD-04; FD-05; CH-02,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-platform-internal,,,,unreadable
+alphagov/govuk-polling-dataform,service or library,True,52.1,Developing,Exemplar,False,37.9,2025-11-17,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,1
+alphagov/govuk-preview-app,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-27,9,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-prototype-kit,prototype or experiment,True,84.0,Strong,Sound,True,0.0,2026-11-19,5,DG-01; SH-04; SH-05; DG-04; DG-05,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,1,1
+alphagov/govuk-replatform-test-app,service or library,True,56.8,Developing,Exemplar,False,33.2,2026-11-19,10,SH-01; SH-03; FD-04; CH-02; DG-01,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/govuk-reports-prototype,prototype or experiment,True,63.2,Sound,Sound,True,0.0,2026-07-01,3,SH-01; SH-02; SH-03; CH-02; DG-01,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,1,1,1
+alphagov/govuk-rfcs,service or library,True,50.5,Developing,Exemplar,False,39.5,2026-09-25,10,SH-01; CH-01; SH-03; FD-03; CH-02,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/govuk-rota-announcer,,,,unreadable
+alphagov/govuk-rota-generator,,,,unreadable
+alphagov/govuk-ruby-images,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-19,10,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-s3-mirror,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-27,3,CH-01; SH-03; FD-03; CH-02; DG-01,1,1,0,1,1,0,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-social-data,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-11-26,2,CH-01; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk-synthetic-test-app,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-25,4,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-synthetic-test-app-canary,service or library,True,50.5,Developing,Exemplar,False,39.5,2026-11-29,0,SH-03; AL-02; FD-03; FD-04; FD-05,1,1,0,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,0,1
+alphagov/govuk-toolbox-image,tool or guidance,True,60.0,Sound,Strong,False,15.0,2026-11-24,12,SH-03; FD-03; FD-04; FD-05; CH-02,1,1,0,0,0,1,0,1,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk-user-reviewer,,,,unreadable
+alphagov/govuk-youtube-dataform,service or library,True,48.4,Developing,Exemplar,False,41.6,2026-11-25,3,SH-01; CH-01; SH-02; SH-03; FD-03,1,1,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,?,,,1,1,1,1
+alphagov/govuk-zendesk-dataform,service or library,True,53.7,Developing,Exemplar,False,36.3,2026-09-21,1,SH-01; SH-02; SH-03; AL-02; FD-03,1,1,0,0,1,1,0,1,1,0,0,0,1,0,0,0,0,?,,,1,1,0,1
+alphagov/govuk_ab_testing,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-27,8,SH-03; FD-05; CH-02; DG-01; DG-03,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_admin_template,tool or guidance,True,75.8,Strong,Strong,True,0.0,2026-10-21,8,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,1,1,1,1,1
+alphagov/govuk_app_config,service or library,True,77.9,Strong,Exemplar,False,12.1,2026-11-26,10,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,1,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_chat_private,,,,unreadable
+alphagov/govuk_content_block_tools,tool or guidance,True,69.5,Sound,Strong,False,5.5,2026-11-26,7,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,1,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_document_types,service or library,True,63.2,Sound,Exemplar,False,26.8,2026-11-23,7,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_message_queue_consumer,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-24,9,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_personalisation,service or library,True,63.2,Sound,Exemplar,False,26.8,2026-11-26,5,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_prototype_kit,prototype or experiment,True,84.0,Strong,Sound,True,0.0,2026-11-19,5,DG-01; SH-04; SH-05; DG-04; DG-05,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,1,1,1,0,0,1,1,1,1
+alphagov/govuk_publishing_components,service or library,True,73.7,Sound,Exemplar,False,16.3,2026-11-27,5,SH-03; FD-03; CH-02; DG-03; SH-04,1,1,0,1,1,1,0,1,1,0,1,1,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_schemas,service or library,True,63.2,Sound,Exemplar,False,26.8,2026-11-24,9,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_sidekiq,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-24,9,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_test,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-19,4,SH-03; FD-05; CH-02; DG-01; DG-03,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/govuk_web_banners,service or library,True,65.3,Sound,Exemplar,False,24.7,2026-11-27,5,CH-01; SH-03; CH-02; DG-01; DG-03,1,1,1,1,1,0,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/gsd-api,service or library,True,43.2,Developing,Exemplar,False,46.8,2018-03-28,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/hmrc-manuals-api,tool or guidance,True,64.2,Sound,Strong,False,10.8,2026-11-24,5,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/licensify,,,,unreadable
+alphagov/link-checker-api,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-24,6,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/local-links-manager,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-27,7,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/locations-api,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-27,3,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/manuals-publisher,tool or guidance,True,64.2,Sound,Strong,False,10.8,2026-11-26,7,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/nokodiff,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-23,10,SH-03; FD-05; CH-02; DG-01; DG-03,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/notifications-manuals,tool or guidance,True,31.6,At risk,Strong,False,43.4,2026-02-02,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+alphagov/notify-api,service or library,True,47.4,Developing,Exemplar,False,42.6,2016-02-08,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+alphagov/optic14n,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-24,11,SH-03; FD-05; CH-02; DG-01; DG-03,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/paste-html-to-govspeak,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-10-20,8,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/places-manager,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,5,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/plek,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-19,4,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/public-asset-checker,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-27,3,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/publisher,service or library,True,83.2,Strong,Exemplar,False,6.8,2026-11-27,9,SH-03; SH-04; SH-05; CH-05; DG-02,1,1,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,?,0,0,1,1,1,1
+alphagov/publishing-api,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-27,7,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/rack-logstasher,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-19,5,SH-03; FD-05; CH-02; DG-01; DG-03,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/rails_translation_manager,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-27,7,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/release,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-19,5,SH-03; FD-03; FD-04; CH-02; DG-03,1,1,0,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/router,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-18,7,SH-03; FD-03; CH-02; DG-03; SH-04,1,1,0,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/rubocop-govuk,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-11-23,4,SH-03; FD-05; DG-01; DG-03; SH-04,1,1,1,1,0,1,1,1,1,0,0,1,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/seal,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-20,13,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/search-admin,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-27,6,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/search-analytics,service or library,True,38.9,At risk,Exemplar,False,51.1,2024-07-03,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,?,0,1,1,0,0,0
+alphagov/search-api,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,5,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/search-api-v2,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,7,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/search-api-v2-beta-features,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-27,5,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/search-api-v2-dataform,service or library,True,54.7,Developing,Exemplar,False,35.3,2026-08-13,4,SH-01; CH-01; SH-03; CH-02; DG-01,1,1,1,1,1,0,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+alphagov/service-manual-publisher,tool or guidance,True,64.2,Sound,Strong,False,10.8,2026-11-27,4,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/short-url-manager,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-11-27,3,SH-03; FD-03; FD-04; FD-05; CH-02,1,1,0,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/signon,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-25,4,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/smart-answers,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-27,8,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/specialist-publisher,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-11-27,6,SH-03; FD-04; CH-02; DG-03; SH-04,1,1,1,0,1,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+alphagov/support,service or library,True,72.6,Sound,Exemplar,False,17.4,2026-11-26,7,SH-03; CH-02; DG-03; SH-04; SH-05,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/support-api,service or library,True,68.4,Sound,Exemplar,False,21.6,2026-11-27,5,SH-03; FD-05; CH-02; DG-03; SH-04,1,1,1,1,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/tech-docs-monitor,tool or guidance,True,67.4,Sound,Strong,False,7.6,2026-11-25,6,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,1,0,0,0,0,0,1,1,?,1,0,1,1,1,1
+alphagov/tech-docs-template,tool or guidance,True,67.4,Sound,Strong,False,7.6,2026-11-25,2,SH-03; FD-03; FD-05; CH-02; DG-01,1,1,0,1,0,1,0,1,1,1,0,1,0,0,0,1,1,?,1,0,1,1,1,0
+alphagov/terraform-govuk-infrastructure-sensitive,,,,unreadable
+alphagov/terraform-govuk-tfe-workspacer,infrastructure as code,True,51.6,Developing,Strong,False,23.4,2026-03-06,1,SH-01; SH-03; AL-02; FD-05; CH-02,1,1,1,1,0,1,0,1,1,0,0,0,0,0,0,0,1,?,0,0,1,1,0,1
+alphagov/transition,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-11-25,6,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,1,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/travel-advice-publisher,service or library,True,64.2,Sound,Exemplar,False,25.8,2026-11-26,5,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,1
+alphagov/verify-local-patterns,tool or guidance,True,58.9,Developing,Strong,False,16.1,2018-03-27,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,?,,,1,0,0,0
+alphagov/verify-matching-service-adapter,service or library,True,60.0,Sound,Exemplar,False,30.0,2023-06-05,0,AL-01; SH-02; SH-03; AL-02; FD-03,1,1,0,1,1,1,0,1,1,0,1,1,0,1,0,1,0,?,,,1,0,0,0
+alphagov/whitehall,service or library,True,66.3,Sound,Exemplar,False,23.7,2026-11-27,7,SH-03; FD-04; FD-05; CH-02; DG-03,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0,1,1,?,0,0,1,1,1,1
+co-cddo/.github,profile or configuration,True,28.4,At risk,Sound,False,31.6,2026-09-11,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+co-cddo/BaselineCommission,service or library,True,29.5,At risk,Exemplar,False,60.5,2023-02-21,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/Find-and-Lint-OpenAPI-Specs,service or library,True,37.9,At risk,Exemplar,False,52.1,2022-07-25,0,SH-01; AL-01; SH-03; AL-02; FD-04,1,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,1,?,1,0,1,0,0,0
+co-cddo/MoG-Navigator,service or library,True,49.5,Developing,Exemplar,False,40.5,2026-07-30,1,SH-01; SH-03; AL-02; FD-03; FD-04,1,1,0,0,1,1,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,1,0,0
+co-cddo/SbD,service or library,True,58.9,Developing,Exemplar,False,31.1,2026-10-08,3,SH-01; SH-02; SH-03; FD-03; CH-02,1,1,0,1,1,1,0,1,1,1,0,0,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/ai.security,service or library,True,20.5,At risk,Exemplar,False,69.5,2025-04-02,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/algorithmic-transparency-recording-standard,tool or guidance,True,39.5,At risk,Strong,False,35.5,2025-07-04,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/api-catalogue,tool or guidance,True,86.3,Strong,Strong,True,0.0,2026-11-02,6,SH-03; FD-03; FD-05; DG-02; DG-05,1,1,0,1,0,1,1,1,1,1,1,0,1,1,0,1,1,?,1,1,1,1,1,1
+co-cddo/api-catalogue-analysis,tool or guidance,True,28.9,At risk,Strong,False,46.1,2025-06-17,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/api-catalogue-data-source,tool or guidance,True,45.8,Developing,Strong,False,29.2,2025-05-29,0,SH-01; AL-01; SH-03; AL-02; FD-03,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,?,1,1,1,0,0,0
+co-cddo/api-data-exchange-community,service or library,True,35.8,At risk,Exemplar,False,54.2,2021-12-17,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/api-spec-linter,archived,False,43.2,Developing,Retired properly,False,,2023-03-31,0,CH-01,1,1,1,1,1,0,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,0,0,0
+co-cddo/api-spec-linter-docs,archived,False,29.5,At risk,Retired properly,False,,2023-03-07,0,CH-01; FD-05,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/api-standards-linting,tool or guidance,True,57.0,Developing,Strong,False,18.0,2023-06-13,0,AL-01; AL-02; FD-03; FD-04; FD-05,1,1,0,0,0,1,0,0,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,1
+co-cddo/auto-origin,service or library,True,23.2,At risk,Exemplar,False,66.8,2022-12-01,0,SH-01; AL-01; SH-02; SH-03; AL-02,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/aws-nuke,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-03-04,5,SH-03; FD-03; FD-05; DG-03; SH-04,1,1,0,1,0,1,1,0,1,0,1,0,0,0,0,1,1,?,0,0,1,1,1,0
+co-cddo/aws-route53-parked-govuk-domain,service or library,True,29.5,At risk,Exemplar,False,60.5,2022-04-05,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/aws-sandbox,prototype or experiment,True,23.2,At risk,Sound,False,36.8,2024-02-23,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/bimi,service or library,True,28.9,At risk,Exemplar,False,61.1,2024-12-18,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,0,0,0,0
+co-cddo/c-af-econ-ai-exposure-analysis,service or library,True,35.8,At risk,Exemplar,False,54.2,2024-08-20,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/c-af-hub,service or library,True,41.1,Developing,Exemplar,False,48.9,2024-07-18,0,AL-01; CH-01; SH-02; SH-03; AL-02,1,1,0,0,1,0,0,0,1,0,1,0,0,0,0,1,0,?,,,1,0,0,0
+co-cddo/c-af-people-index-gds,service or library,True,35.3,At risk,Exemplar,False,54.7,2025-04-22,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/cddo-domains-terraform,infrastructure as code,True,49.0,Developing,Strong,False,26.0,2026-08-18,1,CH-01; AL-02; FD-03; FD-04; CH-02,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,1,0,1,1,1,0,0
+co-cddo/cddo-openapi-documentation-generator,tool or guidance,True,28.9,At risk,Strong,False,46.1,2025-04-15,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/ckan-docker,service or library,True,34.7,At risk,Exemplar,False,55.3,2023-06-28,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,1
+co-cddo/cloud-insights,archived,False,33.7,At risk,Retired properly,True,,2021-12-02,0,,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/cloudmaturity,tool or guidance,True,70.0,Sound,Strong,False,5.0,2026-04-27,1,AL-02; CH-02; DG-01; DG-03; CH-05,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0
+co-cddo/cms-prototype,prototype or experiment,True,35.8,At risk,Sound,False,24.2,2023-11-02,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-architecture,tool or guidance,True,33.2,At risk,Strong,False,41.8,2025-03-21,0,SH-01; AL-01; SH-03; AL-02; FD-03,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/data-catalogue,prototype or experiment,True,31.6,At risk,Sound,False,28.4,2023-03-31,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/data-catalogue-metadata,tool or guidance,True,33.2,At risk,Strong,False,41.8,2025-03-28,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-catalogue-prototypes,prototype or experiment,True,44.2,Developing,Sound,False,15.8,2024-04-25,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-catalogue-qa,tool or guidance,True,25.3,At risk,Strong,False,49.7,2023-03-29,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-ethics-framework-poc,prototype or experiment,True,42.6,Developing,Sound,False,17.4,2025-10-02,0,AL-01; CH-01; SH-03; AL-02; FD-03,1,1,0,1,1,0,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,0,0,0
+co-cddo/data-exchange-patterns,tool or guidance,True,16.8,At risk,Strong,False,58.2,2021-12-22,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-marketplace-alpha,archived,False,35.3,At risk,Retired properly,False,,2025-01-14,0,CH-01,1,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/data-marketplace-api,archived,False,37.9,At risk,Retired properly,False,,2023-10-31,0,CH-01,1,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-marketplace-beta,service or library,True,53.2,Developing,Exemplar,False,36.8,2025-07-08,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,1
+co-cddo/data-marketplace-beta-datashare,service or library,True,53.2,Developing,Exemplar,False,36.8,2025-06-04,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,1
+co-cddo/data-marketplace-beta-users,service or library,True,53.2,Developing,Exemplar,False,36.8,2025-06-04,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,1
+co-cddo/data-marketplace-infrastructure,infrastructure as code,True,35.3,At risk,Strong,False,39.7,2025-08-01,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/data-node-prototype,prototype or experiment,True,24.7,At risk,Sound,False,35.3,2025-07-11,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-sharing-risk-framework,tool or guidance,True,44.2,Developing,Strong,False,30.8,2026-10-21,2,SH-01; SH-02; SH-03; FD-03; FD-04,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/data-software-catalogue,archived,False,35.8,At risk,Retired properly,True,,2023-10-31,0,,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-transit,service or library,True,16.8,At risk,Exemplar,False,73.2,,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/data-transit-qa,service or library,True,16.8,At risk,Exemplar,False,73.2,,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/dataconnect,archived,False,46.3,Developing,Retired properly,False,,2023-10-09,0,FD-05,1,1,1,0,0,1,0,0,1,0,1,0,0,0,0,0,1,?,1,1,1,0,0,0
+co-cddo/datax,tool or guidance,True,25.3,At risk,Strong,False,49.7,2022-05-06,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/dds,prototype or experiment,True,38.9,At risk,Sound,False,21.1,2023-09-29,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,1
+co-cddo/dds-journeys,service or library,True,16.8,At risk,Exemplar,False,73.2,2023-02-01,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/dea-register,service or library,True,35.0,At risk,Exemplar,False,55.0,2022-12-16,0,SH-01; AL-01; SH-02; AL-02; FD-03,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0
+co-cddo/dea-register-frontend,service or library,True,38.4,At risk,Exemplar,False,51.6,2025-10-09,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,1
+co-cddo/demo-docs,archived,False,26.8,At risk,Retired properly,False,,2024-12-11,0,CH-01; FD-05,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/dm-client-demo,prototype or experiment,True,38.4,At risk,Sound,False,21.6,2025-09-18,0,AL-01; CH-01; SH-03; AL-02; FD-03,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,0,0,0
+co-cddo/docker-exercises,tool or guidance,True,35.8,At risk,Strong,False,39.2,2023-10-10,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/domains-django-govuk,service or library,True,37.4,At risk,Exemplar,False,52.6,2025-06-06,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/domains-register-a-govuk-domain,service or library,True,70.5,Sound,Exemplar,False,19.5,2026-10-29,5,SH-03; CH-02; DG-01; DG-03; CH-03,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,1,1,?,1,1,1,1,1,0
+co-cddo/domains-ucd-prototypes,prototype or experiment,True,52.6,Developing,Sound,False,7.4,2026-11-20,4,SH-01; SH-02; SH-03; FD-04; CH-02,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/domains-webcaf,service or library,True,52.6,Developing,Exemplar,False,37.4,2026-11-24,4,SH-01; CH-01; SH-03; CH-02; DG-03,1,1,1,1,1,0,0,0,1,0,1,0,0,0,0,0,1,?,0,0,1,1,1,0
+co-cddo/dot,service or library,True,29.5,At risk,Exemplar,False,60.5,2024-10-18,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/email-echo,service or library,True,28.9,At risk,Exemplar,False,61.1,2024-12-16,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/esda-builder,archived,False,27.4,At risk,Retired properly,False,,2024-03-18,0,CH-01; FD-05,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/federated-api-model,service or library,True,61.0,Sound,Exemplar,False,29.0,2023-04-24,0,AL-01; AL-02; FD-03; FD-04; CH-02,1,1,0,0,1,1,0,0,1,0,0,0,1,1,0,1,1,1,1,1,1,0,0,1
+co-cddo/federated-api-model-contracts,service or library,True,31.6,At risk,Exemplar,False,58.4,2022-01-05,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/find-support-after-a-fit-note,service or library,True,50.0,Developing,Exemplar,False,40.0,2025-06-26,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/form-extractor-prototype_testing,prototype or experiment,True,44.2,Developing,Sound,False,15.8,2024-05-21,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/future-data-architecture,service or library,True,51.6,Developing,Exemplar,False,38.4,2026-11-02,2,CH-01; SH-03; FD-03; FD-04; FD-05,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,1,1,?,0,1,1,1,1,0
+co-cddo/gc3-action-modules,service or library,True,24.7,At risk,Exemplar,False,65.3,2025-02-13,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/gc3-terraform-module-monitoring,infrastructure as code,True,42.6,Developing,Strong,False,32.4,2024-12-16,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,1,1,0,0,0,0,1,0,0,1,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/gc3-vuln-reporting-iac,infrastructure as code,True,46.3,Developing,Strong,False,28.7,2026-11-26,4,SH-01; SH-03; FD-03; FD-04; CH-02,1,1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,0
+co-cddo/gccc-dns,infrastructure as code,True,16.8,At risk,Strong,False,58.2,2023-01-13,0,SH-01; AL-01; CH-01; SH-02; SH-03,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/gccc-infrastructure,archived,False,26.8,At risk,Retired properly,False,,2024-12-13,0,FD-05,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/gda-ideas-bulk-ai-exposure,service or library,True,26.8,At risk,Exemplar,False,63.2,2025-02-20,0,SH-01; AL-01; SH-02; SH-03; AL-02,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/gds-idea-ai-reviewer,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-11-26,4,SH-03; CH-02; DG-01; SH-04; SH-05,1,1,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-app-auth,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-10-02,2,SH-03; FD-05; CH-02; SH-04; SH-05,1,1,1,1,0,1,0,0,1,0,1,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-app-drop,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-10-02,2,SH-03; FD-04; CH-02; DG-01; SH-04,1,1,1,0,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,1,1,1,1,1
+co-cddo/gds-idea-app-kit,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-10-06,5,SH-03; FD-04; CH-02; SH-04; SH-05,1,1,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-app-templates,archived,False,56.8,Developing,Retired properly,True,,2026-05-20,2,,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/gds-idea-box2.0,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-10-01,4,SH-03; FD-04; CH-02; SH-04; SH-05,1,1,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-cdk-constructs-new,service or library,True,80.0,Strong,Exemplar,False,10.0,2026-11-12,6,SH-03; SH-04; SH-05; CH-03; CH-05,1,1,1,1,1,1,1,0,1,0,1,0,1,1,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-dia,service or library,True,73.7,Sound,Exemplar,False,16.3,2026-11-27,4,SH-03; FD-04; CH-02; SH-04; CH-03,1,1,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,?,0,1,1,1,1,1
+co-cddo/gds-idea-dpf-qual-insights-survey,tool or guidance,True,57.9,Developing,Strong,False,17.1,2026-08-07,1,SH-01; SH-03; AL-02; CH-02; DG-03,1,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,1,0,0
+co-cddo/gds-idea-gh-kit,tool or guidance,True,61.1,Sound,Strong,False,13.9,2026-10-07,3,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-llmbo,service or library,True,54.7,Developing,Exemplar,False,35.3,2026-08-04,5,SH-01; SH-03; FD-05; CH-02; DG-03,1,1,1,1,0,1,0,0,1,0,1,0,0,0,0,0,1,?,0,0,1,1,1,0
+co-cddo/gds-idea-migrate-auto-version,tool or guidance,True,55.8,Developing,Strong,False,19.2,2026-09-09,2,SH-02; SH-03; FD-04; FD-05; CH-02,1,1,1,0,0,1,0,0,1,0,0,0,0,0,0,1,0,?,,,1,1,1,0
+co-cddo/gds-idea-pkg-aws-econ,service or library,True,61.1,Sound,Exemplar,False,28.9,2026-07-23,2,SH-03; FD-04; FD-05; CH-02; DG-01,1,1,1,0,0,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-pkg-awsprofile,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-08-27,3,SH-03; CH-02; DG-01; SH-04; SH-05,1,1,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-pkg-oc,service or library,True,73.7,Sound,Exemplar,False,16.3,2026-10-07,2,SH-03; FD-04; CH-02; SH-04; CH-03,1,1,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,?,0,1,1,1,1,1
+co-cddo/gds-idea-pkg-sharepoint,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-10-01,5,SH-03; FD-04; CH-02; DG-01; SH-04,1,1,1,0,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,1,1,1,1,1
+co-cddo/gds-idea-pkg-tf,infrastructure as code,True,65.3,Sound,Strong,False,9.7,2026-11-16,2,SH-03; FD-04; CH-02; DG-01; SH-04,1,1,1,0,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-pkg-uvl,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-09-14,2,SH-03; CH-02; DG-01; SH-04; SH-05,1,1,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/gds-idea-pkg-zscaler-fix,service or library,True,61.1,Sound,Exemplar,False,28.9,2026-08-06,2,SH-03; FD-04; CH-02; DG-01; SH-04,1,1,1,0,1,1,0,0,1,0,0,0,1,0,0,1,1,?,0,0,0,1,1,1
+co-cddo/gds-idea-pypi,service or library,True,44.2,Developing,Exemplar,False,45.8,2026-10-13,2,SH-01; CH-01; SH-03; FD-03; FD-04,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+co-cddo/gds-idea-ragchat-agent,service or library,True,42.6,Developing,Exemplar,False,47.4,2025-08-19,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,0,1,0,0,1,1,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/gds-idea-terraform-modules,infrastructure as code,True,36.8,At risk,Strong,False,38.2,2026-09-02,2,SH-01; CH-01; SH-02; SH-03; FD-02,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,?,0,1,1,1,1,1
+co-cddo/gds-idea-workflows-catalogue,tool or guidance,True,50.5,Developing,Strong,False,24.5,2026-10-26,7,SH-01; SH-03; FD-03; CH-02; DG-01,1,1,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,1,1,0
+co-cddo/gds-ideas-chai,service or library,True,54.2,Developing,Exemplar,False,35.8,2025-04-17,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/get-help-if-you-have-a-health-condition,service or library,True,50.0,Developing,Exemplar,False,40.0,2025-06-26,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/get-tech-certified,service or library,True,43.7,Developing,Exemplar,False,46.3,2025-10-13,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/implement-security.txt,service or library,True,33.7,At risk,Exemplar,False,56.3,2023-09-13,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/innovation-sandbox-on-aws,prototype or experiment,True,74.7,Sound,Sound,True,0.0,2025-12-17,3,SH-01; SH-02; SH-03; DG-03; AL-03,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/innovation-sandbox-on-aws-approver,archived,False,67.4,Sound,Retired properly,True,,2026-06-16,1,,1,1,1,1,1,1,0,0,1,0,1,0,0,1,0,1,1,?,0,1,1,1,0,0
+co-cddo/innovation-sandbox-on-aws-billing-seperator,archived,False,54.7,Developing,Retired properly,False,,2026-04-27,1,CH-01,1,1,1,1,1,0,0,0,1,0,0,0,0,0,0,1,1,?,0,1,1,1,0,0
+co-cddo/innovation-sandbox-on-aws-client,archived,False,64.2,Sound,Retired properly,True,,2026-04-27,1,,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,1,1,?,1,1,1,1,0,1
+co-cddo/innovation-sandbox-on-aws-costs,archived,False,54.7,Developing,Retired properly,False,,2026-04-27,1,CH-01,1,1,1,1,1,0,0,0,1,0,1,0,0,0,0,1,1,?,0,0,1,1,0,0
+co-cddo/innovation-sandbox-on-aws-deployer,archived,False,56.8,Developing,Retired properly,True,,2026-02-28,1,,1,1,0,0,1,1,0,0,1,0,1,0,0,0,0,1,1,?,0,1,1,1,0,0
+co-cddo/innovation-sandbox-on-aws-ou-metrics,archived,False,47.4,Developing,Retired properly,False,,2026-03-04,1,FD-05,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+co-cddo/innovation-sandbox-on-aws-utils,archived,False,46.3,Developing,Retired properly,True,,2026-05-27,1,,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,1,0,?,0,0,1,1,0,0
+co-cddo/internet-listener,tool or guidance,True,46.3,Developing,Strong,False,28.7,2024-01-15,0,SH-01; AL-01; SH-03; AL-02; FD-05,1,1,1,1,0,1,0,0,1,0,1,0,0,0,0,0,1,?,0,1,1,0,0,0
+co-cddo/knowledge-hub,archived,False,27.4,At risk,Retired properly,False,,2023-10-31,0,CH-01,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/linked-data,service or library,True,35.8,At risk,Exemplar,False,54.2,2024-01-19,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/linting-tooling-architecture-decisions,tool or guidance,True,27.4,At risk,Strong,False,47.6,2022-12-16,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,?,,,1,0,0,0
+co-cddo/localgov-drupal-container,service or library,True,61.1,Sound,Exemplar,False,28.9,2026-01-23,2,SH-03; FD-04; CH-02; DG-01; DG-03,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,1,1,1
+co-cddo/lthc-prototype,prototype or experiment,True,43.7,Developing,Sound,False,16.3,2025-06-13,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/metadata-from-api-spec,tool or guidance,True,38.4,At risk,Strong,False,36.6,2025-08-28,0,AL-01; CH-01; SH-03; AL-02; FD-03,1,1,0,0,1,0,0,0,1,0,0,0,0,0,0,1,1,?,0,0,1,0,0,0
+co-cddo/mta-sts-template,tool or guidance,True,58.5,Developing,Strong,False,16.5,2025-10-24,0,AL-01; AL-02; FD-03; FD-04; CH-02,1,1,0,0,1,1,0,0,1,0,1,0,0,0,0,1,1,1,0,1,1,0,0,1
+co-cddo/mta-sts.digital.cabinet-office.gov.uk,service or library,True,55.0,Developing,Exemplar,False,35.0,2024-02-19,0,AL-01; AL-02; FD-03; FD-04; CH-02,1,1,0,0,1,1,0,0,1,0,1,0,0,0,0,1,1,1,0,1,1,0,0,1
+co-cddo/mta-sts.gc3.security.gov.uk,service or library,True,58.5,Developing,Exemplar,False,31.5,2025-01-16,0,AL-01; AL-02; FD-03; FD-04; CH-02,1,1,0,0,1,1,0,0,1,0,1,0,0,0,0,1,1,1,0,1,1,0,0,1
+co-cddo/ndx,archived,False,72.0,Sound,Retired properly,True,,2026-06-16,1,,1,1,1,1,1,1,0,1,1,0,1,0,0,1,0,1,1,1,0,1,1,1,0,0
+co-cddo/ndx-try-arch,archived,False,52.6,Developing,Retired properly,False,,2026-04-28,1,CH-01; FD-05,1,1,1,0,0,0,0,0,1,0,1,0,0,1,0,1,1,?,0,1,1,1,0,0
+co-cddo/ndx-try-aws-isb,archived,False,26.8,At risk,Retired properly,False,,2025-11-21,0,FD-05,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/ndx-try-aws-lza,archived,False,32.6,At risk,Retired properly,False,,2025-12-19,1,CH-01; FD-05,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+co-cddo/ndx-try-aws-scp,archived,False,64.2,Sound,Retired properly,False,,2026-05-05,2,CH-01,1,1,1,1,1,0,0,0,1,0,1,0,0,0,0,1,1,?,0,1,1,1,1,0
+co-cddo/ndx-try-aws-terraform,archived,False,46.3,Developing,Retired properly,False,,2026-04-27,1,CH-01; FD-05,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,?,1,1,1,1,0,0
+co-cddo/ndx_try_aws_scenarios,archived,False,74.7,Sound,Retired properly,True,,2026-05-29,1,,1,1,1,1,1,1,0,0,1,0,1,0,1,1,0,1,1,?,0,1,1,1,0,1
+co-cddo/ocdo-data-foundations,service or library,True,28.4,At risk,Exemplar,False,61.6,2026-08-03,1,SH-01; SH-03; AL-02; FD-01; FD-02,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,?,0,0,1,1,0,0
+co-cddo/octo-observability-agentic-sdlc,service or library,True,56.8,Developing,Exemplar,False,33.2,2026-10-21,3,SH-01; SH-02; SH-03; CH-02; DG-01,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+co-cddo/octo-observability-compliance-scraper,service or library,True,65.0,Sound,Exemplar,False,25.0,2026-05-12,2,SH-01; CH-02; DG-01; DG-03; CH-03,1,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0
+co-cddo/octo-observability-public-workflows,service or library,True,81.0,Strong,Exemplar,False,9.0,2026-09-14,1,AL-02; DG-01; CH-03; DG-02; DG-04,1,1,1,1,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,1,1,1,0,1
+co-cddo/octo-observability-sbom-service,service or library,True,75.0,Strong,Exemplar,False,15.0,2026-09-03,2,FD-04; CH-02; DG-01; CH-03; CH-05,1,1,1,0,1,1,0,0,1,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1
+co-cddo/open-standards,tool or guidance,True,43.2,Developing,Strong,False,31.8,2020-02-28,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,?,,,1,0,0,1
+co-cddo/public-suffix-list-fork,service or library,True,49.5,Developing,Exemplar,False,40.5,2023-12-04,0,SH-01; AL-01; SH-03; AL-02; FD-03,1,1,0,1,1,1,1,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,1
+co-cddo/pythagoras-in-the-ai-world,service or library,True,28.9,At risk,Exemplar,False,61.1,2025-06-18,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/rAPId-API-demo,prototype or experiment,True,71.0,Sound,Sound,True,0.0,2022-05-17,0,AL-01; AL-02; FD-03; FD-05; CH-02,1,1,0,1,0,1,0,1,1,1,1,0,1,1,0,1,1,1,1,1,1,0,0,1
+co-cddo/rapid,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-06-09,4,SH-01; SH-03; FD-04; FD-05; DG-03,1,1,1,0,0,1,1,0,1,0,1,1,0,0,0,0,1,?,0,0,1,1,1,0
+co-cddo/recipe-app-api-devops-training,service or library,True,35.8,At risk,Exemplar,False,54.2,2024-01-29,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/security.gov.uk-iac,infrastructure as code,True,35.8,At risk,Strong,False,39.2,2026-11-27,11,SH-01; CH-01; SH-03; FD-02; FD-03,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+co-cddo/simple-salesforce,service or library,True,47.4,Developing,Exemplar,False,42.6,2022-10-25,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,1,1,0,0,1,0,1,1,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/status-page,archived,False,63.7,Sound,Retired properly,True,,2025-10-26,0,,1,1,1,1,1,1,0,0,1,0,1,0,0,1,0,1,1,?,0,1,1,0,0,0
+co-cddo/tech-docs-api-spec-linter,tool or guidance,True,36.8,At risk,Strong,False,38.2,2022-12-22,0,SH-01; AL-01; SH-03; AL-02; FD-03,1,1,0,1,0,1,0,0,1,1,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+co-cddo/temp-json-schema,archived,False,16.8,At risk,Retired properly,False,,2024-08-14,0,CH-01; FD-05,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+co-cddo/terraform-aws-focus,infrastructure as code,True,72.0,Sound,Strong,False,3.0,2026-09-24,3,SH-01; FD-03; DG-01; CH-03; CH-05,1,1,0,1,1,1,1,0,1,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1
+co-cddo/terraform-aws-focus-sync,infrastructure as code,True,45.3,Developing,Strong,False,29.7,2026-05-05,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+co-cddo/terraform-azure-focus,infrastructure as code,True,72.6,Sound,Strong,False,2.4,2026-11-17,3,SH-03; CH-02; DG-01; DG-03; SH-04,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,1
+co-cddo/ukgov-metadata-exchange-model,service or library,True,47.0,Developing,Exemplar,False,43.0,2026-11-20,1,SH-01; AL-02; FD-03; FD-04; FD-05,1,1,0,0,0,1,0,0,1,1,1,0,0,0,0,0,1,1,0,0,1,1,0,0
+co-cddo/zerotrust-cloud-identity,archived,False,41.6,Developing,Retired properly,False,,2025-05-14,0,FD-05,1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+companieshouse/chs-kafka-schemas,,,,unreadable
+companieshouse/depe,,,,unreadable
+companieshouse/dependency-check-suppressions,,,,unreadable
+companieshouse/terraform-modules,,,,unreadable
+cyberdudeuk/github-repos-asset-catalogue,tool or guidance,True,100.0,Exemplar,Strong,True,0.0,2026-11-29,2,,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+cyberdudeuk/github-repos-asset-catalogue-internal,tool or guidance,True,81.1,Strong,Strong,True,0.0,2026-11-28,2,CH-01; SH-03; FD-04; FD-05; DG-04,1,1,1,0,0,0,1,1,1,1,1,1,1,0,0,1,1,?,1,1,1,1,1,1
+cyberdudeuk/ndl-pubsec-mcp,service or library,True,95.0,Exemplar,Exemplar,True,0.0,2026-11-29,1,AL-02,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1
+defencedigital/moduk-frontend.,,,,unreadable
+digital-land/digita,,,,unreadable
+digital-land/planni,,,,unreadable
+digital-land/planning-data-analysis,service or library,True,28.9,At risk,Exemplar,False,61.1,2025-03-12,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+dwp/ucfs,,,,unreadable
+dwp/ucfs-claimant-kafka-consumer,service or library,True,29.0,At risk,Exemplar,False,61.0,2021-05-13,0,SH-01; AL-01; AL-02; FD-03; FD-04,1,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0
+gchq/gafferpy,service or library,True,45.8,Developing,Exemplar,False,44.2,2025-06-06,0,SH-01; AL-01; SH-03; AL-02; CH-02,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,1,?,0,0,1,0,0,0
+gds-dtx/11ty-Demo,prototype or experiment,True,42.6,Developing,Sound,False,17.4,2025-11-26,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,1,0,1,0,0,1,0,0,1,0,0,0,0,0,1,?,0,1,1,0,0,0
+gds-dtx/aiengineeringlab,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-10-09,11,SH-01; CH-01; SH-02; SH-03; CH-04,1,1,1,1,1,0,1,1,0,0,0,1,0,0,0,0,0,?,,,1,1,1,1
+gds-dtx/aiengineeringlab_signpost,service or library,True,55.8,Developing,Exemplar,False,34.2,2026-06-09,5,SH-01; CH-01; SH-03; CH-02; CH-04,1,1,1,1,1,0,0,1,0,0,1,0,0,0,0,0,1,?,0,1,1,1,1,0
+gds-dtx/cf-flat-experiments,prototype or experiment,True,38.9,At risk,Sound,False,21.1,2026-11-27,3,SH-01; CH-01; SH-03; FD-03; FD-04,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+gds-dtx/cimd,service or library,True,46.3,Developing,Exemplar,False,43.7,2025-12-08,1,SH-01; SH-02; SH-03; AL-02; FD-03,1,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/cyber-profession.gov.uk-dns-iac,infrastructure as code,True,25.3,At risk,Strong,False,49.7,2026-03-03,1,SH-01; CH-01; SH-03; AL-02; FD-01,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,0,0
+gds-dtx/cyber.gov.uk-dns-iac,infrastructure as code,True,25.3,At risk,Strong,False,49.7,2026-02-24,1,SH-01; CH-01; SH-03; AL-02; FD-01,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,0,0
+gds-dtx/digital-learning-team-elearning-resources,tool or guidance,True,27.4,At risk,Strong,False,47.6,2026-11-17,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/discussion,service or library,True,32.1,At risk,Exemplar,False,57.9,2025-07-03,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+gds-dtx/engineering-learning-catalogue,tool or guidance,True,58.9,Developing,Strong,False,16.1,2026-11-18,3,SH-01; SH-02; SH-03; FD-03; CH-02,1,1,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,?,,,1,1,1,1
+gds-dtx/engineering-practice-framework,tool or guidance,True,35.8,At risk,Strong,False,39.2,2026-11-16,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/engineering-standards,tool or guidance,True,81.0,Strong,Strong,True,0.0,2026-08-06,4,DG-03; SH-04; SH-05; AL-03; DG-04,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,1,1,0
+gds-dtx/gds-idea-ai-exposure-build,service or library,True,44.2,Developing,Exemplar,False,45.8,2026-11-24,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,1,1,0,1,0,0,1,0,0,1,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/gds-idea-pkg-tf,infrastructure as code,True,64.2,Sound,Strong,False,10.8,2026-11-16,2,SH-03; FD-04; CH-02; CH-04; DG-01,1,1,1,0,1,1,0,1,0,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+gds-dtx/govuk-notify-smtp-relay,service or library,True,48.4,Developing,Exemplar,False,41.6,2025-12-05,1,SH-01; SH-03; AL-02; FD-03; CH-02,1,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,0,0
+gds-dtx/internal-access-docs,tool or guidance,True,23.2,At risk,Strong,False,51.8,2025-12-15,1,SH-01; CH-01; SH-02; SH-03; AL-02,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/internal-access-prototype,prototype or experiment,True,38.9,At risk,Sound,False,21.1,2026-06-02,3,SH-01; SH-02; SH-03; FD-03; FD-04,1,1,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,?,0,0,1,1,1,0
+gds-dtx/internal-access-samples,service or library,True,43.2,Developing,Exemplar,False,46.8,2026-03-18,3,SH-01; CH-01; SH-03; FD-03; FD-04,1,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+gds-dtx/matrix-iac,infrastructure as code,True,21.6,At risk,Strong,False,53.4,2025-10-29,0,SH-01; AL-01; CH-01; SH-03; AL-02,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+gds-dtx/oauth-to-aws-console,service or library,True,47.4,Developing,Exemplar,False,42.6,2026-04-07,1,CH-01; SH-02; SH-03; AL-02; FD-03,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0,?,,,1,1,0,0
+gds-dtx/planka-iac,infrastructure as code,True,45.3,Developing,Strong,False,29.7,2025-12-12,1,CH-01; SH-03; AL-02; FD-04; FD-05,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,1,1,?,0,1,1,1,0,0
+gds-dtx/publish-ea,service or library,True,49.5,Developing,Exemplar,False,40.5,2026-11-24,2,SH-01; CH-01; SH-02; SH-03; CH-02,1,1,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+gds-dtx/request-for-comments,service or library,True,38.4,At risk,Exemplar,False,51.6,2025-07-07,0,SH-01; AL-01; CH-01; SH-03; AL-02,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,0,0,0
+gds-dtx/saml2oauth,service or library,True,23.7,At risk,Exemplar,False,66.3,2025-11-27,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+gds-dtx/schemas,service or library,True,42.6,Developing,Exemplar,False,47.4,2025-08-08,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+gds-dtx/terraform-ecs-module,infrastructure as code,True,45.3,Developing,Strong,False,29.7,2026-11-13,2,SH-01; CH-01; SH-02; SH-03; FD-05,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+gds-dtx/ukps-domains,service or library,True,53.7,Developing,Exemplar,False,36.3,2026-06-29,2,SH-01; CH-01; SH-03; CH-02; CH-04,1,1,1,1,1,0,0,1,0,1,0,0,0,0,0,0,1,?,0,0,1,1,1,1
+gds-dtx/ukps.digital-dns-iac,infrastructure as code,True,30.5,At risk,Strong,False,44.5,2026-09-24,8,SH-01; CH-01; SH-03; FD-01; FD-02,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,1,0
+gds-dtx/ukps.digital-site,service or library,True,27.4,At risk,Exemplar,False,62.6,2026-06-15,1,SH-01; CH-01; SH-02; SH-03; AL-02,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,?,0,1,1,1,0,0
+gds-dtx/ukps.observability-dns-iac,infrastructure as code,True,25.3,At risk,Strong,False,49.7,2025-12-03,1,SH-01; CH-01; SH-03; AL-02; FD-01,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,0,0
+gds-dtx/understand-digital-data-roles-skills-placeholder,prototype or experiment,True,23.2,At risk,Sound,False,36.8,2026-08-27,1,SH-01; CH-01; SH-02; SH-03; AL-02,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,?,,,1,1,0,0
+gds-dtx/understand-digital-data-roles-skills.service.gov.uk-dns-iac,infrastructure as code,True,32.6,At risk,Strong,False,42.4,2026-09-30,1,CH-01; SH-03; AL-02; FD-01; FD-02,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,?,0,1,1,1,0,0
+gds-dtx/wagtail-govuk,service or library,True,69.5,Sound,Exemplar,False,20.5,2026-11-24,3,SH-03; FD-03; DG-01; DG-03; SH-04,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,0
+gds-dtx/wagtail-iac,infrastructure as code,True,50.5,Developing,Strong,False,24.5,2026-11-24,6,SH-01; CH-01; SH-03; FD-04; CH-02,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,1,?,0,1,1,1,1,1
+govuk-one-login/dat,,,,unreadable
+hmcts/auth-checker-lib,service or library,True,61.1,Sound,Exemplar,False,28.9,2026-11-20,3,SH-03; FD-04; FD-05; DG-01; DG-03,1,1,1,0,0,1,1,0,1,1,0,0,0,0,0,1,1,?,0,0,1,1,1,0
+hmcts/ccd-case-migration-template,tool or guidance,True,40.0,Developing,Strong,False,35.0,2023-02-09,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+hmcts/ccd-data-store-api,service or library,True,75.8,Strong,Exemplar,False,14.2,2026-11-27,14,SH-03; DG-03; SH-04; SH-05; CH-03,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,1,1,?,0,0,1,1,1,0
+hmcts/ccd-slack-help-bot,service or library,True,62.1,Sound,Exemplar,False,27.9,2026-11-11,7,SH-03; FD-04; FD-05; DG-01; DG-03,1,1,1,0,0,1,1,0,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,0
+hmcts/ch,,,,unreadable
+hmcts/chart-ccd,service or library,True,74.7,Sound,Exemplar,False,15.3,2026-11-27,7,SH-02; SH-03; DG-01; DG-03; CH-03,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,1,0,?,,,1,1,1,1
+hmcts/cmc-integration-tests,,,,unreadable
+hmcts/cmc-pdf-service,service or library,True,76.8,Strong,Exemplar,False,13.2,2026-09-11,2,SH-02; SH-03; FD-05; DG-01; CH-03,1,1,1,1,0,1,1,0,1,1,0,0,1,0,1,1,0,?,,,1,1,1,1
+hmcts/fpl,,,,unreadable
+hmcts/fpl-ccd-data-migration-tool,tool or guidance,True,65.3,Sound,Strong,False,9.7,2026-11-26,7,CH-01; SH-02; SH-03; FD-05; DG-01,1,1,1,1,0,0,1,0,1,0,0,0,1,0,0,1,0,?,,,1,1,1,1
+hmcts/slack-help-bot,service or library,True,73.7,Sound,Exemplar,False,16.3,2026-11-18,5,SH-03; DG-01; SH-04; SH-05; CH-03,1,1,1,1,1,1,1,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+hmcts/terraform-module-databricks,infrastructure as code,True,56.3,Developing,Strong,False,18.7,2025-04-03,0,AL-01; SH-03; AL-02; FD-03; FD-05,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,1,1,?,0,0,1,0,0,1
+hmcts/terraform-module-mssql,infrastructure as code,True,65.3,Sound,Strong,False,9.7,2026-09-14,2,SH-03; FD-03; FD-05; DG-01; SH-04,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+hmcts/terraform-module-mysql-flexible,infrastructure as code,True,60.0,Sound,Strong,False,15.0,2026-07-09,1,SH-03; AL-02; FD-03; FD-05; DG-01,1,1,0,1,0,1,1,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,0,1
+hmcts/terraform-module-postgresql-flexible,infrastructure as code,True,63.2,Sound,Strong,False,11.8,2026-11-13,12,CH-01; SH-03; FD-03; DG-01; SH-04,1,1,0,1,1,0,1,0,1,0,0,0,1,0,0,1,1,?,0,0,1,1,1,1
+hmrc/addre,,,,unreadable
+hmrc/address-lookup,service or library,True,48.4,Developing,Exemplar,False,41.6,2026-09-15,5,SH-01; SH-02; SH-03; FD-04; FD-05,1,1,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/alcohol-duty-ui-tests,service or library,True,44.2,Developing,Exemplar,False,45.8,2026-11-13,7,SH-01; SH-02; SH-03; FD-03; FD-05,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/charities-claims-validation,service or library,True,48.4,Developing,Exemplar,False,41.6,2026-11-27,8,SH-01; SH-02; SH-03; FD-04; CH-02,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/formp-proxy,service or library,True,44.2,Developing,Exemplar,False,45.8,2026-11-10,12,SH-01; SH-02; SH-03; FD-04; FD-05,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/low-earners-pensions-payment-performance-tests,service or library,True,40.0,Developing,Exemplar,False,50.0,2026-10-21,6,SH-01; SH-02; SH-03; FD-03; FD-04,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/overseas-pension-transfer-frontend,service or library,True,44.2,Developing,Exemplar,False,45.8,2026-11-24,6,SH-01; SH-02; SH-03; FD-04; FD-05,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/platsec-aws-scanner,service or library,True,39.5,At risk,Exemplar,False,50.5,2025-11-05,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,?,,,1,0,0,0
+hmrc/platsec-terraf,,,,unreadable
+hmrc/play-frontend-govuk,service or library,True,34.7,At risk,Exemplar,False,55.3,2021-09-27,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,0,1,1,0,0,0,0,0,1,0,0,0,0,0,?,,,1,0,0,0
+hmrc/play-ui,service or library,True,42.1,Developing,Exemplar,False,47.9,2024-01-31,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,1,1,1,0,0,0,0,1,0,0,1,0,0,0,?,,,1,0,0,0
+hmrc/sbt-validate-assets,,,,unreadable
+hmrc/service-manager,service or library,True,43.2,Developing,Exemplar,False,46.8,2023-06-29,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,0,0,1
+hmrc/sm2,service or library,True,46.3,Developing,Exemplar,False,43.7,2026-03-16,2,SH-01; CH-01; SH-02; SH-03; CH-02,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,?,,,1,1,1,0
+hmrc/work-item-repo,service or library,True,35.8,At risk,Exemplar,False,54.2,2022-05-27,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+i-dot-ai/minute,service or library,True,57.9,Developing,Exemplar,False,32.1,2026-11-27,5,SH-01; SH-03; CH-02; CH-04; DG-01,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0,0,1,?,0,0,1,1,1,1
+ministryofjustice/cloud-platform-cli,tool or guidance,True,75.0,Strong,Strong,True,0.0,2026-11-12,11,FD-04; DG-03; SH-05; CH-05; DG-02,1,1,1,0,1,1,1,1,1,0,1,0,0,0,0,1,1,1,1,0,1,1,1,0
+ministryofjustice/cloud-platform-how-out-of-date-are-we,service or library,True,76.8,Strong,Exemplar,False,13.2,2026-11-26,5,SH-03; FD-04; DG-01; SH-05; CH-05,1,1,1,0,1,1,1,1,1,0,0,0,1,0,0,1,1,?,1,0,1,1,1,1
+ministryofjustice/cloud-platform-infrastructure,infrastructure as code,True,81.1,Strong,Strong,True,0.0,2026-11-27,10,SH-03; DG-01; SH-05; CH-05; DG-02,1,1,1,1,1,1,1,1,1,0,0,0,1,0,0,1,1,?,1,0,1,1,1,1
+ministryofjustice/cloud-platform-terraform-efs-csi,infrastructure as code,True,46.3,Developing,Strong,False,28.7,2023-03-06,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,?,0,0,1,0,0,1
+ministryofjustice/cloud-platform-terraform-opa,infrastructure as code,True,41.1,Developing,Strong,False,33.9,2023-07-11,0,SH-01; AL-01; SH-03; AL-02; FD-04,1,1,1,0,0,1,1,1,1,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+ministryofjustice/code_tests,,,,unreadable
+ministryofjustice/courtfinder,service or library,True,46.3,Developing,Exemplar,False,43.7,2018-07-03,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,0,0,1,1,1,1,1,0,0,1,0,0,0,0,0,?,,,1,0,0,0
+ministryofjustice/govuk_elements_form_builder,service or library,True,45.3,Developing,Exemplar,False,44.7,2019-11-05,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+ministryofjustice/hmpps-auth,,,,unreadable
+ministryofjustice/hmpps-manage-adjudications,service or library,True,82.0,Strong,Exemplar,False,8.0,2026-11-26,5,DG-01; SH-04; CH-05; DG-02; DG-04,1,1,1,1,1,1,1,1,1,0,0,0,1,0,0,1,1,1,0,1,1,1,1,1
+ministryofjustice/hmpps-manage-users,service or library,True,75.0,Strong,Exemplar,False,15.0,2026-11-27,7,DG-01; DG-03; SH-04; CH-05; DG-02,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,0,1,1,1,1,0
+ministryofjustice/hmpps-project-bootstrap.,,,,unreadable
+ministryofjustice/hmpps-restricted-patients,service or library,True,64.0,Sound,Exemplar,False,26.0,2026-11-03,7,SH-01; FD-04; DG-01; DG-03; SH-04,1,1,1,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0
+ministryofjustice/licences-demo-mock,,,,unreadable
+ministryofjustice/modernisation-platform-terraform-waf,,,,unreadable
+ministryofjustice/money-to-prisoners,service or library,True,36.8,At risk,Exemplar,False,53.2,2023-11-06,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+ministryofjustice/money-to-prisoners-api,service or library,True,82.0,Strong,Exemplar,False,8.0,2026-11-27,9,DG-01; SH-04; CH-05; DG-02; DG-04,1,1,1,1,1,1,1,1,1,0,0,0,1,0,0,1,1,1,0,1,1,1,1,1
+ministryofjustice/nomis-api,,,,unreadable
+ministryofjustice/operations-engineering,service or library,True,71.6,Sound,Exemplar,False,18.4,2026-03-31,1,SH-01; SH-03; AL-02; DG-01; SH-05,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0,0,1,?,1,0,1,1,0,1
+ministryofjustice/prison-api,service or library,True,64.0,Sound,Exemplar,False,26.0,2026-11-27,9,SH-01; FD-04; DG-01; DG-03; SH-04,1,1,1,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,0,1,1,1,1,0
+ministryofjustice/prisonstaffhub,service or library,True,75.0,Strong,Exemplar,False,15.0,2026-11-12,6,DG-01; DG-03; SH-04; CH-05; DG-02,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,0,1,1,1,1,0
+nationalarchives/ds-wagtail,service or library,True,71.0,Sound,Exemplar,False,19.0,2026-11-25,2,CH-02; CH-04; DG-03; SH-04; CH-05,1,1,1,1,1,1,0,1,0,0,1,0,0,0,0,1,1,1,0,1,1,1,1,0
+nhsuk/cache-flush,,,,unreadable
+nhsuk/nhsuk-frontend,service or library,True,78.9,Strong,Exemplar,False,11.1,2026-11-23,2,SH-03; CH-04; DG-03; SH-04; SH-05,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,1,?,0,0,1,1,1,1
+nhsx/au-azure-databricks,service or library,True,43.2,Developing,Exemplar,False,46.8,2023-04-04,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,0,0,?,,,1,0,0,0
+nhsx/nhs_time_of_travel,service or library,True,44.2,Developing,Exemplar,False,45.8,2023-07-12,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,?,,,1,0,0,0
+openregister/govuk-registers-api-client,service or library,True,42.1,Developing,Exemplar,False,47.9,2019-03-20,0,SH-01; AL-01; SH-02; SH-03; AL-02,1,1,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,?,,,1,0,0,1
+uk-x-gov-software-community/xgov-opensource-repo-scraper,service or library,True,53.7,Developing,Exemplar,False,36.3,2026-11-26,2,SH-03; FD-03; FD-04; FD-05; CH-02,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,1,1,?,0,1,1,1,1,0
+ukgovdatascience/data-science-sandbox-infrastucture,,,,unreadable
+wearefuturegov/outpost-api-service,service or library,True,37.4,At risk,Exemplar,False,52.6,2025-02-28,0,SH-01; AL-01; SH-03; AL-02; FD-04,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,?,0,0,1,0,0,0
+x-govuk/govuk-frontend-aspnetcore,service or library,True,67.4,Sound,Exemplar,False,22.6,2026-11-28,1,SH-03; AL-02; CH-02; CH-04; DG-03,1,1,1,1,1,1,0,1,0,0,1,1,0,0,0,1,1,?,0,1,1,1,0,0

@@ -134,6 +134,10 @@ jobs:
         run: python3 -I build/dama/write_docs.py && git diff --exit-code docs
       - name: Repository Excellence Score self-test (D-RES-01 to D-RES-09)
         run: python3 -I -m unittest discover -s tests -p "test_estate_score.py" -v
+      - name: gds-dtx starter pack meets its own rules (SP-01 to SP-08, D-PACK-01 to D-PACK-08)
+        run: |
+          python3 -I tools/check_starter_pack.py
+          python3 -I tools/check_starter_pack.py --self-test
       - name: Power BI estate model checks (E-1 to E-6)
         run: |
           python3 -I -m unittest discover -s tests -p "test_powerbi_estate.py" -v

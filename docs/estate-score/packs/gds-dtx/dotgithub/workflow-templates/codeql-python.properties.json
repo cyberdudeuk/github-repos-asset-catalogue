@@ -1,0 +1,14 @@
+{
+  "name": "CodeQL: Python (pinned, least privilege)",
+  "description": "Code scanning for Python, with actions pinned to commits and read-only tokens by default.",
+  "iconName": "octicon shield-check",
+  "categories": [
+    "Code Scanning"
+  ],
+  "filePatterns": [
+    "^pyproject\\.toml$",
+    "^requirements.*\\.txt$",
+    "^setup\\.(py|cfg)$",
+    "\\.py$"
+  ]
+}

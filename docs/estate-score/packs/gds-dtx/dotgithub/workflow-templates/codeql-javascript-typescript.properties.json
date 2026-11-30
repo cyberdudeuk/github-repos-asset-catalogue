@@ -1,0 +1,12 @@
+{
+  "name": "CodeQL: JavaScript and TypeScript (pinned, least privilege)",
+  "description": "Code scanning for JavaScript and TypeScript, with actions pinned to commits and read-only tokens by default.",
+  "iconName": "octicon shield-check",
+  "categories": [
+    "Code Scanning"
+  ],
+  "filePatterns": [
+    "^package\\.json$",
+    "\\.(js|mjs|cjs|ts|tsx)$"
+  ]
+}

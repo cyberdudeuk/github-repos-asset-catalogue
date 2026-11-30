@@ -1,6 +1,6 @@
 # Repository Excellence Score: results
 
-Scored on 2026-11-29 with [`tools/estate_score.py`](../../tools/estate_score.py). 434 repositories scored (404 live, 30 archived); 56 could not be read (renamed, deleted or private). Every figure below is generated from [`scores.json`](scores.json) and [`own-scores.json`](own-scores.json) by [`tools/estate_summary.py`](../../tools/estate_summary.py).
+Scored on 2026-11-29 with [`tools/estate_score.py`](../../tools/estate_score.py). 433 repositories scored (403 live, 30 archived); 56 could not be read (renamed, deleted or private). Every figure below is generated from [`scores.json`](scores.json) and [`own-scores.json`](own-scores.json) by [`tools/estate_summary.py`](../../tools/estate_summary.py).
 
 ## By organisation (live repositories)
 
@@ -10,7 +10,7 @@ Scored on 2026-11-29 with [`tools/estate_score.py`](../../tools/estate_score.py)
 | co-cddo (being deprecated) | 117 | 46.5 | 44.2 | 3 | 0 | 4 | 24 | 40 | 49 |
 | alphagov (GOV.UK register) | 131 | 63.8 | 66.3 | 5 | 1 | 7 | 92 | 25 | 6 |
 | cyberdudeuk (this estate) | 30 | 85.6 | 86.0 | 16 | 13 | 13 | 3 | 1 | 0 |
-| Other public-sector organisations in the catalogue | 92 | 55.3 | 54.8 | 2 | 0 | 14 | 24 | 42 | 12 |
+| Other public-sector organisations in the catalogue | 91 | 55.3 | 53.7 | 2 | 0 | 14 | 23 | 42 | 12 |
 
 Archived repositories retired properly (archived, README says so, licence kept): 10 of 30.
 
@@ -18,20 +18,20 @@ Archived repositories retired properly (archived, README says so, licence kept):
 
 | Check | Points | Repositories failing | Share | What to do | Standard |
 |---|---|---|---|---|---|
-| DG-05 Machine-readable metadata | 2 | 377 | 93% | Add publiccode.yml or CITATION.cff so catalogues can harvest it | GDSW |
-| CH-05 Issue forms or templates (own or organisation default) | 3 | 349 | 86% | Add issue forms (bug, idea, question) here or in the organisation's .github repository | GH |
-| DG-04 Decision records | 2 | 345 | 85% | Record significant decisions as ADRs in docs/adr/ | GDSW |
+| DG-05 Machine-readable metadata | 2 | 376 | 93% | Add publiccode.yml or CITATION.cff so catalogues can harvest it | GDSW |
+| CH-05 Issue forms or templates (own or organisation default) | 3 | 348 | 86% | Add issue forms (bug, idea, question) here or in the organisation's .github repository | GH |
+| DG-04 Decision records | 2 | 344 | 85% | Record significant decisions as ADRs in docs/adr/ | GDSW |
 | DG-02 Change log or release notes | 3 | 334 | 82% | Add CHANGELOG.md and record each release | GDSW |
-| DG-03 Code owners declared | 4 | 334 | 82% | Add .github/CODEOWNERS naming the owning team | GH, GDSW |
-| CH-02 Contributing guide (own or organisation default) | 4 | 320 | 79% | Add CONTRIBUTING.md here or in the organisation's .github repository | GH |
-| DG-01 Documentation beyond the README | 4 | 263 | 65% | Add a docs/ folder or documentation site, split into tutorials, how-to, reference and explanation | GDSW |
-| SH-04 Actions pinned to a commit | 4 | 244 | 60% | Pin every 'uses:' to a full commit SHA with the version in a comment | OSSF Pinned-Dependencies, GDSW |
+| DG-03 Code owners declared | 4 | 333 | 82% | Add .github/CODEOWNERS naming the owning team | GH, GDSW |
+| CH-02 Contributing guide (own or organisation default) | 4 | 319 | 79% | Add CONTRIBUTING.md here or in the organisation's .github repository | GH |
+| DG-01 Documentation beyond the README | 4 | 262 | 65% | Add a docs/ folder or documentation site, split into tutorials, how-to, reference and explanation | GDSW |
+| SH-04 Actions pinned to a commit | 4 | 243 | 60% | Pin every 'uses:' to a full commit SHA with the version in a comment | OSSF Pinned-Dependencies, GDSW |
 | FD-04 README says how to get help or contribute | 4 | 198 | 49% | Add a 'Get help' or 'Contributing' line linking to the issue form or contributing guide | GH |
-| AL-03 Ownership declared | 3 | 192 | 47% | Name the owning team or role in the README or CODEOWNERS | DTX, CHAOSS |
+| AL-03 Ownership declared | 3 | 191 | 47% | Name the owning team or role in the README or CODEOWNERS | DTX, CHAOSS |
 | SH-01 Dependency updates automated | 7 | 190 | 47% | Add .github/dependabot.yml for every package ecosystem used, including github-actions | OSSF Dependency-Update-Tool, GDSW |
-| CH-03 Code of conduct (own or organisation default) | 3 | 174 | 43% | Add CODE_OF_CONDUCT.md here or in the organisation's .github repository | GH |
-| SH-05 Least-privilege workflow tokens | 4 | 171 | 42% | Declare 'permissions:' (read-only by default) in every workflow | OSSF Token-Permissions, GDSW |
-| AL-02 More than one recent author | 5 | 165 | 40% | Give a second person merge rights and record them as a maintainer | CHAOSS bus factor, OSSF Contributors |
+| CH-03 Code of conduct (own or organisation default) | 3 | 173 | 42% | Add CODE_OF_CONDUCT.md here or in the organisation's .github repository | GH |
+| SH-05 Least-privilege workflow tokens | 4 | 170 | 42% | Declare 'permissions:' (read-only by default) in every workflow | OSSF Token-Permissions, GDSW |
+| AL-02 More than one recent author | 5 | 164 | 40% | Give a second person merge rights and record them as a maintainer | CHAOSS bus factor, OSSF Contributors |
 | FD-05 README states its status | 4 | 158 | 39% | State whether this is experimental, active, maintained, deprecated or archived | DTX |
 | FD-03 README shows how to start | 4 | 143 | 35% | Add a 'Getting started' or 'Usage' section with a first step that works | GDSW |
 | SH-02 Continuous integration | 6 | 126 | 31% | Add a workflow that runs the tests and linters on every pull request | OSSF CI-Tests, GDSW |
@@ -43,7 +43,7 @@ Archived repositories retired properly (archived, README says so, licence kept):
 | SH-06 No secret-bearing files committed | 4 | 6 | 1% | Remove the file, rotate anything it held, and add it to .gitignore | GDSW, DTX |
 | SH-03 Code scanning | 5 | 6 | 1% | Add CodeQL (free for public repositories) or the OpenSSF Scorecard action | OSSF SAST, GDSW |
 
-Code scanning could not be seen from outside on 342 repositories (GitHub's built-in CodeQL setup leaves no file); those points are left out of their scores and the owner is asked to confirm.
+Code scanning could not be seen from outside on 341 repositories (GitHub's built-in CodeQL setup leaves no file); those points are left out of their scores and the owner is asked to confirm.
 
 ## Exemplars to copy (live repositories scoring 90 or more)
 

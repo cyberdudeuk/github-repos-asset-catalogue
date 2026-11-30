@@ -8,6 +8,12 @@ from its first commit, rather than being fixed one by one later.
 | [`dotgithub/`](dotgithub/) | the root of `gds-dtx/.github` | Organisation-wide defaults. GitHub shows them in every repository that has no file of its own |
 | [`template-repository/`](template-repository/) | a new repository marked as a template, for example `gds-dtx/repository-template` | What a new repository starts with: front-door README, owners, dependency updates, change log, first decision record |
 
+Files alone are not enough. Some of what matters most (protecting the main branch, stopping secrets being pushed)
+are **settings**, which no file can switch on. They are in step 3 of [How to adopt](#how-to-adopt).
+
+How each file and setting lines up with the GDS Way, NCSC guidance, the OpenSSF baseline and the Standard for
+Public Code is in [MAPPING.md](MAPPING.md).
+
 ## Why the organisation defaults come first
 
 gds-dtx's `.github` repository already holds a code of conduct, an Open Government Licence and a privacy notice. It has no
@@ -17,33 +23,73 @@ defaults (`tools/estate_score.py`, 29 November 2026):
 | | Mean score | Developing or At risk |
 |---|---|---|
 | Today | 41.7 | 30 of 34 |
-| With these defaults | 52.3 | 24 of 34 |
+| With these defaults (modelled) | 52.3 | 24 of 34 |
 
 That is one pull request to one repository. The same change in co-cddo would take its live mean from 46.5 to 56.2, and in
 alphagov from 63.8 to 70.8.
+
+**Read these as upper bounds.** They are modelled, not measured. An organisation default only applies to a repository
+that has no file of its own, and a workflow template is only offered when someone adds a workflow: nothing makes a
+repository use it. Re-run the score after adoption to see the real change.
 
 ## How to adopt
 
 1. Copy everything in `dotgithub/` into the root of `gds-dtx/.github` (keep the existing `CODE_OF_CONDUCT.md`,
    `LICENCE.md`, `PRIVACY.md` and `profile/`).
 2. Create `gds-dtx/repository-template` from `template-repository/`, then tick **Template repository** in its settings.
-3. In `gds-dtx/engineering-standards`, point new teams at the template.
-4. Re-run the score: `python3 tools/estate_score.py --repos gds-dtx.txt --out out/`.
+3. Switch on the settings files cannot provide. In the organisation's settings:
+   - **A ruleset for every repository's default branch:** require a pull request with one approval, require status
+     checks to pass, and block force pushes and deletion (OpenSSF baseline OSPS-AC-03, OSPS-QA-03).
+   - **Code security:** dependency graph, Dependabot alerts and security updates, secret scanning and push protection,
+     and private vulnerability reporting (the route `SECURITY.md` gives reporters).
+   - **CodeQL default setup**, which finds each repository's languages by itself. Use the advanced templates in
+     `workflow-templates/` only where default setup is not enough.
+   - **Create the labels the issue forms use** if any repository has removed GitHub's defaults: `bug`, `enhancement`
+     and `question`.
+4. In `gds-dtx/engineering-standards`, point new teams at the template.
+5. Re-run the score: `python3 tools/estate_score.py --repos gds-dtx.txt --out out/`.
 
-Nothing here needs a paid GitHub feature. CodeQL and Scorecard are free on public repositories.
+### What is free and what is not
+
+Everything here is free for **public** repositories. For **private and internal** repositories, code scanning and
+dependency review need GitHub Code Security, and secret scanning needs GitHub Secret Protection: both are paid. If
+gds-dtx keeps private repositories, decide whether to buy them or accept the gap, and record the decision.
+
+## Before you copy anything
+
+Replace every value marked "Replace" in `template-repository/publiccode.yml` and the README, and the team in
+`CODEOWNERS`. The check below fails while the pack is inconsistent with itself, but cannot know your team's name.
+
+```sh
+python3 -I tools/check_starter_pack.py            # checks the pack in this repository
+python3 -I tools/check_starter_pack.py --self-test # proves each check fails on the mistake it exists for
+```
+
+## Decisions for gds-dtx
+
+These are choices for the organisation's owners, not for this pack:
+
+| Decision | Options | Recommended |
+|---|---|---|
+| Who is named in `publiccode.yml` | The standard requires a named person, not a team. Name the maintainer, or set `maintenance.type: none` where nobody maintains the repository | Name a maintainer for maintained repositories; most catalogues filter on it |
+| How long a new release waits before Dependabot proposes it | GitHub's default of 3 days, or the 7 days set here | 7 days: security updates are never delayed |
+| How quickly reports are acknowledged | `SECURITY.md` says 5 working days, matching `CONTRIBUTING.md` | Confirm the owning teams can meet it, or change both |
+| Private repositories | Buy Code Security and Secret Protection, make the repository public, or accept the gap | Decide per repository and record it |
 
 ## What each file meets
 
 | File | Check | Standard |
 |---|---|---|
-| `CONTRIBUTING.md` | CH-02 | GitHub community profile |
-| `SECURITY.md` | CH-04 | GitHub community profile, OpenSSF Security-Policy, GDS Way |
+| `CONTRIBUTING.md` | CH-02 | GitHub community profile, OSPS-GV-03 |
+| `SECURITY.md` | CH-04 | GitHub community profile, OpenSSF Security-Policy, OSPS-VM-01 to VM-03, GDS Way |
 | `SUPPORT.md` | FD-04 | GitHub community profile |
-| `.github/ISSUE_TEMPLATE/*` | CH-05 | GitHub community profile |
+| `.github/ISSUE_TEMPLATE/*` | CH-05 | GitHub community profile, OSPS-DO-02 |
 | `.github/PULL_REQUEST_TEMPLATE.md` | review quality | GDS Way |
-| `workflow-templates/codeql.yml` | SH-03, SH-04, SH-05 | OpenSSF SAST, Pinned-Dependencies, Token-Permissions |
+| `workflow-templates/codeql-*.yml` | SH-03, SH-04, SH-05 | OpenSSF SAST, Pinned-Dependencies, Token-Permissions |
+| `workflow-templates/dependency-review.yml` | SH-01 | OpenSSF Vulnerabilities |
 | `workflow-templates/scorecard.yml` | independent check | OpenSSF Scorecard |
-| `template-repository/README.md` | FD-01 to FD-05, AL-03 | GitHub, gds-dtx profile |
+| `template-repository/README.md` | FD-01 to FD-05, AL-03 | GitHub, gds-dtx profile, Standard for Public Code |
+| `template-repository/LICENCE` | CH-01 | GDS Way licensing (file name, title, copyright line) |
 | `template-repository/.github/CODEOWNERS` | DG-03, AL-03 | GitHub, GDS Way |
 | `template-repository/.github/dependabot.yml` | SH-01 | OpenSSF Dependency-Update-Tool, GDS Way |
 | `template-repository/CHANGELOG.md` | DG-02 | GDS Way |

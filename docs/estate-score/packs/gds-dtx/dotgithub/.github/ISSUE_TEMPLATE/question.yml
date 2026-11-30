@@ -1,13 +1,13 @@
 name: Question
 description: Ask a question or get in touch with the owning team. This form is public.
 title: "Question: "
-labels: ["question", "triage"]
+labels: ["question"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Privacy notice.** What you write here is public on GitHub. Do not include your name, contact details, or anyone else's personal details.
-        The owning team uses what you write only to reply here. You can delete your issue at any time.
+        **[Privacy notice](https://github.com/gds-dtx/.github/blob/main/PRIVACY.md).** What you write here is public on GitHub, with your GitHub username. Do not include your real name, contact details, or anyone else's personal details.
+        The owning team uses what you write only to reply here. You can edit what you wrote at any time. To have an issue removed, ask in a comment: only the repository's administrators can delete issues.
   - type: textarea
     id: message
     attributes:

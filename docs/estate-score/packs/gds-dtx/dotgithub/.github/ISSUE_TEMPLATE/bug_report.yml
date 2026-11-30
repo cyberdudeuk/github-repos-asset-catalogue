@@ -1,12 +1,12 @@
 name: Report a problem
 description: Something in this repository is broken, wrong or hard to use. This form is public.
 title: "Problem: "
-labels: ["bug", "triage"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Privacy notice.** What you write here is public on GitHub. Do not include your name, contact details, or anyone else's personal details.
+        **[Privacy notice](https://github.com/gds-dtx/.github/blob/main/PRIVACY.md).** What you write here is public on GitHub, with your GitHub username. Do not include your real name, contact details, or anyone else's personal details.
         **Security problems:** do not report them here. Follow the repository's security policy instead.
   - type: textarea
     id: what

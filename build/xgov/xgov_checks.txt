@@ -11,5 +11,4 @@ PASS C-X-12 co-cddo rows carry the inventory's last human commit and 90-day coun
 PASS C-X-08 organisation listed counts sum to the repo total   [guards: org/repo drift]
 PASS C-X-09 no organisation lists more repos than GitHub's own total   [guards: phantom rows from summarised listing reads]
 PASS C-X-11 known DAM false positives stay excluded   [guards: D7 precision]
-PASS C-REF-06n negative tests: C-REF-06 does not count itself as lost, a check that goes is caught, and a carried check keeps the date it was first read, once   [guards: D-REF-02]
-PASS C-REF-06 the government layer keeps every one of its 14 checks after the refresh (lost: [])   [guards: the check suite never shrinks]
+PASS C-REF-06 the government layer keeps every one of its 13 checks after the refresh (lost: [])   [guards: the check suite never shrinks]

@@ -18,7 +18,9 @@ Thank you for helping. This guide applies to every repository in the gds-dtx org
    [gds-dtx engineering standards](https://github.com/gds-dtx/engineering-standards).
 4. Never commit secrets, credentials or personal data. If you do by mistake, tell the owning team at once and rotate it.
 5. Write commit messages that say why, not only what.
-6. Open the pull request using the template, and fill in every section.
+6. If an AI tool wrote or changed any of the code or text, say so in the pull request. You are responsible for
+   every line: read it, test it, and check it brings in no code you could not license.
+7. Open the pull request using the template, and fill in every section.
 
 ## Review
 

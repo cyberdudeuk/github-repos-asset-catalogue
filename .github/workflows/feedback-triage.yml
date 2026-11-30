@@ -1,0 +1,45 @@
+# First reply on feedback, research sign-ups, ideas, survey answers and contact forms (R92, D-LISTEN-01).
+# When one of these forms opens an issue, this posts one fixed reply saying what happens next and adds the 'triage' label,
+# so nobody waits days without hearing anything. A person still reads and answers every issue: this is not that answer.
+# Safe by design: it never reads or repeats the issue's title or body (untrusted text is never put in a command), it posts
+# only the fixed texts in .github/replies/, and it cannot push, merge, close or delete anything.
+name: Feedback triage
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write   # write needed: one comment and the 'triage' label on the new issue
+jobs:
+  reply:
+    if: github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/replies
+      - name: Post the fixed first reply for the form that opened the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ' ') }}
+        run: |
+          reply=""
+          for l in $LABELS; do
+            case "$l" in
+              feedback) reply=feedback ;;
+              research) reply=research ;;
+              idea) reply=idea ;;
+              survey-response) reply=survey ;;
+              contact) reply=contact ;;
+            esac
+            [ -n "$reply" ] && break
+          done
+          if [ -z "$reply" ]; then echo "Not opened by a feedback, research, idea, survey or contact form: nothing to do."; exit 0; fi
+          gh label create triage --repo "$REPO" --color FBCA04 --description "Waiting for a maintainer to read it" --force
+          gh label create feedback --repo "$REPO" --color 0E8A16 --description "Feedback on a page of the catalogue" --force
+          gh issue comment "$NUMBER" --repo "$REPO" --body-file ".github/replies/$reply.md"
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label triage
+          echo "Posted the $reply reply on #$NUMBER and added 'triage'."

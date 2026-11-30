@@ -1,0 +1,1 @@
+Thank you for answering the survey. This is an automatic first reply: your answers are added to the totals on [the research page](https://cyberdudeuk.github.io/github-repos-asset-catalogue/#shape) at the next weekly collection. Nobody needs to reply unless you asked a question, in which case a maintainer will answer here, usually within five working days.

@@ -1,0 +1,36 @@
+# Monthly data refresh reminder (R93, D-LISTEN-01). On the 2nd of each month this reads the snapshot date in
+# build/refresh/asof.json and how many repositories the X-Gov scraper lists today. If the snapshot is more than 30 days
+# old it opens (or updates) one issue, "Monthly data refresh due", with the steps and what has changed at the source.
+# The refresh itself needs the private companion repository, so a person runs build/refresh/run.sh, reviews the diff
+# and commits it: this workflow never pushes, builds or publishes anything.
+name: Monthly refresh reminder
+on:
+  schedule: [{cron: "23 6 2 * *"}]   # 06:23 UTC on the 2nd of each month
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write   # write needed: keeps one reminder issue up to date for the owner
+jobs:
+  remind:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - name: How old is the data, and what has changed at the source
+        id: age
+        run: python3 -I build/refresh/due.py --out "$RUNNER_TEMP/due.md" --github-output "$GITHUB_OUTPUT"
+      - name: Open or update the reminder issue
+        if: steps.age.outputs.due == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create refresh-due --repo "$REPO" --color D93F0B --description "The monthly data refresh is due" --force
+          n=$(gh issue list --repo "$REPO" --label refresh-due --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$REPO" --body-file "$RUNNER_TEMP/due.md"; echo "Updated #$n"
+          else gh issue create --repo "$REPO" --title "Monthly data refresh due" --label refresh-due --body-file "$RUNNER_TEMP/due.md"; fi
+      - name: Report
+        run: cat "$RUNNER_TEMP/due.md" >> "$GITHUB_STEP_SUMMARY"

@@ -115,6 +115,11 @@ jobs:
         run: sh build/inv/assemble71.sh && git diff --exit-code -- build/inv/js_checks.txt
       - name: Derived data is reproducible (the files the scripts just wrote match the committed ones)
         run: git diff --exit-code -- build/dama build/geo build/catalogues build/v6 build/refresh/supplement.json build/refresh/supplement_checks.txt docs/user-guide docs/research .github/ISSUE_TEMPLATE
+      - name: Visitor totals, feedback and research settings, and the refresh reminder (R91 to R93, D-LISTEN-01)
+        run: |
+          python3 -I build/analytics/listen.py --self-test
+          python3 -I build/refresh/due.py --self-test
+          git diff --exit-code -- build/analytics docs/analytics
       - name: Security guardrails self-test (C-SEC-01n)
         run: cd build/dama && python3 -I security.py
       - name: Published-page distribution verification (C-DIST-01 through C-DIST-05)

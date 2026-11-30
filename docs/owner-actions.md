@@ -10,6 +10,10 @@ Prepared on 11 November 2026 from the roadmap (docs/roadmap.md). Each item is so
 
 **RM-20: four stale branches.** `gds-way-assessment` and `test-results-7.11.1` hold code from before the public and internal split and fail the build. `readme-assessment` and `roadmap-github` were merged. On the Branches page, delete each. GitHub keeps a deleted branch restorable for a while from the closed pull request.
 
+## Decide (30 November 2026)
+
+**R91: switch on the visitor totals counter, or leave it off.** It is built and off. To switch it on: choose a Supabase project (Amplify's planned counter project can hold this table too, as both use their own table names), run `docs/analytics/schema.sql` in it, sign off `docs/analytics/dpia-visitor-totals.md` (section 5 states the case against first), then put the project URL and publishable key in `build/analytics/counter.json` with status `on`, rebuild and publish. Leaving it off is a legitimate choice: the feedback question and forms still work.
+
 ## Settings
 
 **RM-14: security settings**, under Settings, Code security:

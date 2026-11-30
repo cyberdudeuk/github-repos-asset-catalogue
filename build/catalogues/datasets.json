@@ -1,6 +1,6 @@
 {
 "source": "https://www.data.gov.uk/dataset/",
-"read": "2026-11-11",
+"read": "2026-11-30",
 "searched": [
 "github",
 "\"github.com\"",
@@ -12,9 +12,115 @@
 ],
 "datasets_read": 132,
 "with_address": 123,
-"joined_datasets": 70,
-"joined_repos": 63,
+"joined_datasets": 89,
+"joined_repos": 77,
 "repos": {
+"BritishGeologicalSurvey/geo-ner-model": [
+[
+"labelled-data-for-fine-tuning-a-geological-named-entity-recognition-and-entity-relation-extract",
+"description"
+]
+],
+"BritishGeologicalSurvey/princeton-nlp-relation-extraction": [
+[
+"labelled-data-for-fine-tuning-a-geological-named-entity-recognition-and-entity-relation-extract",
+"resource"
+]
+],
+"BritishGeologicalSurvey/vocabularies": [
+[
+"bgs-1-625000-digital-geological-map-linked-data",
+"resource"
+],
+[
+"bgs-earth-material-classes-concepts",
+"resource"
+],
+[
+"bgs-geochronology-and-chronostratigraphy-concepts",
+"resource"
+],
+[
+"bgs-lexicon-of-named-rock-units-concepts",
+"resource"
+],
+[
+"the-bgs-lexicon-of-named-rock-units2020",
+"resource"
+]
+],
+"CefasRepRes/C8389-NIS-surveillance-simulator": [
+[
+"model-outputs-created-using-the-nis-non-indigenous-species-surveillance-simulator-in-2024",
+"description"
+]
+],
+"CefasRepRes/OneBenthicTraitsMapping": [
+[
+"trait-expression-of-marine-benthic-assemblages-across-the-uk-shelf-modelled-for-the-years-2020",
+"description"
+]
+],
+"CefasRepRes/aquanet": [
+[
+"results-of-aquanet-mod-for-projecting-the-economic-burden-of-the-world-organisation-for-animal-",
+"description"
+]
+],
+"CefasRepRes/aquanet-mod": [
+[
+"results-of-aquanet-mod-for-projecting-the-economic-burden-of-the-world-organisation-for-animal-",
+"description"
+]
+],
+"Greater-London-Authority/births_by_mothers_country_of_birth": [
+[
+"births-by-mothers-country-of-birth-in-london1",
+"description"
+]
+],
+"Greater-London-Authority/collate-birth-data": [
+[
+"birth-estimates1",
+"description"
+]
+],
+"Greater-London-Authority/model_detailed_migration_flows": [
+[
+"modelled-population-backseries1",
+"description"
+]
+],
+"Greater-London-Authority/nowcast-birth-estimates": [
+[
+"annual-birth-estimates1",
+"resource"
+],
+[
+"estimating-births-using-gp-registration-data1",
+"description"
+],
+[
+"modelled-estimates-of-recent-births1",
+"description"
+],
+[
+"patients-registered-at-a-gp-practice1",
+"resource"
+]
+],
+"Greater-London-Authority/process-published-nhs-data": [
+[
+"patients-registered-at-a-gp-practice1",
+"description"
+]
+],
+"NERC-CEH/dtm-analysis": [
+[
+"merged-lidar-based-digital-terrain-model-dtm-and-digital-surface-model-dsm-for-england-and-wale",
+"description"
+]
+],
 "OrdnanceSurvey/OS-Open-Built-Up-Areas-stylesheets": [
 [
 "os-open-built-up-areas",
@@ -448,6 +554,16 @@
 "historical-gov-uk-registers",
 "resource"
 ]
+],
+"traffordDataLab/council_open_data": [
+[
+"trafford-council-contracts-register",
+"resource"
+],
+[
+"trafford-council-invitations-to-tender",
+"resource"
+]
 ]
 },
 "datasets": {
@@ -485,6 +601,18 @@
 "CSV"
 ],
 "url": "https://www.data.gov.uk/dataset/animal-welfare-and-hygiene-compliance-sections",
+"catalogue": "dgu"
+},
+"annual-birth-estimates1": {
+"title": "Annual birth estimates",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"RDS"
+],
+"url": "https://www.data.gov.uk/dataset/annual-birth-estimates1",
 "catalogue": "dgu"
 },
 "approved-food-establishments": {
@@ -547,6 +675,50 @@
 "url": "https://www.data.gov.uk/dataset/better-training-for-safer-food",
 "catalogue": "dgu"
 },
+"bgs-1-625000-digital-geological-map-linked-data": {
+"title": "BGS 1:625000 Digital Geological Map (linked data)",
+"publisher": "British Geological Survey (BGS)",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-06-22",
+"formats": [
+"RDF"
+],
+"url": "https://www.data.gov.uk/dataset/bgs-1-625000-digital-geological-map-linked-data",
+"catalogue": "dgu"
+},
+"bgs-earth-material-classes-concepts": {
+"title": "BGS Earth Material Classes (concepts)",
+"publisher": "British Geological Survey (BGS)",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-06-22",
+"formats": [
+"RDF"
+],
+"url": "https://www.data.gov.uk/dataset/bgs-earth-material-classes-concepts",
+"catalogue": "dgu"
+},
+"bgs-geochronology-and-chronostratigraphy-concepts": {
+"title": "BGS Geochronology and Chronostratigraphy (concepts)",
+"publisher": "British Geological Survey (BGS)",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-06-22",
+"formats": [
+"RDF"
+],
+"url": "https://www.data.gov.uk/dataset/bgs-geochronology-and-chronostratigraphy-concepts",
+"catalogue": "dgu"
+},
+"bgs-lexicon-of-named-rock-units-concepts": {
+"title": "BGS Lexicon of Named Rock Units (concepts)",
+"publisher": "British Geological Survey (BGS)",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-06-22",
+"formats": [
+"RDF"
+],
+"url": "https://www.data.gov.uk/dataset/bgs-lexicon-of-named-rock-units-concepts",
+"catalogue": "dgu"
+},
 "biotoxin-official-control-sampling-schedule": {
 "title": "Biotoxin Official Control Sampling Schedule",
 "publisher": "Food Standards Agency",
@@ -571,6 +743,30 @@
 "CSV"
 ],
 "url": "https://www.data.gov.uk/dataset/biotoxin-results-for-england-and-wales",
+"catalogue": "dgu"
+},
+"birth-estimates1": {
+"title": "Birth estimates",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"RDS"
+],
+"url": "https://www.data.gov.uk/dataset/birth-estimates1",
+"catalogue": "dgu"
+},
+"births-by-mothers-country-of-birth-in-london1": {
+"title": "Births by Mother's Country of Birth in London",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"JPEG"
+],
+"url": "https://www.data.gov.uk/dataset/births-by-mothers-country-of-birth-in-london1",
 "catalogue": "dgu"
 },
 "cash-management": {
@@ -668,6 +864,18 @@
 "CSV"
 ],
 "url": "https://www.data.gov.uk/dataset/directors-and-board-members-expenses-food-standards-agency",
+"catalogue": "dgu"
+},
+"estimating-births-using-gp-registration-data1": {
+"title": "Estimating births using GP registration data",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"PDF",
+"XLSX"
+],
+"url": "https://www.data.gov.uk/dataset/estimating-births-using-gp-registration-data1",
 "catalogue": "dgu"
 },
 "fci-ccir-iris-conditions": {
@@ -888,6 +1096,15 @@
 "url": "https://www.data.gov.uk/dataset/internal-audit-plan",
 "catalogue": "dgu"
 },
+"labelled-data-for-fine-tuning-a-geological-named-entity-recognition-and-entity-relation-extract": {
+"title": "Labelled data for fine tuning a geological Named Entity Recognition and Entity Relation Extraction model",
+"publisher": "British Geological Survey (BGS)",
+"licence": "",
+"modified": "2026-11-27",
+"formats": [],
+"url": "https://www.data.gov.uk/dataset/labelled-data-for-fine-tuning-a-geological-named-entity-recognition-and-entity-relation-extract",
+"catalogue": "dgu"
+},
 "list-of-registered-dairy-establishments": {
 "title": "Registered Dairy Establishments",
 "publisher": "Food Standards Agency",
@@ -926,6 +1143,17 @@
 "url": "https://www.data.gov.uk/dataset/local_authority_food_law_enforcement_returns",
 "catalogue": "dgu"
 },
+"merged-lidar-based-digital-terrain-model-dtm-and-digital-surface-model-dsm-for-england-and-wale": {
+"title": "Merged LiDAR based Digital Terrain Model (DTM) and Digital Surface Model (DSM) for England and Wales",
+"publisher": "Environmental Information Data Centre",
+"licence": "",
+"modified": "2026-11-06",
+"formats": [
+"ZIP"
+],
+"url": "https://www.data.gov.uk/dataset/merged-lidar-based-digital-terrain-model-dtm-and-digital-surface-model-dsm-for-england-and-wale",
+"catalogue": "dgu"
+},
 "microbiological-official-control-sampling-schedule": {
 "title": "Microbiological Official Control Sampling Schedule",
 "publisher": "Food Standards Agency",
@@ -937,6 +1165,39 @@
 "XLS"
 ],
 "url": "https://www.data.gov.uk/dataset/microbiological-official-control-sampling-schedule",
+"catalogue": "dgu"
+},
+"model-outputs-created-using-the-nis-non-indigenous-species-surveillance-simulator-in-2024": {
+"title": "Model outputs created using the NIS (Non indigenous species) surveillance simulator in 2024",
+"publisher": "Marine Environmental Data & Information Network",
+"licence": "",
+"modified": "2026-07-23",
+"formats": [],
+"url": "https://www.data.gov.uk/dataset/model-outputs-created-using-the-nis-non-indigenous-species-surveillance-simulator-in-2024",
+"catalogue": "dgu"
+},
+"modelled-estimates-of-recent-births1": {
+"title": "Modelled estimates of recent births",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"ZIP"
+],
+"url": "https://www.data.gov.uk/dataset/modelled-estimates-of-recent-births1",
+"catalogue": "dgu"
+},
+"modelled-population-backseries1": {
+"title": "Modelled population backseries",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"RDS"
+],
+"url": "https://www.data.gov.uk/dataset/modelled-population-backseries1",
 "catalogue": "dgu"
 },
 "national-household-model": {
@@ -994,6 +1255,18 @@
 "CSV"
 ],
 "url": "https://www.data.gov.uk/dataset/other-species-conditions-data",
+"catalogue": "dgu"
+},
+"patients-registered-at-a-gp-practice1": {
+"title": "Patients registered at a GP practice",
+"publisher": "Greater London Authority",
+"licence": "",
+"modified": "2026-09-25",
+"formats": [
+"CSV",
+"RDS"
+],
+"url": "https://www.data.gov.uk/dataset/patients-registered-at-a-gp-practice1",
 "catalogue": "dgu"
 },
 "phytoplankton-results-for-england-and-wales": {
@@ -1105,7 +1378,7 @@
 "title": "Raw Drinking Milk Premises in England, Wales and Northern Ireland",
 "publisher": "Food Standards Agency",
 "licence": "UK Open Government Licence (OGL)",
-"modified": "2026-10-01",
+"modified": "2026-11-27",
 "formats": [
 ".CSV",
 "CSV"
@@ -1146,6 +1419,15 @@
 "url": "https://www.data.gov.uk/dataset/relationship-and-entity-extraction-evaluation-dataset-relations",
 "catalogue": "dgu"
 },
+"results-of-aquanet-mod-for-projecting-the-economic-burden-of-the-world-organisation-for-animal-": {
+"title": "Results of AquaNet-Mod for projecting the economic burden of the World Organisation for Animal Health (WOAH) listed diseases across English and Welsh Salmonid industry",
+"publisher": "Marine Environmental Data & Information Network",
+"licence": "",
+"modified": "2026-07-23",
+"formats": [],
+"url": "https://www.data.gov.uk/dataset/results-of-aquanet-mod-for-projecting-the-economic-burden-of-the-world-organisation-for-animal-",
+"catalogue": "dgu"
+},
 "sheep-goat-conditions": {
 "title": "Sheep & Goat Conditions",
 "publisher": "Food Standards Agency",
@@ -1182,6 +1464,15 @@
 "url": "https://www.data.gov.uk/dataset/summary-of-incident-notifications-received-by-the-food-standards-agency",
 "catalogue": "dgu"
 },
+"the-bgs-lexicon-of-named-rock-units2020": {
+"title": "The BGS Lexicon of Named Rock Units",
+"publisher": "British Geological Survey (BGS)",
+"licence": "",
+"modified": "2026-11-27",
+"formats": [],
+"url": "https://www.data.gov.uk/dataset/the-bgs-lexicon-of-named-rock-units2020",
+"catalogue": "dgu"
+},
 "throughput-in-approved-slaughterhouses": {
 "title": "Throughput in Approved Slaughterhouses",
 "publisher": "Food Standards Agency",
@@ -1197,7 +1488,7 @@
 "title": "Trade Control & Expert System – Food of Non-Animal Origin",
 "publisher": "Food Standards Agency",
 "licence": "UK Open Government Licence (OGL)",
-"modified": "2026-07-17",
+"modified": "2026-11-25",
 "formats": [
 "CSV"
 ],
@@ -1208,18 +1499,53 @@
 "title": "Trade Control & Expert System – Products of Animal Origin",
 "publisher": "Food Standards Agency",
 "licence": "UK Open Government Licence (OGL)",
-"modified": "2025-04-29",
+"modified": "2026-11-17",
 "formats": [
 "CSV"
 ],
 "url": "https://www.data.gov.uk/dataset/trade-control-expert-system-products-of-animal-origin",
 "catalogue": "dgu"
 },
+"trafford-council-contracts-register": {
+"title": "Trafford Council - Contracts Register",
+"publisher": "Trafford Council",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-10-15",
+"formats": [
+"CSV",
+"HTML",
+"XLSX"
+],
+"url": "https://www.data.gov.uk/dataset/trafford-council-contracts-register",
+"catalogue": "dgu"
+},
+"trafford-council-invitations-to-tender": {
+"title": "Trafford Council - Invitations to Tender",
+"publisher": "Trafford Council",
+"licence": "UK Open Government Licence (OGL)",
+"modified": "2026-10-15",
+"formats": [
+"CSV",
+"HTML",
+"XLSX"
+],
+"url": "https://www.data.gov.uk/dataset/trafford-council-invitations-to-tender",
+"catalogue": "dgu"
+},
+"trait-expression-of-marine-benthic-assemblages-across-the-uk-shelf-modelled-for-the-years-2020": {
+"title": "Trait expression of marine benthic assemblages across the UK shelf modelled for the years 1976 to 2020",
+"publisher": "Marine Environmental Data & Information Network",
+"licence": "",
+"modified": "2026-11-20",
+"formats": [],
+"url": "https://www.data.gov.uk/dataset/trait-expression-of-marine-benthic-assemblages-across-the-uk-shelf-modelled-for-the-years-2020",
+"catalogue": "dgu"
+},
 "transport-performance-statistics-by-200-metre-grids-for-subset-of-urban-centres-in-france": {
 "title": "Transport Performance Statistics by 200 metre grids for subset of Urban Centres in France",
 "publisher": "Office for National Statistics",
 "licence": "",
-"modified": "2025-12-16",
+"modified": "2026-11-27",
 "formats": [
 "ARCGIS GEOSERVICES REST API",
 "CSV",
@@ -1239,7 +1565,7 @@
 "title": "Transport Performance Statistics by 200 metre grids for subset of Urban Centres in GB",
 "publisher": "Office for National Statistics",
 "licence": "",
-"modified": "2025-12-16",
+"modified": "2026-11-27",
 "formats": [
 "ARCGIS GEOSERVICES REST API",
 "CSV",
@@ -1300,6 +1626,11 @@
 false
 ],
 [
+"dgs:covid_19__scottish_contact_survey",
+"datasciencescotland/scottish-contact-survey",
+true
+],
+[
 "housing-led-population-projections1",
 "houseofcommonslibrary/msoanames",
 false
@@ -1321,18 +1652,6 @@ false
 ]
 ],
 "not_listed": {
-"britishgeologicalsurvey": {
-"datasets": 6,
-"publishers": [
-"British Geological Survey (BGS)"
-]
-},
-"greater-london-authority": {
-"datasets": 7,
-"publishers": [
-"Greater London Authority"
-]
-},
 "lbr-gis": {
 "datasets": 1,
 "publishers": [
@@ -1350,27 +1669,21 @@ false
 "publishers": [
 "Tate"
 ]
-},
-"trafforddatalab": {
-"datasets": 2,
-"publishers": [
-"Trafford Council"
-]
 }
 },
-"not_listed_withheld": 19,
+"not_listed_withheld": 16,
 "catalogues": [
 {
 "id": "dgu",
 "name": "data.gov.uk",
 "nation": "UK",
-"read": "2026-11-11",
+"read": "2026-11-30",
 "holds": null,
 "read_records": 129,
 "how": "searched for GitHub",
 "mention_github": 129,
 "with_address": 121,
-"joined": 70
+"joined": 89
 },
 {
 "id": "dgs",
@@ -1441,6 +1754,10 @@ false
 "tariffs-to-trade-with-the-uk-from-1-january-2021": [
 "Tariffs to trade with the UK from 1 January 2021",
 "https://www.data.gov.uk/dataset/tariffs-to-trade-with-the-uk-from-1-january-2021"
+],
+"dgs:covid_19__scottish_contact_survey": [
+"Covid-19: Scottish Contact Survey",
+"https://data.gov.scot/dataset/covid_19__scottish_contact_survey"
 ]
 },
 "missed": []

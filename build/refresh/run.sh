@@ -25,6 +25,7 @@ python3 -I build/refresh/readmes.py --cache "$CACHE/readme"       # 4 READMEs, k
 git checkout -- build/xgov/xgov.json                              # 5 the previous snapshot's government layer ...
 python3 -I build/refresh/apply.py                                 #   ... brought to the new date
 (cd build/catalogue && python3 -I build_catalogue.py)             # 6 one record per repository
+python3 -I build/catalogues/datagovuk.py                          # 6b data.gov.uk datasets joined to those records (C-DS-08: new accounts need their addresses checked)
 python3 -I build/dama/pii.py --apply                              # 7 personal names quoted in descriptions removed (R54)
 python3 -I build/dama/tool_repos.py --cache "$CACHE/readme"       # 8 tools named in repositories
 python3 -I build/procure/collect.py fts --cache "$CACHE/procure"  # 9 tender and contract notices

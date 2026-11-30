@@ -1,9 +1,9 @@
 {
  "datagovuk": {
   "source": "https://ckan.publishing.service.gov.uk/api/action/package_search",
-  "read": "2026-11-11",
+  "read": "2026-11-30",
   "datasets": 129,
-  "sha256": "382903f532d69bfe5577834a30291165ee4cf6f8ede4b723bbc108f1523086ca"
+  "sha256": "3935746eb710690fa94fbe8da812d8fd9d84d7cf4ddf722abae14ef054409cd4"
  },
  "devolved": {
   "read": "2026-11-11",

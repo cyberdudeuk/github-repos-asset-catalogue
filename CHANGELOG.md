@@ -8,6 +8,12 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Fixed (data refresh, 30 November 2026)
+
+- `build/refresh/run.sh` ran steps 1 to 3 twice: #52 added `GHRAC_FROM` but left the old unconditional lines below the new block, so `GHRAC_FROM=4` still re-fetched, re-reconciled and re-probed (D-REFRESH-01, `tests/test_refresh_runsh.py`).
+- `build/refresh/apply.py` failed on its own guard: C-REF-06 is written into `xgov_checks.txt` by the refresh, so from the second refresh on it counted itself as a lost check and stopped step 5 (D-REFRESH-02, `tests/test_refresh_apply.py`).
+- With both fixed, steps 4 to 6 run; step 6 now stops at C-CAT-02 because the scraper added 178 public-sector accounts that its account-to-body mapping does not cover yet (193 of 406 mapped, against an 80% floor). That needs a decision, so the refresh data is not in this change.
+
 ### Added (Power BI model of the Repository Excellence Score, 30 November 2026)
 
 - `analytics/powerbi/`: a Power BI semantic model over `docs/estate-score/` (tables ScoredRepos, RepoChecks and Checks; 13 measures with descriptions), generated from code and read anonymously from GitHub, so it needs only Power BI Pro.

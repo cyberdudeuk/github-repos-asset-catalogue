@@ -35,6 +35,17 @@ def status(archived, v, lh, any12, lc):
     return "Inactive"
 
 
+def lost_checks(old, lines):
+    """Checks in the previous list that the new list does not have. C-REF-06 is the check that does this count and is
+    added after it, so it is never lost to itself (D-REF-02: the second refresh failed because it was)."""
+    return sorted(set(old) - {l.split()[1] for l in lines} - {"C-REF-06", "C-REF-06n"})
+
+
+def carry(line, read):
+    """A check that needs that day's raw page probes is carried with the date it was first made, once (D-REF-02)."""
+    return line if "(Pages read on" in line else line.replace("   [guards:", f" (Pages read on {long_date(read)}, carried with the rows)   [guards:")
+
+
 def main():
     xg = json.load(open(XG))
     json.dump(xg, open(XG + ".base", "w"))   # the previous snapshot, for comparing what must not change (removed at the end)
@@ -104,7 +115,7 @@ def main():
     xcheck(len(xg["orgs"]) == 219, "C-X-01", f"{len(xg['orgs'])} organisations processed (215 registry + 4 added)", "dropped organisations")
     xcheck(all(r.get("v") != "unprobed" for r in rows), "C-X-02", f"every listed repo has a git result ({sum(r.get('v') == 'ok' for r in rows)} readable, {sum(r.get('v') == 'missing' for r in rows)} no longer readable, of {len(rows)}; probed on {long_date(ASOF['ref'])} where pushed in 12 months)", "unverified rows passing as verified")
     for cid in ("C-X-03", "C-X-10"):
-        if cid in old: xc.append(old[cid].replace("   [guards:", f" (Pages read on {long_date(ASOF['previous'])}, carried with the rows)   [guards:"))
+        if cid in old: xc.append(carry(old[cid], ASOF["previous"]))
     xcheck(all(not r["pg"] or r["pu"] for r in rows), "C-X-04", "every live Pages site has an effective URL", "Pages flag without evidence")
     xcheck(all(r["c90"] <= r["c12"] for r in rows), "C-X-05", "90-day human commits <= 12-month human commits", "window arithmetic")
     xcheck(all((r["st"] == "Active") == (r["c90"] > 0 and not r["a"] and r.get("v") == "ok") for r in nonco), "C-X-06", "Active if and only if a human commit in the last 90 days", "D8: Active included bot-only activity")
@@ -117,7 +128,12 @@ def main():
     xcheck(sum(o["listed"] for o in xg["orgs"]) == len(rows), "C-X-08", "organisation listed counts sum to the repo total", "org/repo drift")
     xcheck(all(o.get("total_on_github") is None or o["listed"] <= o["total_on_github"] for o in xg["orgs"]), "C-X-09", "no organisation lists more repos than GitHub's own total", "phantom rows from summarised listing reads")
     xcheck(all(not r["dam"] or not re.search(r"weather ?data ?hub|model[- ]run metadata", ((r.get("d") or "") + " " + (r.get("ld") or "")).lower()) for r in rows), "C-X-11", "known DAM false positives stay excluded", "D7 precision")
-    lost = sorted(set(old) - {l.split()[1] for l in xc})
+    lost = lost_checks(old, xc)
+    negx = [lost_checks({"C-REF-06": "", "C-X-01": ""}, ["PASS C-X-01 x"]) != [],                       # C-REF-06 is never lost to itself
+            lost_checks({"C-X-01": "", "C-X-02": ""}, ["PASS C-X-01 x"]) != ["C-X-02"],                 # a check that really goes is caught
+            carry(carry("PASS C-X-03 x   [guards: g]", "2026-10-08"), "2026-11-10").count("Pages read on") != 1,
+            "8 October" not in carry(carry("PASS C-X-03 x   [guards: g]", "2026-10-08"), "2026-11-10")]
+    xcheck(not any(negx), "C-REF-06n", "negative tests: C-REF-06 does not count itself as lost, a check that goes is caught, and a carried check keeps the date it was first read, once", "D-REF-02")
     xcheck(not lost, "C-REF-06", f"the government layer keeps every one of its {len(old)} checks after the refresh (lost: {lost})", "the check suite never shrinks")
     open(os.path.join(BUILD, "xgov", "xgov_checks.txt"), "w").write("\n".join(xc) + "\n")
     checks.extend(c for c in xc if c.startswith("FAIL"))

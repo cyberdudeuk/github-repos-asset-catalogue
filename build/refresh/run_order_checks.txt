@@ -1,0 +1,2 @@
+PASS C-RUN-01 the refresh's resume option (GHRAC_FROM=4) skips steps 1 to 3b, and a full run runs each once before step 4   [guards: D-RUN-01]
+PASS C-RUN-01n negative tests: steps repeated after the guard, and step 3b outside it, are caught (2)   [guards: D-RUN-01]

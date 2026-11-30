@@ -25,6 +25,12 @@ from common import long_date
 H = os.path.dirname(os.path.abspath(__file__))
 READ = "2026-11-11"
 ACCOUNTS = [  # account, body, nation, devolution role, repos shown on GitHub, sample repository, evidence, confidence
+    ("west-midlands-combined-authority", "West Midlands Combined Authority", "England", "strategic authority (wmca)", 1, "west-midlands-combined-authority.github.io",
+     "GitHub organisation page links wmca.org.uk, and its GitHub Pages site is titled 'WMCA (West Midlands Combined Authority) on GitHub'", "organisation page and own site"),
+]
+# Found here on 11 November, then added to the X-Gov source list by 30 November (RM-28): kept as a record, no longer shown beside
+# the catalogue because the catalogue now counts them. C-ACC-04 fails if one of them drops out of the source again.
+ADDED_UPSTREAM = [  # same fields as ACCOUNTS
     ("dof-dss", "Department of Finance (Northern Ireland): Digital Shared Services", "Northern Ireland", "devolved", 113, "nidirect-drupal",
      "GitHub organisation page: 'Digital Shared Services - Department of Finance - NICS'; it builds nidirect and the departments' sites", "organisation page"),
     ("GIGCymru", "NHS Wales (GIG Cymru): shared code across NHS Wales, with Digital Health and Care Wales", "Wales", "devolved", 13, "architecture",
@@ -35,11 +41,10 @@ ACCOUNTS = [  # account, body, nation, devolution role, repos shown on GitHub, s
      "the organisation's name and its e-petitions repository only; the Senedd's own pages weren't found to link it", "name only"),
     ("greater-london-authority", "Greater London Authority", "England", "strategic authority (gla)", 47, "nowcast-birth-estimates",
      "the GLA's own dataset records on data.gov.uk name its repositories; GitHub organisation page", "body's own records"),
-    ("west-midlands-combined-authority", "West Midlands Combined Authority", "England", "strategic authority (wmca)", 1, "west-midlands-combined-authority.github.io",
-     "GitHub organisation page links wmca.org.uk, and its GitHub Pages site is titled 'WMCA (West Midlands Combined Authority) on GitHub'", "organisation page and own site"),
 ]
+# datasciencescotland was listed here (named by a Scottish Government dataset; GitHub refused to show its page) until the X-Gov
+# source list added it by 30 November 2026.
 NOT_READ = [
-    ("datasciencescotland", "Scotland", "named by a Scottish Government dataset on data.gov.scot (Covid-19: Scottish Contact Survey); GitHub refused to show its page, so whether it is an organisation is unknown"),
     ("wmcadigital", "England", "found in search results as 'WMCA Digital and Data'; GitHub refused to show its page"),
 ]
 
@@ -68,11 +73,16 @@ def main():
     checks = []
     def check(ok, cid, msg, guards): checks.append(("PASS " if ok else "FAIL ") + f"{cid} {msg}   [guards: {guards}]")
     already = [r["account"] for r in rows if r["account"].lower() in src]
-    neg = [r["account"] for r in rows if r["account"].lower() in set(src) | {"dof-dss"}]   # negative test: a listed account is caught
-    check(not already and neg == ["dof-dss"], "C-ACC-01", f"{len(rows)} accounts found outside the X-Gov source list, none already in it (in it: {already}); negative test: an account already listed is caught", "R82")
+    probe = rows[0]["account"]
+    neg = [r["account"] for r in rows if r["account"].lower() in set(src) | {probe.lower()}]   # negative test: a listed account is caught
+    check(not already and neg == [probe], "C-ACC-01", f"{len(rows)} account{'s' if len(rows) != 1 else ''} found outside the X-Gov source list, none already in it (in it: {already}); negative test: an account already listed is caught", "R82")
     check(all(r["sample_public"] for r in rows), "C-ACC-02", f"each account has a repository git confirms is public (checked {long_date(out['git_checked'])}); failing: {[r['account'] for r in rows if not r['sample_public']]}", "R82, V717-2")
-    check(all(r["evidence"] and r["confidence"] for r in rows) and not set(a for a, *_ in NOT_READ) & {r["account"] for r in rows}, "C-ACC-03",
-          f"every account names its public body and the evidence for it, and the {len(NOT_READ)} accounts GitHub wouldn't show are listed as not read, never as found", "R82, R54")
+    check(all(r["evidence"] and r["confidence"] for r in rows) and not set(a for a, *_ in NOT_READ) & {r["account"] for r in rows} and not {a.lower() for a, *_ in NOT_READ} & set(src), "C-ACC-03",
+          f"every account names its public body and the evidence for it, and the {len(NOT_READ)} account{'s' if len(NOT_READ) != 1 else ''} GitHub wouldn't show {'are' if len(NOT_READ) != 1 else 'is'} listed as not read, never as found, and not one the source list already has", "R82, R54")
+    gone = [a for a, *_ in ADDED_UPSTREAM if a.lower() not in src]
+    neg4 = [a for a, *_ in ADDED_UPSTREAM if a.lower() not in set(src) - {ADDED_UPSTREAM[0][0].lower()}]   # negative test: one taken out is caught
+    check(not gone and neg4 == [ADDED_UPSTREAM[0][0]], "C-ACC-04", f"the {len(ADDED_UPSTREAM)} accounts the source list has since added are all still in it (missing: {gone}); negative test: one taken out is caught", "R82, RM-28")
+    out["added_upstream"] = [dict(account=a, body=b, nation=n, role=r, evidence=e) for a, b, n, r, _, _, e, _ in ADDED_UPSTREAM]
     json.dump(out, open(path, "w"), indent=1, ensure_ascii=False)
     open(os.path.join(H, "supplement_checks.txt"), "w").write("\n".join(checks) + "\n")
     print("\n".join(checks))

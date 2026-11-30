@@ -1,0 +1,28 @@
+{
+ "title": "Visitor totals counter",
+ "checked": "2026-11-30",
+ "status": "off",
+ "endpoint": "",
+ "key": "",
+ "dpia": "docs/analytics/dpia-visitor-totals.md",
+ "schema": "docs/analytics/schema.sql",
+ "review": "2027-03-01",
+ "counts": "One added to a view's total for the day (UTC date) each time that view opens, and one to its 'helped' or 'did not help' total when someone answers the question at the foot of the view.",
+ "never": [
+  "cookies",
+  "device storage used for counting",
+  "IP address",
+  "browser or device details",
+  "referrer",
+  "time finer than a date",
+  "any identifier, hash or fingerprint",
+  "anything typed into the catalogue"
+ ],
+ "switch_on": [
+  "Choose the Supabase project: Amplify's counter project in eu-west-2 (London) can hold this table too, or create one used for nothing else. Supabase's free plan is enough.",
+  "Run docs/analytics/schema.sql in that project's SQL editor.",
+  "Sign off docs/analytics/dpia-visitor-totals.md (owner, with the date).",
+  "Put the project URL (https://<ref>.supabase.co) and its publishable key (sb_publishable_...) in this file, set status to on, rebuild and publish. The page's Content Security Policy then allows that one address and nothing else."
+ ],
+ "switch_off": "Empty endpoint and key, set status to off, rebuild and publish. The page then sends nothing anywhere, and its Content Security Policy goes back to connect-src 'none'."
+}

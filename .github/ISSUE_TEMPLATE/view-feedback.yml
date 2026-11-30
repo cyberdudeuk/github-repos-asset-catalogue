@@ -1,0 +1,61 @@
+name: Feedback on a page
+description: Tell us whether a page of the catalogue helped you, and what would make it better. Opened from "Did this page help you?" at the foot of every page.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This form is **public** and shows your GitHub username, so please **don't** include your name, contact details, anything with a protective marking, or details of a security problem. We reply here, usually within five working days.
+  - type: input
+    id: view
+    attributes:
+      label: Which page?
+      description: Filled in for you when you come from the catalogue. Otherwise, the page's name or the part of its address after the "#".
+    validations: {required: true}
+  - type: dropdown
+    id: helped
+    attributes:
+      label: Did it help you?
+      options: ["Yes", "Partly", "No"]
+    validations: {required: true}
+  - type: textarea
+    id: trying
+    attributes:
+      label: What were you trying to do?
+      description: For example "find who else in government uses this tool", or "explain open code to my team".
+    validations: {required: true}
+  - type: textarea
+    id: better
+    attributes:
+      label: What worked, and what would make it better?
+      description: Words you didn't understand, something missing, something wrong, or something you'd like to see.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role (optional)
+      description: Helps us see whether the catalogue works for people in every role, not only developers.
+      options:
+        - Policy, strategy or briefing
+        - Data, digital or technology
+        - Cyber security
+        - Commercial, procurement or finance
+        - Legal, information rights or audit
+        - Communications or engagement
+        - Project delivery or operations
+        - Frontline, local or devolved services
+        - Outside government
+        - Prefer not to say
+  - type: checkboxes
+    id: research
+    attributes:
+      label: User research
+      options:
+        - label: I'd be happy to take part in a short research session. (We'll reply here to arrange it; you can change your mind at any time.)
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: I understand this form is public, and I haven't included personal or sensitive information.
+          required: true

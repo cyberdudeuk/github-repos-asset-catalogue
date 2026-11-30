@@ -16,7 +16,7 @@ What it guards against, and how (see docs/security/threat-model.md for the full 
   T5 Over-sharing in an open build: the 'public' audience build (GHRAC_AUDIENCE=public) leaves out the Slack
      aggregates and anything else marked internal; checks prove the result holds no channel names.
 """
-import json, re
+import json, os, re, sys
 
 PRIVATE_HOST = re.compile(r"""(?ix)
   ( [a-z0-9-]+\.sharepoint\.com | [a-z0-9-]+-my\.sharepoint\.com | [a-z0-9.-]+\.atlassian\.net(\.mcas\.ms)? | [a-z0-9.-]+\.mcas\.ms
@@ -86,8 +86,18 @@ def audience(data, aud):
     return data
 
 
+def _connect_src():
+    """'none' unless the owner has switched the visitor totals counter on (R91); then only its one address."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "analytics"))
+        import listen
+        return listen.connect_src()
+    except Exception:
+        return "'none'"   # fail closed
+
+
 CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; "
-       "connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'")
+       f"connect-src {_connect_src()}; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'")
 CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
 
 

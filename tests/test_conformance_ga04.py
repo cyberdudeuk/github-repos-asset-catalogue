@@ -91,5 +91,21 @@ class WorkflowInjectionTests(unittest.TestCase):
 
 
 
+    def test_untrusted_expression_in_github_script_input_fails(self):
+        source = "name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.comment.body }})\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_tainted_environment_in_github_script_input_fails(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        uses: actions/github-script@v7\n        with:\n          script: core.info(${{ env.TITLE }})\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_untrusted_input_to_generic_action_is_manual(self):
+        source = "name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n      - uses: example/action@v1\n        with:\n          message: ${{ github.event.comment.body }}\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_static_action_inputs_remain_pass(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          ref: main\n"
+        self.assertEqual(self.assess(source), "PASS")
+
 if __name__ == "__main__":
     unittest.main()

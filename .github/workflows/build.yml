@@ -138,3 +138,5 @@ jobs:
         run: |
           python3 -I -m unittest discover -s tests -p "test_powerbi_estate.py" -v
           python3 -I analytics/powerbi/check_model.py
+      - name: Data refresh script checks (D-REFRESH-01, D-REFRESH-02)
+        run: python3 -I -m unittest discover -s tests -p "test_refresh_*.py" -v

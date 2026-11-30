@@ -1,4 +1,5 @@
 # Machine-readable description so catalogues can find and reuse this repository (https://yml.publiccode.tools/).
+# Replace every value marked "Replace". check_starter_pack.py (SP-02) keeps the mandatory keys present.
 publiccodeYmlVersion: "0.4"
 name: Repository name
 url: "https://github.com/gds-dtx/repository-name"
@@ -7,13 +8,22 @@ developmentStatus: development
 softwareType: standalone/web
 description:
   en:
-    shortDescription: One sentence on what this is.
+    shortDescription: Replace with one sentence on what this is.
+    longDescription: >
+      Replace with a description for the people who would use this, not only developers: what it does,
+      who it is for, the problem it solves and the policy or service it supports. The standard asks for
+      150 to 10,000 characters of Markdown.
+    features:
+      - Replace with a capability people would recognise
 legal:
   license: MIT
-  mainCopyrightOwner: Crown copyright
+  mainCopyrightOwner: Crown Copyright (Government Digital Service)
 maintenance:
   type: internal
-  contacts: []
+  # The standard requires a named person here, not a team. Name the maintainer, or change type to "none"
+  # only if nobody maintains the repository. See the starter pack README, "Decisions for gds-dtx".
+  contacts:
+    - name: Replace with the maintainer's name
 localisation:
   localisationReady: false
   availableLanguages: [en]

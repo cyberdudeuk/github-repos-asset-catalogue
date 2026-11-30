@@ -373,6 +373,18 @@ def clone(full: str, dest: Path) -> bool:
     return r.returncode == 0
 
 
+def unique_repos(lines: list[str]) -> list[str]:
+    """One entry per repository. GitHub owner and repository names are case-insensitive, so DEFRA/quke and Defra/quke
+    are the same repository; the first spelling is kept (D-RES-12)."""
+    seen, out = set(), []
+    for line in lines:
+        key = line.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(line)
+    return out
+
+
 def run(repos: list[str], out: Path, meta: dict, asof: dt.date, work: Path) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     defaults: dict[str, dict] = {}
@@ -464,6 +476,9 @@ def selftest() -> int:
         print(("PASS " if cond else "FAIL ") + label)
         fails += 0 if cond else 1
 
+    expect("D-RES-12: repository names that differ only in case are scored once, first spelling kept",
+           unique_repos(["DEFRA/quke", "x/y", "Defra/quke"]) == ["DEFRA/quke", "x/y"])
+    expect("D-RES-12: different repositories are all kept", len(unique_repos(["a/b", "a/c", "b/b"])) == 3)
     base = score_repo(Repo(_mk(GOOD, TWO)), {}, ASOF)
     expect("a complete repository scores 100", base["score"] == 100 and base["band"] == "Exemplar")
     # Negative tests: break one thing at a time and the matching check must fail.
@@ -594,7 +609,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.selftest:
         return selftest()
-    repos = [l.strip() for l in Path(a.repos).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    repos = unique_repos([l.strip() for l in Path(a.repos).read_text().splitlines() if l.strip() and not l.startswith("#")])
     meta = json.loads(Path(a.meta).read_text()) if a.meta else {}
     decl = Path(a.declarations)
     if decl.exists():

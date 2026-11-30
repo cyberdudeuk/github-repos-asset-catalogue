@@ -9,7 +9,17 @@ cd "$(dirname "$0")/../.."
 : "${GHRAC_INTERNAL:?set GHRAC_INTERNAL to the internal companion checkout}"
 CACHE="${GHRAC_CACHE:-${TMPDIR:-/tmp}/ghrac-refresh}"
 mkdir -p "$CACHE"
+# GHRAC_FROM=4 carries on from step 4 when steps 1 to 3 (no internal input needed) were already run and committed for
+# this ref date, for example by an assistant on a branch (D-LISTEN-01: the slow public steps no longer wait for the owner).
+FROM="${GHRAC_FROM:-1}"
 python3 -I build/inv/analyse.py                                   # the bot rule's self-test
+if [ "$FROM" -le 3 ]; then
+  [ "$FROM" -le 1 ] && python3 -I build/refresh/fetch.py          # 1 scraper file and body mapping, with SHA-256
+  [ "$FROM" -le 2 ] && python3 -I build/refresh/reconcile.py      # 2 repositories the scraper dropped: still public, or gone
+  python3 -I build/refresh/probe.py --cache "$CACHE/probe"        # 3 human activity with git, for every repository pushed in 12 months
+else
+  python3 -I -c "import json,sys; a=json.load(open('build/refresh/asof.json'))['ref']; m=json.load(open('build/refresh/sources/manifest.json'))['repos.json']['read']; sys.exit(0 if a == m else 'GHRAC_FROM=4 but steps 1 to 3 were run for ' + m + ', not ' + a)"
+fi
 python3 -I build/refresh/fetch.py                                 # 1 scraper file and body mapping, with SHA-256
 python3 -I build/refresh/reconcile.py                             # 2 repositories the scraper dropped: still public, or gone
 python3 -I build/refresh/probe.py --cache "$CACHE/probe"          # 3 human activity with git, for every repository pushed in 12 months

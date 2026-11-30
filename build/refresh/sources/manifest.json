@@ -2,10 +2,10 @@
  "repos.json": {
   "url": "https://www.uk-x-gov-software-community.org.uk/xgov-opensource-repo-scraper/repos.json",
   "read": "2026-11-30",
-  "bytes": 16529969,
-  "sha256": "dbdde0963feb472a8f0d26cf66829258d5ef92d44cfba3a09daae00f27cdfcfa",
-  "rows": 26916,
-  "stored_sha256": "da833e2de065557ee296f82e925027820ed56b63f01a29bd74e096991c68ccd6",
+  "bytes": 15653256,
+  "sha256": "3371d3a87267fa188a4e2e97e732166fbbd6ccd972d6d72d50bf6300a28f4939",
+  "rows": 26918,
+  "stored_sha256": "3c4a1ca6c42f1d5b54383fe870b604d324c234050d470e64e4dd1a43d35c2bad",
   "descriptions_scrubbed": 30,
   "note": "sha256 is of the file as read; the stored copy has personal names and email addresses removed from descriptions"
  },

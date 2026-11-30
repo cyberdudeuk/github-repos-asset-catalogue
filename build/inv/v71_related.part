@@ -1,0 +1,78 @@
+
+/* ---------- RELATED OPEN TOOLS AND WHAT GOVERNMENT CODE IS BUILT ON (R94, R95; D-SBOM-01, D-REL-01) ----------
+   Chris Nesbitt-Smith shared these in the UK Government Digital Slack (#open-code, 30 November 2026). The catalogue
+   already runs on his X-Gov repo scraper's repository list; this adds its dependency data (DATA.sbom, summarised at
+   refresh by build/refresh/sbom.py) and links the tools and writing around it. Independent tools are labelled as such,
+   with what to know before using them: the catalogue itself still makes no network request to any of them. */
+const RELATED = [
+  {id: "leaderboard", title: "X-UK-Gov public repository leaderboard", url: "https://www.uk-x-gov-software-community.org.uk/xgov-opensource-repo-scraper/", kind: "Open data (the catalogue's own source)",
+   what: "Every public repository of UK public sector organisations, refreshed nightly, with dashboards for languages, licences and activity, and a software bill of materials for each repository GitHub can read.",
+   know: "Maintained by the UK X-Gov Software Community under the MIT licence. Its counts use its own definitions, so they can differ from this catalogue's.", views: ["reuse", "insights", "landscape", "about"]},
+  {id: "govreposcrape", title: "govreposcrape: ask an AI assistant about government code", url: "https://github.com/chrisns/govreposcrape", kind: "Independent open tool (MCP)",
+   what: "Semantic search and dependency questions over all 24,500+ repositories, for AI assistants that support MCP (Claude, Copilot and others): \"who else has built a case management system?\", \"what does this department build on?\".",
+   know: "A personal side project, free and without sign-in, running on Google Cloud in the United States: what you type goes there. Its author may scale it back if it costs too much to run. Don't type anything you couldn't publish.", views: ["reuse", "ask", "ai", "discover"]},
+  {id: "govbuy", title: "govbuy: how to buy, or sell, what you can't reuse", url: "https://govbuy.run.cns.me/", kind: "Independent open tool (MCP and website)",
+   what: "Routes to market across about 3,200 frameworks and dynamic markets, who actually wins the work from about 658,000 contract awards, and the Procurement Act 2023 steps, each with its source.",
+   know: "A personal side project under the MIT licence, not a government service: check anything you rely on against the framework's own documents and your commercial team.", views: ["suppliers", "reuse", "ask"]},
+  {id: "ndx-try", title: "NDX:Try: free cloud sandboxes to try before you build", url: "https://aws.try.ndx.digital.cabinet-office.gov.uk/", kind: "Government service",
+   what: "Free, isolated cloud environments for local government and other public bodies to try an idea or someone else's code, with no procurement. Cleaned up automatically afterwards.",
+   know: "Run by the National Digital Exchange in government. Use cases are shared openly for others to learn from.", views: ["reuse", "local", "start"]},
+  {id: "blog-open", title: "Twenty-four thousand reasons to code in the open", url: "https://blog.cns.me/posts/twenty-four-thousand-reasons-code-open-chris-nesbitt-smith-tn5me/", kind: "Article",
+   what: "Why coding in the open is not a security risk, what Service Standard point 12 asks, and what the numbers say, in plain words: a good read before your first public repository.",
+   know: "The author's own views. Figures are his, from his snapshot.", views: ["guide", "gdsway", "safe", "practice"]},
+  {id: "blog-ask", title: "Asking 24,500 repositories a question", url: "https://blog.cns.me/posts/asking-24500-repositories-question-chris-nesbitt-smith-fo4we/", kind: "Article",
+   what: "Worked examples of finding reuse: who else built case management with text recognition, and how government code stores an address (BS7666 and the UPRN).",
+   know: "The author's own views.", views: ["reuse", "guide", "ask"]},
+  {id: "are-they", title: "Are they public sector? (about 60,000 organisations)", url: "https://github.com/chrisns/are-they-public-sector", kind: "Open data, archived",
+   what: "UK public sector organisations gathered from 30+ official sources, from schools and councils to arm's-length bodies, in one JSON file.",
+   know: "Archived on 2 February 2026: a frozen snapshot, not kept up to date. Use it to cross-check, not as a register.", views: ["orgs", "publishers"]}
+];
+const SBM = DATA.sbom || null;
+function relatedHtml(t) {
+  const items = RELATED.filter(r => r.views.includes(t)); if (!items.length) return "";
+  return `<div class="panel related-tools" id="rel-${esc(t)}" data-new="1" data-count="${items.length}"><h2 id="rel-h-${esc(t)}">Related open tools and reading</h2>
+    <p class="small muted">Links only: opening this page sends nothing to any of them. Independent tools are not government services.</p>
+    <ul class="rel-list">${items.map(r => `<li><span class="chip">${esc(r.kind)}</span> ${ext(r.url, r.title)}<br><span class="small">${esc(r.what)}</span><br><span class="small muted"><b>Before you use it:</b> ${esc(r.know)}</span></li>`).join("")}</ul></div>`;
+}
+const SB_ECO = {npm: "JavaScript (npm)", pypi: "Python (PyPI)", gem: "Ruby (RubyGems)", nuget: ".NET (NuGet)", maven: "Java (Maven)", golang: "Go", composer: "PHP (Composer)", cargo: "Rust (Cargo)", github: "GitHub Actions", swift: "Swift"};
+const sbEco = e => SB_ECO[e] || e;
+const sbFile = full => "https://www.uk-x-gov-software-community.org.uk/xgov-opensource-repo-scraper/sbom/" + full.split("/").map(encodeURIComponent).join("/") + ".json.gz";
+let _sbIdx = null;
+function sbLookup(q) {   /* "owner/name" (any case, or a GitHub address) -> [original name, runtime libraries] or null */
+  if (!SBM) return null;
+  _sbIdx ||= new Map(Object.keys(SBM.repos).map(k => [k.toLowerCase(), k]));
+  const k = String(q || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").toLowerCase();
+  const o = _sbIdx.get(k); return o ? [o, SBM.repos[o]] : null;
+}
+function sbomHtml() {
+  if (!SBM) return "";
+  const m = SBM.meta, gov = SBM.government || [], eco = Object.entries(SBM.ecosystems || {}).filter(([, n]) => n >= (m.min_repositories || 50));
+  const bar = (n, max) => `<span class="sb-bar" style="width:${Math.max(2, Math.round(100 * n / max))}%" aria-hidden="true"></span>`;
+  const gmax = Math.max(1, ...gov.map(g => g.orgs));
+  return `<div class="panel" id="sbom-panel" data-new="1"><h2 id="sbom-h">Building blocks inside the code (software bills of materials)</h2>
+    <p>${nf(SBM.with_sbom)} public sector repositories publish a <abbr title="software bill of materials: the list of libraries software is built from">software bill of materials</abbr> of what they need to run, naming ${nf(SBM.packages)} different libraries. The table shows government's own building blocks that more than one organisation runs: reuse that is already happening.</p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Government building blocks table, scrolls sideways on small screens"><table><caption>Government building blocks used by more than one organisation, most organisations first</caption>
+      <thead><tr><th scope="col">Building block</th><th scope="col">Language</th><th scope="col" class="n">Organisations</th><th scope="col" class="n">Repositories</th></tr></thead>
+      <tbody>${gov.slice(0, 20).map(g => `<tr><th scope="row" class="sb-name">${esc(g.name)}${g.packages ? ` <span class="small muted">(${nf(g.packages)} packages)</span>` : ""}</th><td>${esc(sbEco(g.eco))}</td><td class="n"><span class="sb-cell">${bar(g.orgs, gmax)}<span>${nf(g.orgs)}</span></span></td><td class="n">${nf(g.repos)}</td></tr>`).join("")}</tbody></table></div>
+    <details><summary>The libraries most shared in each language</summary>
+      <p class="small">npm lockfiles list indirect dependencies too, so its top entries are small helper libraries rather than frameworks.</p>
+      ${eco.map(([e]) => { const rows = (SBM.shared || []).filter(x => x.eco === e).slice(0, 6); return rows.length ? `<p class="small"><b>${esc(sbEco(e))}</b> (${nf(SBM.ecosystems[e])} repositories): ${rows.map(x => `${esc(x.name)} (${nf(x.orgs)} organisations)`).join(", ")}</p>` : ""; }).join("")}</details>
+    <form class="sb-look" id="sb-form" role="search" aria-label="Look up a repository's dependencies"><label for="sb-q">Look up a repository (owner/name)</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="sb-q" type="text" autocomplete="off" spellcheck="false" placeholder="alphagov/govuk-frontend" style="flex:1;min-width:14em"><button type="submit" class="btn">Look up</button></div>
+      <p class="small" id="sb-out" role="status" aria-live="polite"></p></form>
+    <p class="small muted">From the ${ext("https://github.com/uk-x-gov-software-community/xgov-opensource-repo-scraper", "X-Gov open-source repo scraper")}'s runtime SBOM (MIT), read ${esc(fmtD(m.read))}; the SBOMs come from GitHub's dependency graph, so repositories GitHub can't read aren't counted. Versions and vulnerabilities are deliberately left out: for those, use the scraper's own files or govreposcrape.</p></div>`;
+}
+function sbWire() {
+  const f = $("#sb-form"); if (!f) return;
+  f.addEventListener("submit", e => { e.preventDefault(); const q = $("#sb-q").value, r = sbLookup(q), out = $("#sb-out");
+    out.innerHTML = !q.trim() ? "Type an owner and repository name, for example alphagov/govuk-frontend." : r ? `${esc(r[0])} lists <b>${nf(r[1])}</b> runtime ${r[1] === 1 ? "library" : "libraries"}. ${ext(sbFile(r[0]), "Download its software bill of materials")} (compressed CycloneDX JSON).`
+      : `No runtime SBOM found for ${esc(q.trim())}. GitHub may not read its dependencies, it may have none, or the name may differ.`; });
+}
+function relatedOnShow(t) {
+  const v = $("#v-" + t); if (!v) return;
+  let added = false;
+  if (t === "reuse" && SBM && !v.querySelector("#sbom-panel")) { const d = document.createElement("div"); d.innerHTML = sbomHtml(); (v.querySelector(".vbody") || v).appendChild(d.firstElementChild); sbWire(); added = true; }
+  if (!v.querySelector(".related-tools")) { const h = relatedHtml(t); if (h) { const d = document.createElement("div"); d.innerHTML = h; (v.querySelector(".vbody") || v).appendChild(d.firstElementChild); added = true; } }
+  if (added) try { buildDrawer(t); } catch { /* listed next time */ }
+}
+{ const _st = showTab; showTab = function (t, how = "push") { _st(t, how); try { relatedOnShow(current); } catch (e) { console.warn("related", e); } }; }

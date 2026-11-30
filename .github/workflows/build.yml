@@ -119,6 +119,7 @@ jobs:
         run: |
           python3 -I build/analytics/listen.py --self-test
           python3 -I build/refresh/due.py --self-test
+          python3 -I build/refresh/sbom.py --self-test
           git diff --exit-code -- build/analytics docs/analytics
       - name: Security guardrails self-test (C-SEC-01n)
         run: cd build/dama && python3 -I security.py

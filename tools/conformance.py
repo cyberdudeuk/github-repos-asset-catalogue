@@ -118,7 +118,14 @@ RISKY = ("pull_request_target", "workflow_run", "issue_comment", "issues", "disc
 INJECT = re.compile(
     r"\$\{\{\s*(?:github\.event(?:\.[^}]*)?|github\.(?:head_ref|base_ref|ref)|inputs\.[^}]+)\s*\}\}"
 )
-DYNAMIC_SHELL = re.compile(r"\b(?:eval|exec)\b|\b(?:bash|sh)\s+-c\b", re.I)
+DYNAMIC_SHELL = re.compile(
+    r"\\b(?:eval|exec)\\b"
+    r"|\\b(?:bash|sh|dash|zsh|ksh|fish|pwsh|powershell)\\s+(?:-c|--command)\\b"
+    r"|\\b(?:python(?:3)?|node|ruby|perl)\\s+(?:-c|--command|-e|--eval|--execute|--exec)\\b"
+    r"|\\|\\s*(?:bash|sh|dash|zsh|ksh|fish|pwsh|powershell|python(?:3)?|node|ruby|perl)\\b"
+    r"|\\b(?:python(?:3)?|node|ruby|perl)\\s+-\\s*<<",
+    re.I,
+)
 LOCAL_SCRIPT = re.compile(
     r"(?:^|[;&|]\s*)(?:python3?|node|bash|sh|pwsh|powershell|source|\.)\s+(?:-[^ ]+\s+)*[./A-Za-z0-9_./-]+\.(?:py|js|sh|ps1|psm1)\b"
     r"|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b",

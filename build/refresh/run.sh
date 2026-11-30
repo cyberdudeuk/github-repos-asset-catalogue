@@ -13,6 +13,7 @@ python3 -I build/inv/analyse.py                                   # the bot rule
 python3 -I build/refresh/fetch.py                                 # 1 scraper file and body mapping, with SHA-256
 python3 -I build/refresh/reconcile.py                             # 2 repositories the scraper dropped: still public, or gone
 python3 -I build/refresh/probe.py --cache "$CACHE/probe"          # 3 human activity with git, for every repository pushed in 12 months
+python3 -I build/refresh/sbom.py                                  # 3b what the code is built on: the scraper's runtime SBOM, summarised (R94)
 python3 -I build/refresh/readmes.py --cache "$CACHE/readme"       # 4 READMEs, kept in the cache only
 git checkout -- build/xgov/xgov.json                              # 5 the previous snapshot's government layer ...
 python3 -I build/refresh/apply.py                                 #   ... brought to the new date

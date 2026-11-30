@@ -46,7 +46,7 @@ function listenWire(el, t) {
 }
 function listenInviteHtml() {
   const RSd = DATA.research || {}, rnd = (RSd.rounds || []).find(r => r.status === "recruiting");
-  return `<section class="panel listen-invite" aria-labelledby="ls-inv-h"><div class="ls-inv-row"><span class="rxtile c-yellow" aria-hidden="true">${icon("i_users", 28)}</span><div>
+  return `<section class="panel listen-invite" aria-labelledby="ls-inv-h" data-new="1"><div class="ls-inv-row"><span class="rxtile c-yellow" aria-hidden="true">${icon("i_users", 28)}</span><div>
     <h2 id="ls-inv-h" style="margin:0 0 4px">Help make this catalogue better</h2>
     <p class="small" style="margin:0 0 8px">We want to hear from people in every role, not only developers${rnd ? `. Now: ${esc(rnd.name)}, ${esc(rnd.when)}` : ""}. Take part in a 45-minute session, or answer a 5-minute survey. You don't need to know anything about GitHub.</p>
     <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn primary" href="${esc(LISTEN.signup)}" target="_blank" rel="noopener">Take part in research<span class="sr-only"> (opens a public GitHub form in a new tab)</span></a><a class="btn" href="${esc(LISTEN.survey)}" target="_blank" rel="noopener">Five-minute survey<span class="sr-only"> (opens a public GitHub form in a new tab)</span></a><button type="button" class="btn" data-go="shape">How research works here</button></p>
@@ -80,8 +80,8 @@ function listenOnShow(t) {
   listenCount(t, "view");
   const v = $("#v-" + t); if (!v) return;
   if (!v.querySelector(".listen-strip")) { const d = document.createElement("div"); d.innerHTML = listenStripHtml(t); const el = d.firstElementChild; v.appendChild(el); listenWire(el, t); }
-  if (t === "home" && !v.querySelector(".listen-invite")) { const d = document.createElement("div"); d.innerHTML = listenInviteHtml(); const strip = v.querySelector(".listen-strip"); v.insertBefore(d.firstElementChild, strip); }
-  if (t === "shape" && !v.querySelector("#ls-usage")) { const d = document.createElement("div"); d.innerHTML = listenUsageHtml(); v.insertBefore(d.firstElementChild, v.querySelector(".listen-strip")); listenWireUsage(); }
+  if (t === "home" && !v.querySelector(".listen-invite")) { const d = document.createElement("div"); d.innerHTML = listenInviteHtml(); (v.querySelector(".vbody") || v).appendChild(d.firstElementChild); }
+  if (t === "shape" && !v.querySelector("#ls-usage")) { const d = document.createElement("div"); d.innerHTML = listenUsageHtml(); (v.querySelector(".vbody") || v).appendChild(d.firstElementChild); listenWireUsage(); }
   if (t === "home" || t === "shape") try { buildDrawer(t); } catch { /* the drawer lists the new section next time */ }
 }
 { const _showTab = showTab; showTab = function (t, how = "push") { _showTab(t, how); try { listenOnShow(current); } catch (e) { console.warn("listening", e); } }; }

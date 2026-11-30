@@ -118,7 +118,14 @@ RISKY = ("pull_request_target", "workflow_run", "issue_comment", "issues", "disc
 INJECT = re.compile(
     r"\$\{\{\s*(?:github\.event(?:\.[^}]*)?|github\.(?:head_ref|base_ref|ref)|inputs\.[^}]+)\s*\}\}"
 )
-DYNAMIC_SHELL = re.compile(r"\b(?:eval|exec)\b|\b(?:bash|sh)\s+-c\b", re.I)
+DYNAMIC_SHELL = re.compile(
+    r"\b(?:eval|exec)\b"
+    r"|\b(?:bash|sh|dash|zsh|ksh|fish|pwsh|powershell)\s+(?:-c|--command)\b"
+    r"|\b(?:python(?:3)?|node|ruby|perl)\s+(?:-c|--command|-e|--eval|--execute|--exec)\b"
+    r"|\|\s*(?:bash|sh|dash|zsh|ksh|fish|pwsh|powershell|python(?:3)?|node|ruby|perl)\b"
+    r"|\b(?:python(?:3)?|node|ruby|perl)\s+-\s*<<",
+    re.I,
+)
 LOCAL_SCRIPT = re.compile(
     r"(?:^|[;&|]\s*)(?:python3?|node|bash|sh|pwsh|powershell|source|\.)\s+(?:-[^ ]+\s+)*[./A-Za-z0-9_./-]+\.(?:py|js|sh|ps1|psm1)\b"
     r"|(?:^|[;&|]\s*)\./[A-Za-z0-9_./-]+|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b",
@@ -657,7 +664,27 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
                                 uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
                                 break
                             position = command.find(form, position + len(form))
-            if isinstance(step.get("uses"), str) and step["uses"].startswith("./"):
+            action_ref = step.get("uses")
+            with_inputs = step.get("with", {})
+            if "with" in step and not isinstance(with_inputs, dict):
+                uncertain.append(f"{job_name}: action inputs are not a mapping")
+            elif isinstance(with_inputs, dict):
+                action_name = action_ref.split("@", 1)[0].lower() if isinstance(action_ref, str) else ""
+                action_label = action_name or "unknown action"
+                for input_name, input_value in with_inputs.items():
+                    if not isinstance(input_value, str):
+                        continue
+                    env_refs = ENV_EXPR.findall(input_value)
+                    tainted_input = bool(INJECT.search(input_value)) or any(ref in step_tainted for ref in env_refs)
+                    if tainted_input:
+                        if action_name == "actions/github-script" and str(input_name).lower() == "script":
+                            direct.append(f"{action_name} script input")
+                        else:
+                            uncertain.append(
+                                f"{job_name}: user-controlled data passed to {action_label} "
+                                f"input {input_name} without action-specific analysis"
+                            )
+            if isinstance(action_ref, str) and action_ref.startswith("./"):
                 uncertain.append(f"{job_name}: local composite action is not recursively analysed")
     if direct:
         return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"
@@ -1153,6 +1180,15 @@ def self_test() -> int:
         build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - run: |\n          echo start\n          echo ${{ github.event.issue.body }}\n")})
         if evaluate(root, meta)["checks"]["GA-04"][0] != "FAIL":
             fails.append("injection inside a multi-line run: block not caught")
+        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - env:\n          CODE: ${{ github.event.issue.body }}\n        run: python3 -c \"$CODE\"\n")})
+        if evaluate(root, meta)["checks"]["GA-04"][0] != "MANUAL":
+            fails.append("D-CONF-10: tainted input executed by python -c was not manual")
+        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.issue.body }})\n")})
+        if evaluate(root, meta)["checks"]["GA-04"][0] != "FAIL":
+            fails.append("D-CONF-11: untrusted expression in github-script input was not failed")
+        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - uses: example/action@v1\n        with:\n          title: ${{ github.event.issue.body }}\n")})
+        if evaluate(root, meta)["checks"]["GA-04"][0] != "MANUAL":
+            fails.append("D-CONF-12: untrusted action input was not manual")
         build({"LICENCE-CONTENT.md": None, "docs/CONTENT-LICENCE.md": "Open Government Licence v3.0"})
         if evaluate(root, meta)["checks"]["SC-03"][0] != "PASS":
             fails.append("D-CONF-05: OGL file in docs/CONTENT-LICENCE.md not found")

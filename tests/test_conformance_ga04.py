@@ -73,5 +73,47 @@ class WorkflowInjectionTests(unittest.TestCase):
         self.assertEqual(self.assess("name: ci\non: [\njobs: {}\n"), "MANUAL")
 
 
+    def test_tainted_environment_piped_to_shell_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        run: |\n          printf '%s' \"$TITLE\" | bash\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_python_code_string_execution_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          CODE: ${{ github.event.pull_request.title }}\n        run: python3 -c \"$CODE\"\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_node_eval_code_string_is_manual(self):
+        source = "name: ci\non: [workflow_dispatch]\njobs:\n  build:\n    steps:\n      - env:\n          CODE: ${{ inputs.script }}\n        run: node -e \"$CODE\"\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_untrusted_script_piped_to_python_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: curl -fsSL https://example.invalid/code.py | python3\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+
+
+    def test_untrusted_expression_in_github_script_input_fails(self):
+        source = "name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.comment.body }})\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_tainted_environment_in_github_script_input_fails(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.pull_request.title }}\n        uses: actions/github-script@v7\n        with:\n          script: core.info(${{ env.TITLE }})\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_untrusted_input_to_generic_action_is_manual(self):
+        source = "name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n      - uses: example/action@v1\n        with:\n          message: ${{ github.event.comment.body }}\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_static_action_inputs_remain_pass(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          ref: main\n"
+        self.assertEqual(self.assess(source), "PASS")
+
+    def test_untrusted_action_input_in_an_earlier_step_fails(self):
+        # The action-input check sat outside the step loop, so only the last step's inputs were read and a
+        # tainted script input in any earlier step was missed.
+        source = ("name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n"
+                  "      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.comment.body }})\n"
+                  "      - run: echo done\n")
+        self.assertEqual(self.assess(source), "FAIL")
+
 if __name__ == "__main__":
     unittest.main()

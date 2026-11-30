@@ -158,9 +158,11 @@ Some hosts pass only a plain `#name` to the page; there only the forms in the mi
 
 ### How it's made
 
-- **One page.** The page is a single HTML file assembled from parts in `build/inv` (`v71_*.part`), with its data and fonts embedded. It makes no network calls, and its Content-Security-Policy forbids them.
+- **One page.** The page is a single HTML file assembled from parts in `build/inv` (`v71_*.part`), with its data and fonts embedded. It makes no network calls (the one exception, a counter of daily totals, is switched off: see Listening below), and its Content-Security-Policy forbids them.
 - **Data scripts.** The scripts in `build/dama` regenerate the datasets from public sources: the GitHub listing, git, READMEs and manifests, the GOV.UK organisations API and the government API catalogue. Run them with `python3 -I`. Raw clones and READMEs are not in this repository.
 - **Data refresh.** `build/refresh/run.sh` runs the whole refresh in order: set the new date in `build/refresh/asof.json` first. Each source is recorded with its SHA-256, repositories the scraper drops are checked with git before they are taken out, and only aggregate commit counts are kept. Tender notices (Find a Tender, Contracts Finder) and G-Cloud listings are collected by `build/procure`; supplier case studies are listed, with the date each was read, in `build/procure/cases.py`.
+- **Monthly refresh reminder.** On the 2nd of each month `.github/workflows/monthly-refresh.yml` runs `build/refresh/due.py`: when the snapshot in `asof.json` is more than 30 days old it opens or updates one issue, labelled `refresh-due`, with the steps and whether the source has changed. It never pushes or builds anything; a person runs the refresh.
+- **Listening (R91 to R93).** Every page ends with "Did this page help you?" and a public feedback form (`.github/ISSUE_TEMPLATE/view-feedback.yml`) that names the page; the home page invites people to take part in research; `.github/workflows/feedback-triage.yml` posts one fixed first reply (`.github/replies/`) on feedback, research, idea, survey and contact forms. A cookie-free counter of daily totals per page (`build/analytics/`, Amplify's pattern) is built but **switched off** until the owner signs off [its DPIA](docs/analytics/dpia-visitor-totals.md); while it is off the page sends nothing and its security policy keeps `connect-src 'none'`.
 - **Open formats.**
   - The catalogue's records download as DCAT in JSON-LD, or as CSV, from *Search all code projects*.
   - The *Knowledge layer* view holds the rest:

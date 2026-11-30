@@ -405,3 +405,9 @@ table tr.hit > th, table tr.hit > td { background: var(--yellow-soft); box-shado
 .mp-side td small,.mp-side th small{display:block;font-weight:400;color:var(--muted)}
 .ukmap path.au-mayoral{fill:var(--magenta)}.ukmap path.au-foundation{fill:color-mix(in srgb,var(--magenta) 50%,var(--sunk))}.ukmap path.au-creating{fill:var(--magenta-soft);stroke-dasharray:3 2}
 .mp-key.au-mayoral{background:var(--magenta)}.mp-key.au-foundation{background:color-mix(in srgb,var(--magenta) 50%,var(--sunk))}.mp-key.au-creating{background:var(--magenta-soft)}
+.listen-strip{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:var(--r);background:var(--surface)}
+.listen-strip .ls-ic{color:var(--yellow-ink);flex:none;margin-top:2px}.listen-strip .ls-q{margin:0 0 6px;font-weight:700}
+.listen-strip .ls-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.listen-strip .ls-acts .btn{min-height:40px;min-width:64px}.listen-strip .ls-more{margin-left:4px}
+.listen-strip .ls-done:empty{display:none}.listen-strip .ls-done{margin:0}
+.listen-invite{border-left:4px solid var(--yellow)}.listen-invite .ls-inv-row{display:flex;gap:12px;align-items:flex-start}
+@media print{.listen-strip,.listen-invite{display:none}}

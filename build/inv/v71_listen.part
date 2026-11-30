@@ -1,0 +1,87 @@
+/* ---------- LISTENING (R91 to R93, D-LISTEN-01): visitor totals, "did this help?" on every view, research invitations ----------
+   Settings come from build/analytics/listen.py (DATA.listen). The counter follows Amplify's pattern: totals only, one
+   number per view per UTC day, OFF until the owner signs off the DPIA. While it is off this module sends nothing anywhere
+   and the page's Content Security Policy keeps connect-src 'none', so a request could not leave even if code tried. */
+const LS0 = {counter: {endpoint: "", key: ""}, views: [], kinds: ["view", "yes", "no"], never: [], counts: "",
+  feedback: RM.repo + "/issues/new?template=view-feedback.yml", signup: RM.repo + "/issues/new?template=research-signup.yml",
+  survey: RM.repo + "/issues/new?template=survey-catalogue.yml", feedback_live: RM.repo + "/issues?q=is%3Aissue+label%3Afeedback", dpia: RM.repo};
+/* The date of the newest data on the page: the government layer's refresh, with the co-cddo inventory's date beside it when
+   they differ (D-DATE-01: the footer gave the October inventory date after the November refresh). */
+function dataAsAt(m = DATA.meta) { const x = m.xref_date || m.ref_date; return fmtD(x) + (m.xref_date && m.ref_date && m.xref_date !== m.ref_date ? ` (the co-cddo inventory on ${fmtD(m.ref_date)})` : ""); }
+const LISTEN = Object.assign({}, LS0, DATA.listen || {});
+const LSV = /^[a-z0-9-]{1,24}$/;
+function listenCfg(c = (DATA.listen || {}).counter) {   /* a valid Supabase address and publishable key, or null (off) */
+  return c && typeof c.endpoint === "string" && /^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(c.endpoint) && typeof c.key === "string" && /^sb_publishable_[A-Za-z0-9_-]{10,}$/.test(c.key) ? c : null;
+}
+function listenRefused(nav = navigator, win = window) { try { return nav.globalPrivacyControl === true || nav.doNotTrack === "1" || win.doNotTrack === "1"; } catch { return true; } }
+function listenOptedOut() { try { return localStorage.getItem("ghrac-nocount") === "1"; } catch { return false; } }
+function listenWillCount() { return !!listenCfg() && !listenRefused() && !listenOptedOut(); }
+function listenPost(fn, body) {
+  const c = listenCfg(); if (!c) return Promise.reject("off");
+  return fetch(c.endpoint + "/rest/v1/rpc/" + fn, {method: "POST", headers: {apikey: c.key, "Content-Type": "application/json"}, body: JSON.stringify(body), credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", keepalive: fn === "ghr_count"});
+}
+let _lsLast = "";
+function listenCount(view, kind = "view") {
+  if (!LSV.test(view) || !LISTEN.kinds.includes(kind) || !listenWillCount()) return false;
+  if (kind === "view") { if (view === _lsLast) return false; _lsLast = view; }
+  try { listenPost("ghr_count", {v: view, k: kind}).catch(() => {}); } catch { /* counting never breaks the page */ }
+  return true;
+}
+function listenState() { return !listenCfg() ? "Off for everyone: the counter is not switched on" : listenRefused() ? "Not counted: your browser asks sites not to track" : listenOptedOut() ? "Not counted: you switched it off on this device" : "Counted in daily totals"; }
+const lsForm = (base, fields) => base + (base.includes("?") ? "&" : "?") + new URLSearchParams(fields).toString();
+function listenStripHtml(t) {
+  return `<div class="listen-strip" aria-labelledby="ls-q-${esc(t)}" data-listen="${esc(t)}"><span class="ls-ic" aria-hidden="true">${icon("i_speak", 20)}</span>
+    <div class="ls-body"><p class="ls-q" id="ls-q-${esc(t)}">Did this page help you?</p>
+      <div class="ls-acts" role="group" aria-labelledby="ls-q-${esc(t)}"><button type="button" class="btn" data-ls="yes">Yes</button><button type="button" class="btn" data-ls="no">No</button>
+      <a class="ls-more" href="${esc(lsForm(LISTEN.feedback, {view: t, title: "Feedback: " + (TITLE[t] || t)}))}" target="_blank" rel="noopener">Tell us more<span class="sr-only"> about ${esc(TITLE[t] || t)} on GitHub (opens in a new tab)</span></a></div>
+      <p class="ls-done small" role="status" aria-live="polite"></p></div></div>`;
+}
+function listenWire(el, t) {
+  for (const b of el.querySelectorAll("[data-ls]")) b.addEventListener("click", () => {
+    const ans = b.dataset.ls, counted = listenCount(t, ans);
+    el.querySelector(".ls-acts").hidden = true;
+    el.querySelector(".ls-done").innerHTML = `Thank you.${counted ? " Your answer was added to today's total for this page; nothing else about you was sent." : " Nothing was sent anywhere."} `
+      + `<a href="${esc(lsForm(LISTEN.feedback, {view: t, helped: ans === "yes" ? "Yes" : "No", title: "Feedback: " + (TITLE[t] || t)}))}" target="_blank" rel="noopener">${ans === "yes" ? "Tell us what worked" : "Tell us what was missing"}<span class="sr-only"> (opens a public GitHub form in a new tab)</span></a>`;
+  });
+}
+function listenInviteHtml() {
+  const RSd = DATA.research || {}, rnd = (RSd.rounds || []).find(r => r.status === "recruiting");
+  return `<section class="panel listen-invite" aria-labelledby="ls-inv-h"><div class="ls-inv-row"><span class="rxtile c-yellow" aria-hidden="true">${icon("i_users", 28)}</span><div>
+    <h2 id="ls-inv-h" style="margin:0 0 4px">Help make this catalogue better</h2>
+    <p class="small" style="margin:0 0 8px">We want to hear from people in every role, not only developers${rnd ? `. Now: ${esc(rnd.name)}, ${esc(rnd.when)}` : ""}. Take part in a 45-minute session, or answer a 5-minute survey. You don't need to know anything about GitHub.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><a class="btn primary" href="${esc(LISTEN.signup)}" target="_blank" rel="noopener">Take part in research<span class="sr-only"> (opens a public GitHub form in a new tab)</span></a><a class="btn" href="${esc(LISTEN.survey)}" target="_blank" rel="noopener">Five-minute survey<span class="sr-only"> (opens a public GitHub form in a new tab)</span></a><button type="button" class="btn" data-go="shape">How research works here</button></p>
+    <p class="small muted" style="margin:6px 0 0">The forms are public and show your GitHub username, so please don't include your name or contact details.</p></div></div></section>`;
+}
+function listenUsageHtml() {
+  const on = !!listenCfg();
+  return `<div class="panel" id="ls-usage"><h2 id="ls-usage-h">How the catalogue is used</h2>
+    <p class="small">${on ? "A cookie-free counter adds one to a daily total each time a page opens, and to a 'helped' or 'did not help' total when someone answers the question at the foot of a page." : "The visitor totals counter is <b>switched off</b>: this page sends nothing anywhere, and its security policy blocks any request from leaving. When the owner switches it on, it will keep daily totals only."}
+      It never uses ${esc(LISTEN.never.join(", "))}. <a href="${esc(LISTEN.dpia)}" target="_blank" rel="noopener">Read the data protection impact assessment<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    ${on ? `<p class="small"><b>On this device:</b> <span id="ls-state">${esc(listenState())}</span>. <button type="button" class="btn" id="ls-toggle" aria-pressed="${listenOptedOut() ? "true" : "false"}">${listenOptedOut() ? "Count my visits again" : "Don't count my visits"}</button></p>` : ""}
+    <div id="ls-totals">${on ? `<p class="small muted">Reading the totals…</p>` : ""}</div>
+    <p class="small">${ext(LISTEN.feedback_live, "Read what people said about each page")} · ${ext(LISTEN.feedback, "Give feedback")}</p></div>`;
+}
+function listenTotalsHtml(rows) {
+  const by = {}, tot = {view: 0, yes: 0, no: 0};
+  for (const r of rows || []) { const v = String(r.view || ""), k = String(r.kind || ""), n = Math.max(0, Math.round(Number(r.n) || 0)); if (!LSV.test(v) || !(k in tot)) continue; (by[v] ||= {view: 0, yes: 0, no: 0})[k] += n; tot[k] += n; }
+  const top = Object.keys(by).sort((a, b) => by[b].view - by[a].view).slice(0, 12);
+  if (!top.length) return `<p class="small muted">No totals yet for the last 28 days.</p>`;
+  return `<p class="small">Last 28 days: <b>${nf(tot.view)}</b> page opens; <b>${nf(tot.yes)}</b> said a page helped and <b>${nf(tot.no)}</b> said it did not. These are totals, not people: one person opening ten pages adds ten, and visits from browsers that ask not to be tracked are not counted.</p>
+    <div class="tbl-wrap"><table><caption class="sr-only">Page opens and answers by page, last 28 days</caption><thead><tr><th scope="col">Page</th><th scope="col" class="n">Opens</th><th scope="col" class="n">Helped</th><th scope="col" class="n">Did not help</th></tr></thead>
+    <tbody>${top.map(v => `<tr><th scope="row">${esc(TITLE[v] || v)}</th><td class="n">${nf(by[v].view)}</td><td class="n">${nf(by[v].yes)}</td><td class="n">${nf(by[v].no)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function listenWireUsage() {
+  const tg = $("#ls-toggle"); if (tg) tg.addEventListener("click", () => { try { listenOptedOut() ? localStorage.removeItem("ghrac-nocount") : localStorage.setItem("ghrac-nocount", "1"); } catch {} tg.setAttribute("aria-pressed", String(listenOptedOut())); tg.textContent = listenOptedOut() ? "Count my visits again" : "Don't count my visits"; $("#ls-state").textContent = listenState(); });
+  const box = $("#ls-totals"); if (!box || !listenCfg()) return;
+  listenPost("ghr_totals", {days: 28}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(rows => { box.innerHTML = listenTotalsHtml(Array.isArray(rows) ? rows.slice(0, 5000) : []); })
+    .catch(() => { box.innerHTML = `<p class="small muted">The totals could not be read just now. They are safe; try again later.</p>`; });
+}
+function listenOnShow(t) {
+  listenCount(t, "view");
+  const v = $("#v-" + t); if (!v) return;
+  if (!v.querySelector(".listen-strip")) { const d = document.createElement("div"); d.innerHTML = listenStripHtml(t); const el = d.firstElementChild; v.appendChild(el); listenWire(el, t); }
+  if (t === "home" && !v.querySelector(".listen-invite")) { const d = document.createElement("div"); d.innerHTML = listenInviteHtml(); const strip = v.querySelector(".listen-strip"); v.insertBefore(d.firstElementChild, strip); }
+  if (t === "shape" && !v.querySelector("#ls-usage")) { const d = document.createElement("div"); d.innerHTML = listenUsageHtml(); v.insertBefore(d.firstElementChild, v.querySelector(".listen-strip")); listenWireUsage(); }
+  if (t === "home" || t === "shape") try { buildDrawer(t); } catch { /* the drawer lists the new section next time */ }
+}
+{ const _showTab = showTab; showTab = function (t, how = "push") { _showTab(t, how); try { listenOnShow(current); } catch (e) { console.warn("listening", e); } }; }

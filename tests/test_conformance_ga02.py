@@ -66,5 +66,17 @@ class EffectivePermissionsTests(unittest.TestCase):
         self.assertEqual(self.assess(None, jobs)[0], "MANUAL")
 
 
+    def test_read_all_permissions_are_manual(self):
+        self.assertEqual(self.assess("permissions: read-all\\n")[0], "MANUAL")
+
+    def test_explicit_write_scope_requires_manual_justification(self):
+        self.assertEqual(self.assess("permissions:\\n  contents: write\\n")[0], "MANUAL")
+        jobs = "  build:\\n    runs-on: ubuntu-latest\\n    permissions: { contents: write }\\n"
+        self.assertEqual(self.assess(None, jobs)[0], "MANUAL")
+
+    def test_read_all_job_permissions_are_manual(self):
+        jobs = "  build:\\n    runs-on: ubuntu-latest\\n    permissions: read-all\\n"
+        self.assertEqual(self.assess(None, jobs)[0], "MANUAL")
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,12 +1,12 @@
 name: Suggest an idea
 description: An improvement or new feature for this repository. This form is public.
 title: "Idea: "
-labels: ["enhancement", "triage"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Privacy notice.** What you write here is public on GitHub. Do not include your name, contact details, or anyone else's personal details.
+        **[Privacy notice](https://github.com/gds-dtx/.github/blob/main/PRIVACY.md).** What you write here is public on GitHub, with your GitHub username. Do not include your real name, contact details, or anyone else's personal details.
   - type: textarea
     id: need
     attributes:

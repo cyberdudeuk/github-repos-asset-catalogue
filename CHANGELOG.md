@@ -8,6 +8,16 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Fixed (gds-dtx starter pack, 30 November 2026)
+
+- Eight defects in `docs/estate-score/packs/gds-dtx` (D-PACK-01 to D-PACK-08 in `docs/defects.md`): the licence file name and title, an invalid `publiccode.yml`, a false claim in the Question form, a CodeQL template that failed on most repositories, Dependabot entries for missing manifests and no cooldown, an unlinked privacy notice and a label GitHub does not create, an unqualified 'free' claim, and a security policy with no timeframe or private route.
+- `tools/check_starter_pack.py`: checks SP-01 to SP-08, one per defect, with a self-test that plants 18 versions of the original mistakes. Runs in CI.
+
+### Added (gds-dtx starter pack, 30 November 2026)
+
+- `MAPPING.md`: each file and setting against the GDS Way, NCSC's Software Security Code of Practice, the OpenSSF baseline and the Standard for Public Code, with what the pack leaves to others.
+- A dependency review workflow template; the settings no file can provide (default-branch ruleset, secret scanning and push protection, private vulnerability reporting); a 'Decisions for gds-dtx' table; an AI-assistance rule in CONTRIBUTING and the pull request template; 'what this is for' and 'do no harm' sections in the template README.
+
 ### Fixed (data refresh, 30 November 2026)
 
 - `build/refresh/run.sh` ran steps 1 to 3 twice: #52 added `GHRAC_FROM` but left the old unconditional lines below the new block, so `GHRAC_FROM=4` still re-fetched, re-reconciled and re-probed (D-REFRESH-01, `tests/test_refresh_runsh.py`).

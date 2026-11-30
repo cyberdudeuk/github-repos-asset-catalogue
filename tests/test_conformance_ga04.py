@@ -73,5 +73,23 @@ class WorkflowInjectionTests(unittest.TestCase):
         self.assertEqual(self.assess("name: ci\non: [\njobs: {}\n"), "MANUAL")
 
 
+    def test_tainted_environment_piped_to_shell_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${github.event.pull_request.title}\n        run: |\n          printf '%s' \"$TITLE\" | bash\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_python_code_string_execution_is_manual(self):
+        source = "name: ci\non: [pull_request]\njobs:\n  build:\n    steps:\n      - env:\n          CODE: ${github.event.pull_request.title}\n        run: python3 -c \"$CODE\"\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_node_eval_code_string_is_manual(self):
+        source = "name: ci\non: [workflow_dispatch]\njobs:\n  build:\n    steps:\n      - env:\n          CODE: ${inputs.script}\n        run: node -e \"$CODE\"\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_untrusted_script_piped_to_python_is_manual(self):
+        source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - run: curl -fsSL https://example.invalid/code.py | python3\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+
+
 if __name__ == "__main__":
     unittest.main()

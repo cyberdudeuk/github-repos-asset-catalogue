@@ -91,6 +91,1503 @@
    "verified": 1,
    "confirmed": true,
    "read": "2026-11-02"
+  },
+  "AGEMSDAS": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "AI-Safety-Institute": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "APHA-CSU": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Aneurin-Bevan-University-Health-Board": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "BEIS-DDAT": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "BEIS-Digital-Services": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "BiomathematicsAndStatisticsScotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "British-Oceanographic-Data-Centre": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "BritishCouncilLK": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "BritishGeologicalSurvey": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Britishcouncil-IT": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "CefasRepRes": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ConnectedPlacesCatapult": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Countess-of-Chester-Hospital-NHS-FT": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DCMSstats": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DECC-NEED": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DESNZ-SICE": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DFE-EducationEstates": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DHCW-Digital-Health-and-Care-Wales": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DHSC-Workforce-Research": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DataScienceScotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Defra-C19-Data-and-Insights-Cell": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Defra-Data-Science-Centre-of-Excellence": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "DfE-R-Community": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ES-Catapult": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Environmental-Standards-Scotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Fusion-Power-Plant-Framework": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "GIGCymru": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "GovWifi": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Greater-London-Authority": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "HMGCC-Project": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "HMRC-SDES": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Health-Education-England": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Health-SocialCare-Scotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "HistoricEngland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Improvement-Service": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Councils'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "LTHTR-DST": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "LandRegistry-Archive": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "LondonAmbulance": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "MOPAC-DS": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NERC-CEH": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NERC-DTP-Students": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NERC-Digital-Solutions-Hub": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NERC-EDS": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NERC-FSF": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHS-ENGLAND-MHUEC-TEAM": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHS-ESR-IAs": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHS-Wales-Big-Data-Events": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSELFT": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSGGC": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSH-MRI-Physics": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSISL": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSNationalServicesScotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSWalesFHIR": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NHSdigital-Design": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NIHR-RDN": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NIHRIO": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NISRA-ASRB": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NISRA-Data-Office": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NISRA-SSB": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NISRA-Tech-Lab": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NISRAHackathon": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NLS-Digital-Scholarship": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NOC-MSM": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NationalPhysicalLaboratory": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "NaturalHistoryMuseum": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ONS-Health-modelling-hub": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "OfficeforStudents": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Ofgem-Future-Heat": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Ofgem-Recruitment": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Ofsted-EYDA": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Ofwat": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "RBGKew": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "RJAH-NHS-Foundation-Trust": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "RevenueScotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Royal-Air-Force": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Royal-Navy": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "STFC-Early-Careers-Code-Club": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "STFC-MEDIN": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "STFC-RAL-PPD": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "STFC-Statistics": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "SWW-NHS-Bioinformatics": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ScotGovUserCentredDesign": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ScottishEnterprise": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Secure-Data-Environment-GIG-Cymru": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "SeneddCymru": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "SheffieldTeachingHospitals": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Somerset-NHS-FT-DS-Improvement": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "SomersetNHSFoundationTrust": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "TauntonandSomersetNHSTrust": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "TheScienceMuseum": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UHBFT": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UHBMedPhys": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKAEA-Edge-Code": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKAEA-IBM-STFC-Fusion-FMs": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKNCSP": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKRI-DSbD": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKRI-Digital-Research-Skills-Catalyst": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "UKRI-TAS-Hub": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "WMRGL": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "WarwickshirePolice": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "Welsh-Modelling-Collaborative": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "XGovFormBuilder": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "bathnes-opendata": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Councils'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "britishcouncil": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "britishgeologicalsurvey-ngdc": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "christie-nhs-data-science": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "cps-innovation-team": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "crossgovernmentservices": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "datasciencecampusacademy": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "defra-data": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dfe-analytical-services": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dfid-dvs": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dhsc-govuk-infrastructure": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dhsc-govuk-internal": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "digital-land-attic": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dof-dss": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "donc-bass-nhs-trust": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dsit-data-science": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dvsa-cvs-ucd": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dwp-technology-design": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "dwp-ucd": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "findsorguk": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "genomicsengland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "genomicsengland-prototype-public": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "govwales": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "historic-environment-scotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "hmgcc": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "hmrc-classic-services": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "hpc-uk": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "jac-uk": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "local-digital": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "local-digital-coalition": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "lthtr-ewa": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "mcagov": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "mcga-gov-uk": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "moneyadviceservice": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "naturalengland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ncasuk": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nerc-comet": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nhs-ciao": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nhs-england-patient-safety": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nhs-pycom": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nhsdigitalmait": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nisra-explore": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "nwhcp": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "oaknational": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "officeofrailandroad": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ofgem": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ouhft": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "policedigitalservices": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "public-health-wales-health-intelligence": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "racedisparityaudit": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "scotent": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "sg-dau": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "sg-digital-identity-scotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "sportengland-jointhemovement": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "sportengland-thisgirlcan": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "stfc-aeg": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "stfc-ai4s": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "stfc-detectors": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "stfc-roe": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "studentloanscompany": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "tna-webarchive": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "traffordDataLab": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Councils'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "uk-x-gov-software-community": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukaea-mtl": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukaea-rse-training": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukgscc": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukhsa-flusurvey": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukri-bench": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "ukri-excalibur": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "uktrade-recruitment": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "vanda": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, research.yml, section 'U.K'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "visitscotland": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "welsh-revenue-authority": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "wgdsu": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
+  },
+  "wnl-icb-analytics": {
+   "basis": "Listed in GitHub's government registry (github/government.github.com, governments.yml, section 'U.K. Central'), read on 2026-11-30",
+   "confirmed": true,
+   "read": "2026-11-30",
+   "registry": true
   }
+ },
+ "registry": {
+  "source": "https://github.com/github/government.github.com (gh-pages, _data/governments.yml and _data/research.yml)",
+  "read": "2026-11-30",
+  "sha256": {
+   "governments.yml": "ab059df3377ccbffd708da6a30ea65b9a04082963b46b8748b143fe57f6aa186",
+   "research.yml": "2fcb8163ad1266fe25b540cd3bcc768fa49facb32805fb0d91af9f63f5dc8701"
+  },
+  "accounts": [
+   "111online",
+   "acteng",
+   "AGEMSDAS",
+   "AI-Safety-Institute",
+   "alan-turing-institute",
+   "alphagov",
+   "Aneurin-Bevan-University-Health-Board",
+   "antarctica",
+   "APHA-CSU",
+   "aphascience",
+   "ARCHER2-HPC",
+   "Audit-Wales",
+   "bank-of-england",
+   "bathnes-opendata",
+   "BathnesDevelopment",
+   "BEACmodel",
+   "BEIS-DDAT",
+   "BEIS-Digital-Services",
+   "best-practice-and-impact",
+   "BiomathematicsAndStatisticsScotland",
+   "Birmingham-and-Solihull-ICS",
+   "BracknellForestCouncil",
+   "brighton-hove-gov-uk",
+   "BristolCityCouncil",
+   "British-Oceanographic-Data-Centre",
+   "britishcouncil",
+   "Britishcouncil-IT",
+   "BritishCouncilLK",
+   "BritishGeologicalSurvey",
+   "britishgeologicalsurvey-ngdc",
+   "britishlibrary",
+   "BritishMuseum",
+   "BritishMuseumDH",
+   "cabinetoffice",
+   "CamdenCouncil",
+   "CareQualityCommission",
+   "CDEIUK",
+   "CDPS-Wales",
+   "CDU-data-science-team",
+   "CefasRepRes",
+   "christie-nhs-data-science",
+   "cityofyork",
+   "Civil-Service-Human-Resources",
+   "CJSCommonPlatform",
+   "cmagovuk",
+   "co-cddo",
+   "communitiesuk",
+   "companieshouse",
+   "ConnectedPlacesCatapult",
+   "Countess-of-Chester-Hospital-NHS-FT",
+   "coventry-city-council",
+   "CPS-Innovation",
+   "cps-innovation-team",
+   "crossgovernmentservices",
+   "Crown-Commercial-Service",
+   "datagovuk",
+   "datasciencecampus",
+   "datasciencecampusacademy",
+   "DataScienceScotland",
+   "DCMS",
+   "DCMSstats",
+   "decc",
+   "DECC-NEED",
+   "defencedigital",
+   "defra",
+   "Defra-C19-Data-and-Insights-Cell",
+   "Defra-CAPD",
+   "defra-data",
+   "Defra-Data-Science-Centre-of-Excellence",
+   "defra-design",
+   "Defra-pEPR-Modelling-Team",
+   "department-for-transport",
+   "department-for-transport-BODS",
+   "DESNZ-SICE",
+   "devoncc",
+   "DevonCountyCouncil",
+   "dfe-analytical-services",
+   "DFE-Digital",
+   "DFE-EducationEstates",
+   "DfE-R-Community",
+   "dfid",
+   "dfid-dvs",
+   "DHCW-Digital-Health-and-Care-Wales",
+   "dhsc-govuk",
+   "dhsc-govuk-infrastructure",
+   "dhsc-govuk-internal",
+   "DHSC-Workforce-Research",
+   "Digital-Intelligence-Unit",
+   "digital-land",
+   "digital-land-attic",
+   "digital-preservation",
+   "directgov-innovate",
+   "dof-dss",
+   "donc-bass-nhs-trust",
+   "Dorset-Council-UK",
+   "dsit-data-science",
+   "dstl",
+   "DundeeCityCouncil",
+   "dvla",
+   "dvsa",
+   "dvsa-cvs-ucd",
+   "dwp",
+   "dwp-technology-design",
+   "dwp-ucd",
+   "dwpdigital",
+   "east-sussex-county-council",
+   "edinburghcouncil",
+   "Environmental-Standards-Scotland",
+   "es-catapult",
+   "essexcountycouncil",
+   "Falkirk-Council",
+   "findsorguk",
+   "FoodStandardsAgency",
+   "forestresearch",
+   "fsadata",
+   "Fusion-Power-Plant-Framework",
+   "GCHQ",
+   "gds-dead",
+   "gds-operations",
+   "genomicsengland",
+   "genomicsengland-prototype-public",
+   "GIGCymru",
+   "gmfrs",
+   "gosh-dre",
+   "govuk-digital-backbone",
+   "govuk-forms",
+   "govuk-once",
+   "govuk-one-login",
+   "govuk-paas",
+   "govuk-pay",
+   "govwales",
+   "GovWifi",
+   "Greater-London-Authority",
+   "GSS-Cogs",
+   "GSTT-CSC",
+   "guidance-guarantee-programme",
+   "Health-Education-England",
+   "Health-SocialCare-Scotland",
+   "heritagefund",
+   "HfdsCouncil",
+   "historic-environment-scotland",
+   "HistoricEngland",
+   "hmcts",
+   "HMGCC",
+   "HMGCC-Project",
+   "HMPO",
+   "hmrc",
+   "hmrc-classic-services",
+   "HMRC-SDES",
+   "HO-CTO",
+   "homesengland",
+   "houseofcommonslibrary",
+   "hpc-uk",
+   "hull-city-council",
+   "i-dot-ai",
+   "Improvement-Service",
+   "informatics-lab",
+   "InnovateUKGitHub",
+   "insolvencyservice",
+   "intellectual-property-office",
+   "IQuOD",
+   "iuec",
+   "jac-uk",
+   "jncc",
+   "JNCC-UK",
+   "jules-lsm",
+   "kentcc",
+   "KLBC-WebTeam",
+   "LambethCouncil",
+   "LandRegistry",
+   "LandRegistry-Archive",
+   "LandRegistry-Attic",
+   "landregistry-ops",
+   "LBHackney-IT",
+   "LBHounslow",
+   "lgss",
+   "lichfield-district-council",
+   "LiverpoolCityCouncil",
+   "LlGC-NLW",
+   "local-digital",
+   "local-digital-coalition",
+   "LocalGovDigital",
+   "localgovdrupal",
+   "londonambulance",
+   "LondonBoroughOfBexley",
+   "LondonBoroughSutton",
+   "LTHTR-DST",
+   "lthtr-ewa",
+   "LutonCouncil",
+   "MarineScotlandScience",
+   "mcagov",
+   "mcga-gov-uk",
+   "MetOffice",
+   "MetOfficeSpaceApps",
+   "metomi",
+   "MHRA",
+   "ministryofjustice",
+   "moj-analytical-services",
+   "moneyadviceservice",
+   "MOPAC-DS",
+   "naouk",
+   "nationalarchives",
+   "NationalCrimeAgency",
+   "NationalLibraryOfScotland",
+   "NationalPhysicalLaboratory",
+   "naturalengland",
+   "NaturalHistoryMuseum",
+   "ncasuk",
+   "ncscuk",
+   "NERC-CEH",
+   "nerc-comet",
+   "NERC-Digital-Solutions-Hub",
+   "NERC-DTP-Students",
+   "NERC-EDS",
+   "NERC-FSF",
+   "Network-Rail-Business-Systems",
+   "NHS-Blood-and-Transplant",
+   "nhs-bnssg-analytics",
+   "nhs-ciao",
+   "nhs-digital-gp-it-futures",
+   "nhs-digital-website",
+   "NHS-ENGLAND-MHUEC-TEAM",
+   "nhs-england-patient-safety",
+   "nhs-england-tools",
+   "NHS-ESR-IAs",
+   "nhs-ney-analytics",
+   "nhs-oa-community",
+   "nhs-pycom",
+   "nhs-r-community",
+   "NHS-South-Central-and-West",
+   "nhs-test-digital-design",
+   "NHS-Transformation-Unit",
+   "NHS-Wales-Big-Data-Events",
+   "NHS-Wales-CTeS",
+   "nhsalpha",
+   "nhsbsa",
+   "nhsbsa-data-analytics",
+   "nhsconnect",
+   "nhscymru",
+   "nhsd-a2si",
+   "nhsd-exeter",
+   "nhsdigital",
+   "NHSdigital-Design",
+   "NHSDigital-ITDev",
+   "nhsdigitalmait",
+   "nhse-dementia",
+   "NHSE-NDRS",
+   "nhse-talking-therapies",
+   "NHSEducation",
+   "nhselect",
+   "NHSELFT",
+   "nhsengland",
+   "NHSGGC",
+   "NHSH-MRI-Physics",
+   "NHSISL",
+   "nhsleadership",
+   "NHSNationalServicesScotland",
+   "nhsuk",
+   "nhsuk-archive",
+   "NHSWalesFHIR",
+   "NHSX",
+   "nice-digital",
+   "nihp-public",
+   "NIHR-RDN",
+   "NIHRIO",
+   "nihruk",
+   "NISRA-ASRB",
+   "NISRA-Data-Office",
+   "nisra-explore",
+   "NISRA-SSB",
+   "NISRA-Tech-Lab",
+   "NISRAHackathon",
+   "NLS-Digital-Scholarship",
+   "no10ds",
+   "NOC-MSM",
+   "northamptonshire-county-council",
+   "Nottingham-and-Nottinghamshire-ICS",
+   "nottmhospitals",
+   "nw-gmsa",
+   "nwhcp",
+   "nwisbeta",
+   "oaknational",
+   "officeforstudents",
+   "officeofrailandroad",
+   "ofgem",
+   "Ofgem-Future-Heat",
+   "Ofgem-Recruitment",
+   "OfqualGovUK",
+   "Ofsted-EYDA",
+   "Ofwat",
+   "ONS-Health-modelling-hub",
+   "ONS-Innovation",
+   "ONS-OpenData",
+   "ONSBigData",
+   "ONSdigital",
+   "openglasgow",
+   "openregister",
+   "OrdnanceSurvey",
+   "osgeouk",
+   "ouhft",
+   "OxfordshireCountyCouncil",
+   "Planning-Inspectorate",
+   "PoliceDigitalService",
+   "policedigitalservices",
+   "Public-Health-Scotland",
+   "Public-Health-Wales",
+   "public-health-wales-health-intelligence",
+   "publichealthengland",
+   "racedisparityaudit",
+   "RBGKew",
+   "Reading-Borough-Council",
+   "revenuescotland",
+   "RJAH-NHS-Foundation-Trust",
+   "rothgov",
+   "Royal-Air-Force",
+   "Royal-Navy",
+   "RoyalBoroughKingston",
+   "rushmoor",
+   "SatelliteApplicationsCatapult",
+   "scotent",
+   "ScotGovAnalysis",
+   "ScotGovUserCentredDesign",
+   "scotpayments",
+   "scottish-environment-protection-agency",
+   "scottish-government-design-system",
+   "Scottish-Natural-Heritage",
+   "scottishenterprise",
+   "scottishgovernment",
+   "ScottishParliament",
+   "Secure-Data-Environment-GIG-Cymru",
+   "SeneddCymru",
+   "sg-dau",
+   "sg-digital-identity-scotland",
+   "SheffieldTeachingHospitals",
+   "SkillsFundingAgency",
+   "smbc-digital",
+   "Somerset-NHS-FT-DS-Improvement",
+   "SomersetNHSFoundationTrust",
+   "sportengland-jointhemovement",
+   "sportengland-thisgirlcan",
+   "stfc",
+   "stfc-aeg",
+   "stfc-ai4s",
+   "stfc-detectors",
+   "STFC-Early-Careers-Code-Club",
+   "STFC-MEDIN",
+   "STFC-RAL-PPD",
+   "stfc-roe",
+   "STFC-Statistics",
+   "studentloanscompany",
+   "surreydigitalservices",
+   "SWW-NHS-Bioinformatics",
+   "tanc-ahrc",
+   "TauntonandSomersetNHSTrust",
+   "technologyenhancedlearning",
+   "The-Strategy-Unit",
+   "thehighlandcouncil",
+   "thepensionsregulator",
+   "TheScienceMuseum",
+   "tna-webarchive",
+   "TraffordCouncil",
+   "traffordDataLab",
+   "TransportForLondon",
+   "TransportScotland",
+   "UHBFT",
+   "UHBMedPhys",
+   "UK-Export-Finance",
+   "uk-x-gov-software-community",
+   "ukaea",
+   "UKAEA-Edge-Code",
+   "UKAEA-IBM-STFC-Fusion-FMs",
+   "ukaea-mtl",
+   "ukaea-rse-training",
+   "ukforeignoffice",
+   "ukfrs-CDDFRS",
+   "ukfrs-hertsfrs",
+   "ukgov-equality-hub",
+   "ukgovdatascience",
+   "UKGovernmentBEIS",
+   "UKGovLD",
+   "ukgscc",
+   "UKHO",
+   "UKHomeOffice",
+   "UKHomeOffice-attic",
+   "UKHomeOfficeForms",
+   "ukhornd",
+   "ukhsa-collaboration",
+   "ukhsa-flusurvey",
+   "UKHSA-Internal",
+   "UKLocation",
+   "ukncsc",
+   "UKNCSP",
+   "ukparliament",
+   "UKParliData",
+   "ukri-bench",
+   "UKRI-Digital-Research-Skills-Catalyst",
+   "UKRI-DSbD",
+   "ukri-excalibur",
+   "UKRI-TAS-Hub",
+   "UKSpaceAgency",
+   "uktrade",
+   "uktrade-recruitment",
+   "ukwa",
+   "ValuationOffice",
+   "vanda",
+   "visitscotland",
+   "VMDDTE",
+   "warwickshire",
+   "WarwickshirePolice",
+   "wealden",
+   "Welsh-Modelling-Collaborative",
+   "welsh-revenue-authority",
+   "west-berkshire-council",
+   "wfcouncil",
+   "wgdsu",
+   "wmfs",
+   "WMRGL",
+   "wnl-icb-analytics",
+   "XGovFormBuilder"
+  ]
  }
 }

@@ -1,0 +1,69 @@
+createOrReplace
+
+	ref table ScoredRepos
+		/// Repositories in the estate score, including those that could not be read.
+		measure 'Repositories' = COUNTROWS(ScoredRepos)
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Repositories that could be read and scored.
+		measure 'Repositories scored' = CALCULATE(COUNTROWS(ScoredRepos), NOT ISBLANK(ScoredRepos[Score])) + 0
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Average Repository Excellence Score (0 to 100) of the scored repositories.
+		measure 'Mean score' = AVERAGE(ScoredRepos[Score])
+			formatString: 0.0
+			displayFolder: 1 Estate
+
+		/// Repositories at or above the target band set for their kind.
+		measure 'Meeting their target' = CALCULATE(COUNTROWS(ScoredRepos), ScoredRepos[MeetsTarget] = TRUE()) + 0
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Repositories meeting their target, as a share of those scored.
+		measure 'Share meeting their target' = DIVIDE(CALCULATE(COUNTROWS(ScoredRepos), ScoredRepos[MeetsTarget] = TRUE()), CALCULATE(COUNTROWS(ScoredRepos), NOT ISBLANK(ScoredRepos[Score])))
+			formatString: 0.0%
+			displayFolder: 1 Estate
+
+		/// Repositories in the Exemplar band (90 and over).
+		measure 'Exemplar' = CALCULATE(COUNTROWS(ScoredRepos), ScoredRepos[Band] = "Exemplar") + 0
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Repositories in the At risk band (under 40).
+		measure 'At risk' = CALCULATE(COUNTROWS(ScoredRepos), ScoredRepos[Band] = "At risk") + 0
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Repositories that were renamed, deleted or private when scored.
+		measure 'Could not be read' = CALCULATE(COUNTROWS(ScoredRepos), ScoredRepos[Band] = "unreadable") + 0
+			formatString: #,0
+			displayFolder: 1 Estate
+
+		/// Average score of the owner's own repositories.
+		measure 'Own estate mean score' = CALCULATE(AVERAGE(ScoredRepos[Score]), ScoredRepos[Source] = "Own estate")
+			formatString: 0.0
+			displayFolder: 1 Estate
+
+	ref table RepoChecks
+		/// Repository checks met.
+		measure 'Checks met' = SUM(RepoChecks[Met]) + 0
+			formatString: #,0
+			displayFolder: 2 Checks
+
+		/// Repository checks that apply and could be read (met or not met).
+		measure 'Checks assessed' = COUNT(RepoChecks[Met]) + 0
+			formatString: #,0
+			displayFolder: 2 Checks
+
+		/// Checks met as a share of checks that apply and could be read.
+		measure 'Check pass rate' = DIVIDE(SUM(RepoChecks[Met]), COUNT(RepoChecks[Met]))
+			formatString: 0.0%
+			displayFolder: 2 Checks
+
+		/// Checks that could not be read, so are neither met nor failed.
+		measure 'Checks not read' = CALCULATE(COUNTROWS(RepoChecks), RepoChecks[Status] = "Could not be read") + 0
+			formatString: #,0
+			displayFolder: 2 Checks
+

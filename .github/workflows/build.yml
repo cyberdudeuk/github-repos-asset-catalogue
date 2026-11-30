@@ -119,6 +119,7 @@ jobs:
         run: |
           python3 -I build/analytics/listen.py --self-test
           python3 -I build/refresh/due.py --self-test
+          python3 -I build/refresh/sbom.py --self-test
           git diff --exit-code -- build/analytics docs/analytics
       - name: Security guardrails self-test (C-SEC-01n)
         run: cd build/dama && python3 -I security.py
@@ -131,3 +132,11 @@ jobs:
         run: python3 -I build/tools/self_routines.py --assess
       - name: Docs are up to date
         run: python3 -I build/dama/write_docs.py && git diff --exit-code docs
+      - name: Repository Excellence Score self-test (D-RES-01 to D-RES-09)
+        run: python3 -I -m unittest discover -s tests -p "test_estate_score.py" -v
+      - name: Power BI estate model checks (E-1 to E-6)
+        run: |
+          python3 -I -m unittest discover -s tests -p "test_powerbi_estate.py" -v
+          python3 -I analytics/powerbi/check_model.py
+      - name: Data refresh script checks (D-REFRESH-01, D-REFRESH-02)
+        run: python3 -I -m unittest discover -s tests -p "test_refresh_*.py" -v

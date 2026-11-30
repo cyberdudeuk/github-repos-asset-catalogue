@@ -35,6 +35,18 @@ def status(archived, v, lh, any12, lc):
     return "Inactive"
 
 
+SELF = "C-REF-06"
+
+
+def lost_checks(old_ids, new_lines):
+    """Government-layer checks that were there before the refresh and are missing after it.
+
+    D-REFRESH-02: C-REF-06 is written into xgov_checks.txt by the refresh itself, so from the second refresh on it was in the
+    "before" list but not yet in the "after" list when the comparison ran, and every refresh failed on its own guard.
+    """
+    return sorted(set(old_ids) - {line.split()[1] for line in new_lines} - {SELF})
+
+
 def main():
     xg = json.load(open(XG))
     json.dump(xg, open(XG + ".base", "w"))   # the previous snapshot, for comparing what must not change (removed at the end)
@@ -117,8 +129,8 @@ def main():
     xcheck(sum(o["listed"] for o in xg["orgs"]) == len(rows), "C-X-08", "organisation listed counts sum to the repo total", "org/repo drift")
     xcheck(all(o.get("total_on_github") is None or o["listed"] <= o["total_on_github"] for o in xg["orgs"]), "C-X-09", "no organisation lists more repos than GitHub's own total", "phantom rows from summarised listing reads")
     xcheck(all(not r["dam"] or not re.search(r"weather ?data ?hub|model[- ]run metadata", ((r.get("d") or "") + " " + (r.get("ld") or "")).lower()) for r in rows), "C-X-11", "known DAM false positives stay excluded", "D7 precision")
-    lost = sorted(set(old) - {l.split()[1] for l in xc})
-    xcheck(not lost, "C-REF-06", f"the government layer keeps every one of its {len(old)} checks after the refresh (lost: {lost})", "the check suite never shrinks")
+    lost = lost_checks(old, xc)
+    xcheck(not lost, "C-REF-06", f"the government layer keeps every one of its {len(set(old) - {SELF})} checks after the refresh (lost: {lost})", "the check suite never shrinks")
     open(os.path.join(BUILD, "xgov", "xgov_checks.txt"), "w").write("\n".join(xc) + "\n")
     checks.extend(c for c in xc if c.startswith("FAIL"))
     json.dump(xg, open(XG, "w"), ensure_ascii=False, separators=(",", ":"))

@@ -411,3 +411,8 @@ table tr.hit > th, table tr.hit > td { background: var(--yellow-soft); box-shado
 .listen-strip .ls-done:empty{display:none}.listen-strip .ls-done{margin:0}
 .listen-invite{border-left:4px solid var(--yellow)}.listen-invite .ls-inv-row{display:flex;gap:12px;align-items:flex-start}
 @media print{.listen-strip,.listen-invite{display:none}}
+.related-tools .rel-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}.related-tools .rel-list li{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.related-tools .chip{margin-right:4px}
+.sb-cell{display:flex;align-items:center;gap:6px;justify-content:flex-end}.sb-bar{display:inline-block;height:8px;border-radius:4px;background:var(--accent);max-width:120px;min-width:2px;flex:0 1 auto}
+.sb-look{margin:12px 0 4px}.sb-look label{display:block;font-weight:700;margin-bottom:4px}.sb-look input{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+#sbom-panel th.sb-name{text-transform:none;letter-spacing:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}

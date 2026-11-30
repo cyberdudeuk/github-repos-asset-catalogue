@@ -1,0 +1,60 @@
+{
+  "captured": "2026-11-30T11:22:00Z",
+  "asof": "2026-11-29",
+  "model": "Repository Excellence Score (semantic model, Power BI Pro, My workspace)",
+  "method": "DAX query view, one EVALUATE ROW over every measure (ratios as FORMAT \"0.0000\"), plus INFO.VIEW.RELATIONSHIPS(); read after refreshing ScoredRepos and RepoChecks with the case-insensitive merge (E-6)",
+  "measures": {
+    "Repositories": 489,
+    "Repositories scored": 433,
+    "Mean score": 55.8122,
+    "Meeting their target": 37,
+    "Share meeting their target": 0.0855,
+    "Exemplar": 14,
+    "At risk": 96,
+    "Could not be read": 56,
+    "Own estate mean score": 84.0323,
+    "Checks met": 4911,
+    "Checks assessed": 9763,
+    "Check pass rate": 0.503,
+    "Checks not read": 369
+  },
+  "row_counts": {
+    "RepoChecks": 11736,
+    "ScoredRepos distinct repo (case-insensitive)": 489
+  },
+  "relationships": [
+    {
+      "name": "RepoChecks_Repo",
+      "from": "RepoChecks.Repo",
+      "to": "ScoredRepos.Repo",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "crossFilter": "single"
+    },
+    {
+      "name": "RepoChecks.CheckId to Checks (auto-detected)",
+      "from": "RepoChecks.CheckId",
+      "to": "Checks.CheckId",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "crossFilter": "single"
+    },
+    {
+      "name": "ScoredRepos.LastCommit to auto date table",
+      "from": "ScoredRepos.LastCommit",
+      "to": "LocalDateTable.Date",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "crossFilter": "single"
+    },
+    {
+      "name": "Checks.ScoredOn to auto date table",
+      "from": "Checks.ScoredOn",
+      "to": "LocalDateTable.Date",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "crossFilter": "single"
+    }
+  ],
+  "note": "First apply was refused: DEFRA/quke and Defra/quke were both in the catalogue, a duplicate key to the model engine. Fixed in the queries (E-6); the source catalogue still lists both and is tracked separately."
+}

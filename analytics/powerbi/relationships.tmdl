@@ -1,0 +1,10 @@
+createOrReplace
+
+	relationship RepoChecks_Repo
+		fromColumn: RepoChecks.Repo
+		toColumn: ScoredRepos.Repo
+
+	relationship RepoChecks_Check
+		fromColumn: RepoChecks.CheckId
+		toColumn: Checks.CheckId
+

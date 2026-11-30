@@ -395,6 +395,25 @@ function pageChecks() {
     const ft = ($("footer") || {}).textContent || "", want = dataAsAt();
     const neg = dataAsAt({ref_date: "2026-10-08", xref_date: "2026-11-10"}).startsWith(fmtD("2026-11-10")) && dataAsAt({ref_date: "2026-10-08"}) === fmtD("2026-10-08");
     ck("P-72", ft.includes("Data reflects public GitHub on " + want) && neg, `the footer says the data reflects public GitHub on ${want}, the date of the latest refresh${ft.includes("Data reflects public GitHub on " + want) ? "" : " (the footer gives a DIFFERENT date)"}; negative test ${neg ? "catches" : "MISSES"} the older inventory date standing in for the refresh date, as it did until 30 November 2026 (D-DATE-01)`); }
+  { /* P-73 (D-REL-01): every related tool says what it is and what to know first, links over https, and the page asks none of them for anything */
+    const okItem = r => /^https:\/\//.test(r.url) && r.title && r.what && r.know && r.kind && r.views.length && r.views.every(v => TABS.includes(v)) && (!/Independent/.test(r.kind) || /not a government service|personal side project/i.test(r.know));
+    const bad = RELATED.filter(r => !okItem(r)).map(r => r.id);
+    const src = [...document.scripts].map(s => s.textContent).join("\n"), hosts = ["govreposcrape-api", "govbuy.run", "blog.cns.me", "try.ndx"];
+    const called = hosts.filter(h => new RegExp("fet" + "ch\\([^)]*" + h.replace(".", "\\.")).test(src));
+    const neg = !okItem({url: "http://x.example", title: "t", what: "w", know: "k", kind: "Article", views: ["reuse"]}) && !okItem({url: "https://x.example", title: "t", what: "w", know: "free to use", kind: "Independent open tool", views: ["reuse"]});
+    ck("P-73", !bad.length && !called.length && neg, `${nf(RELATED.length)} related open tools and articles, each saying what it is, who runs it and what to know before using it, on the views they help with; independent tools are labelled as not government services${bad.length ? "; INCOMPLETE: " + bad.join(", ") : ""}; the page makes no request to any of them${called.length ? " (it DOES call " + called.join(", ") + ")" : ""}; negative tests ${neg ? "catch" : "MISS"} a plain-http link and an independent tool with no caveat`); }
+  { /* P-74 (D-SBOM-01): the dependency summary adds up, names its source and date, and keeps no versions */
+    const S = DATA.sbom, issues = [];
+    if (!S) issues.push("no SBOM summary in the page");
+    else {
+      if (Object.keys(S.repos).length !== S.with_sbom) issues.push("repository count differs from the per-repository list");
+      if ((S.government || []).some(g => g.orgs < 2)) issues.push("a building block used by one organisation is listed as shared");
+      if ([...(S.government || []), ...(S.shared || [])].some(x => /@\d|\d+\.\d+\.\d+/.test(x.name))) issues.push("a version number is in the summary");
+      if (!/^https:\/\/www\.uk-x-gov-software-community\.org\.uk\//.test(S.meta.source) || !/^\d{4}-\d{2}-\d{2}$/.test(S.meta.read) || !/^[0-9a-f]{64}$/.test(S.meta.sha256)) issues.push("source, date or checksum missing");
+    }
+    const k = S ? Object.keys(S.repos)[0] : "", hit = S ? sbLookup("https://github.com/" + k.toUpperCase() + "/") : null;
+    const neg = !sbLookup("no-such-owner/no-such-repo") && (!S || (hit && hit[0] === k));
+    ck("P-74", !issues.length && neg, S ? `what government code is built on: ${nf(S.with_sbom)} repositories publish a runtime software bill of materials naming ${nf(S.packages)} libraries; ${nf((S.government || []).length)} government building blocks are run by more than one organisation (the most: ${esc((S.government[0] || {}).name || "none")}, in ${nf((S.government[0] || {}).orgs || 0)}); read ${fmtD(S.meta.read)} from the X-Gov repo scraper, with its checksum, and no versions or vulnerabilities kept${issues.length ? "; PROBLEMS: " + issues.join("; ") : ""}; the look-up ${neg ? "finds" : "does NOT find"} a repository whatever its case or address form and refuses an unknown one` : "what government code is built on: NO summary in the page (run build/refresh/sbom.py)"); }
   pc.sort((a, b) => a[0].localeCompare(b[0]));
   _pc = Object.fromEntries(pc.map(p => [p[0], p[1]]));
   return pc;

@@ -8,6 +8,16 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Added (Power BI model of the Repository Excellence Score, 30 November 2026)
+
+- `analytics/powerbi/`: a Power BI semantic model over `docs/estate-score/` (tables ScoredRepos, RepoChecks and Checks; 13 measures with descriptions), generated from code and read anonymously from GitHub, so it needs only Power BI Pro.
+- `analytics/powerbi/check_model.py`: checks E-1 to E-6, each with a negative test in `tests/test_powerbi_estate.py`. The live model was verified on 30 November 2026 against the 29 November scores; the values read back are in `analytics/powerbi/evidence/`.
+- CI now runs the Repository Excellence Score self-test (`tests/test_estate_score.py`), which was not in the workflow before, and the Power BI model checks.
+
+### Fixed (30 November 2026)
+
+- `DEFRA/quke` and `Defra/quke` were counted as two repositories. GitHub owner names are case-insensitive, so they are one repository, and Power BI refused the relationship on the duplicate key. The model now merges keys case-insensitively (check E-6): 489 repositories, not 490. The catalogue still lists both spellings; that is to be corrected where the catalogue is built.
+
 ### Added (Repository Excellence Score, 29 November 2026)
 
 - `tools/estate_score.py`: scores any repository out of 100 on 24 checks drawn from GitHub's community profile, OpenSSF Scorecard, the GDS Way, the gds-dtx organisation profile and CHAOSS; gives each a band, a target by kind of repository and a ranked list of remedial actions. Reads tree-only clones, so it needs no token and is not rate limited. Self-test proves every check fails when its evidence is removed (`tests/test_estate_score.py`).

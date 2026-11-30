@@ -20,6 +20,10 @@ if [ "$FROM" -le 3 ]; then
 else
   python3 -I -c "import json,sys; a=json.load(open('build/refresh/asof.json'))['ref']; m=json.load(open('build/refresh/sources/manifest.json'))['repos.json']['read']; sys.exit(0 if a == m else 'GHRAC_FROM=4 but steps 1 to 3 were run for ' + m + ', not ' + a)"
 fi
+python3 -I build/refresh/fetch.py                                 # 1 scraper file and body mapping, with SHA-256
+python3 -I build/refresh/reconcile.py                             # 2 repositories the scraper dropped: still public, or gone
+python3 -I build/refresh/probe.py --cache "$CACHE/probe"          # 3 human activity with git, for every repository pushed in 12 months
+python3 -I build/refresh/sbom.py                                  # 3b what the code is built on: the scraper's runtime SBOM, summarised (R94)
 python3 -I build/refresh/readmes.py --cache "$CACHE/readme"       # 4 READMEs, kept in the cache only
 git checkout -- build/xgov/xgov.json                              # 5 the previous snapshot's government layer ...
 python3 -I build/refresh/apply.py                                 #   ... brought to the new date

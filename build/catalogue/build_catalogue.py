@@ -3,7 +3,8 @@
       (refresh/asof.json), plus repositories the scraper dropped but git confirms are still public (refresh/reconcile.py),
   (2) the git-verified government layer (xgov.json, brought to the reference date by refresh/apply.py),
   (3) git probes of every recently pushed repository (refresh/probe.py; only aggregate counts are kept),
-  (4) the public-body mapping (uk-public-sector-code-by-org org-mapping.csv, MIT) and body types from the v1 workbook.
+  (4) the public-body mapping (uk-public-sector-code-by-org org-mapping.csv, MIT), a local supplement with evidence for accounts
+      it does not cover yet (catalogue/org-mapping-local.csv), and body types from the v1 workbook.
 Writes catalogue.json and catalogue_checks.txt. Downloaded files are parsed as data only."""
 import json, os, re, sys, csv, collections, datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(S)
@@ -25,6 +26,29 @@ PROBE = read_json(os.path.join(SRC, "probe.json.gz"))
 XG = json.load(open(os.path.join(ROOT, "xgov", "xgov.json")))
 V1 = json.load(open(ipath("build/v1/v1_layer.json")))
 MAP = list(csv.DictReader(open(os.path.join(SRC, "org-mapping.csv"))))
+# ---- local supplement: accounts the upstream mapping does not cover yet (D-REFRESH-03) ----
+# The X-Gov scraper added 178 public-sector accounts in November 2026 that the upstream mapping did not cover, so C-CAT-02
+# failed. Each local row names the evidence for the link (the account's own name, profile or website); upstream always wins.
+LOCAL = list(csv.DictReader(open(os.path.join(S, "org-mapping-local.csv"))))
+SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+def local_problems(upstream, local):
+    up = {m["github_account"].lower() for m in upstream}
+    out, seen = [], set()
+    for m in local:
+        a = (m.get("github_account") or "").lower()
+        if not a: out.append("row with no account"); continue
+        if a in up: out.append(f"{a} overrides the upstream mapping")
+        if a in seen: out.append(f"{a} listed twice")
+        seen.add(a)
+        if not (m.get("evidence") or "").strip(): out.append(f"{a} has no evidence")
+        if not SLUG.match(m.get("site_slug") or ""): out.append(f"{a} has a malformed body slug")
+        if m.get("org_type") not in ("gov_uk", "english_council", "other"): out.append(f"{a} has an unknown body type")
+    return out
+check(not local_problems(MAP, LOCAL), "C-CAT-08", f"{len(LOCAL)} accounts linked to a public body locally, each with its evidence, none overriding or repeating the upstream mapping (problems: {local_problems(MAP, LOCAL)[:3]})", "D-REFRESH-03")
+_bad = [dict(github_account=MAP[0]["github_account"], org_type="gov_uk", site_slug="x", evidence="e"), dict(github_account="z1", org_type="gov_uk", site_slug="Bad Slug", evidence=""),
+        dict(github_account="z2", org_type="charity", site_slug="ok", evidence="e"), dict(github_account="z2", org_type="other", site_slug="ok", evidence="e")]
+check(len(local_problems(MAP, _bad)) == 5, "C-CAT-08n", f"negative tests: an override, a missing evidence note, a malformed slug, an unknown type and a repeated account are all caught ({len(local_problems(MAP, _bad))} of 5)", "D-REFRESH-03")
+MAP = MAP + LOCAL
 
 # ---- de-duplicate the scraper rows (it lists some repositories twice) ----
 seen, R = set(), []
@@ -112,7 +136,7 @@ neg = [c for c in CAT if c[10] in ("Active", "Maintained") and "git" not in c[18
 check(not neg, "C-CAT-07", "no catalogue-only record is called Active or Maintained without git evidence", "push dates (which include bots) presented as human activity")
 OUT = dict(source=dict(scraper=MAN["repos.json"]["url"], scraper_read=MAN["repos.json"]["read"], scraper_rows=MAN["repos.json"]["rows"], scraper_unique=len(R), scraper_sha256=MAN["repos.json"]["sha256"],
                        carried=len([r for r in RJ if r.get("carried_from")]), carried_from=ASOF["previous"],
-                       bodies=f"https://github.com/chrishylanduk/uk-public-sector-code-by-org (public/data/org-mapping.csv, MIT, read {long_date(MAN['org-mapping.csv']['read'])}, SHA-256 {MAN['org-mapping.csv']['sha256'][:12]})"),
+                       bodies=f"https://github.com/chrishylanduk/uk-public-sector-code-by-org (public/data/org-mapping.csv, MIT, read {long_date(MAN['org-mapping.csv']['read'])}, SHA-256 {MAN['org-mapping.csv']['sha256'][:12]}), plus {len(LOCAL)} accounts linked locally with evidence (catalogue/org-mapping-local.csv)"),
            orgs=orgs, bodies=[bodies[k] for k in BL], cf=CF, cat=CAT, xef=XEF, extra={f"{k[0]}/{k[1]}": v for k, v in EXTRA.items()}, gov_only=len(gov_only))
 json.dump(OUT, open(os.path.join(S, "catalogue.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 open(os.path.join(S, "catalogue_checks.txt"), "w").write("\n".join(CHECKS) + "\n")

@@ -20,7 +20,6 @@ DFE-Digital/eapim-platform-api,service or library,True,30.5,At risk,Exemplar,Fal
 DFE-Digital/get-into-teaching-api,service or library,True,75.0,Strong,Exemplar,False,15.0,2026-11-12,8,CH-02; DG-03; SH-04; CH-05; DG-02,1,1,1,1,1,1,0,1,1,0,1,0,0,0,0,1,1,1,0,1,1,1,1,0
 DFE-Digital/login.dfe.jwt-strategies.,,,,unreadable
 DFE-Digital/teacher-training-api,service or library,True,83.0,Strong,Exemplar,False,7.0,2026-11-27,5,CH-02; SH-04; SH-05; DG-02; DG-05,1,1,1,1,1,1,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,1,1,1
-Defra/quke,service or library,True,60.0,Sound,Exemplar,False,30.0,2026-05-07,1,SH-03; AL-02; CH-02; DG-01; DG-03,1,1,1,1,1,1,0,0,1,0,0,1,0,0,0,1,1,?,0,0,1,1,0,0
 LBHackney-IT/discretionary-business-grants,service or library,True,37.9,At risk,Exemplar,False,52.1,2024-09-05,0,SH-01; AL-01; CH-01; SH-02; SH-03,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,?,,,1,0,0,0
 LBHackney-IT/repairs-hub-frontend,service or library,True,49.5,Developing,Exemplar,False,40.5,2026-11-26,4,SH-01; CH-01; SH-02; SH-03; FD-03,1,1,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,?,,,1,1,1,1
 ONSdigital/aims-spark,,,,unreadable

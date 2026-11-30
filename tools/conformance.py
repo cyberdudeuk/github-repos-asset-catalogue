@@ -664,28 +664,27 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
                                 uncertain.append(f"{job_name}: tainted environment variable {var} used unquoted")
                                 break
                             position = command.find(form, position + len(form))
-        action_ref = step.get("uses")
-        with_inputs = step.get("with", {})
-        if "with" in step and not isinstance(with_inputs, dict):
-            uncertain.append(f"{job_name}: action inputs are not a mapping")
-        elif isinstance(with_inputs, dict):
-            action_name = action_ref.split("@", 1)[0].lower() if isinstance(action_ref, str) else ""
-            action_label = action_name or "unknown action"
-            for input_name, input_value in with_inputs.items():
-                if not isinstance(input_value, str):
-                    continue
-                env_refs = ENV_EXPR.findall(input_value)
-                tainted_input = bool(INJECT.search(input_value)) or any(ref in step_tainted for ref in env_refs)
-                if tainted_input:
-                    if action_name == "actions/github-script" and str(input_name).lower() == "script":
-                        direct.append(f"{action_name} script input")
-                    else:
-                        uncertain.append(
-                            f"{job_name}: user-controlled data passed to {action_label} "
-                            f"input {input_name} without action-specific analysis"
-                        )
-        if isinstance(action_ref, str) and action_ref.startswith("./"):
-            uncertain.append(f"{job_name}: local composite action is not recursively analysed")
+            action_ref = step.get("uses")
+            with_inputs = step.get("with", {})
+            if "with" in step and not isinstance(with_inputs, dict):
+                uncertain.append(f"{job_name}: action inputs are not a mapping")
+            elif isinstance(with_inputs, dict):
+                action_name = action_ref.split("@", 1)[0].lower() if isinstance(action_ref, str) else ""
+                action_label = action_name or "unknown action"
+                for input_name, input_value in with_inputs.items():
+                    if not isinstance(input_value, str):
+                        continue
+                    env_refs = ENV_EXPR.findall(input_value)
+                    tainted_input = bool(INJECT.search(input_value)) or any(ref in step_tainted for ref in env_refs)
+                    if tainted_input:
+                        if action_name == "actions/github-script" and str(input_name).lower() == "script":
+                            direct.append(f"{action_name} script input")
+                        else:
+                            uncertain.append(
+                                f"{job_name}: user-controlled data passed to {action_label} "
+                                f"input {input_name} without action-specific analysis"
+                            )
+            if isinstance(action_ref, str) and action_ref.startswith("./"):
                 uncertain.append(f"{job_name}: local composite action is not recursively analysed")
     if direct:
         return "FAIL", f"{name}: direct untrusted expression in run: {direct[:4]}"

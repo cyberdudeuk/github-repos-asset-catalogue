@@ -107,5 +107,13 @@ class WorkflowInjectionTests(unittest.TestCase):
         source = "name: ci\non: [push]\njobs:\n  build:\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          ref: main\n"
         self.assertEqual(self.assess(source), "PASS")
 
+    def test_untrusted_action_input_in_an_earlier_step_fails(self):
+        # The action-input check sat outside the step loop, so only the last step's inputs were read and a
+        # tainted script input in any earlier step was missed.
+        source = ("name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n"
+                  "      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.comment.body }})\n"
+                  "      - run: echo done\n")
+        self.assertEqual(self.assess(source), "FAIL")
+
 if __name__ == "__main__":
     unittest.main()

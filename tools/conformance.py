@@ -521,8 +521,8 @@ def assess_workflow_permissions(name: str, source: str, repository_default: str 
                 statuses.append("FAIL")
                 findings.append(f"{job_name}: {origin} permissions are write-all")
             elif effective == "read-all":
-                statuses.append("PASS")
-                findings.append(f"{job_name}: {origin} permissions are read-all")
+                statuses.append("MANUAL")
+                findings.append(f"{job_name}: {origin} permissions are read-all; least privilege is not demonstrated")
             else:
                 statuses.append("MANUAL")
                 findings.append(f"{job_name}: unsupported permissions value {effective!r}")
@@ -532,6 +532,10 @@ def assess_workflow_permissions(name: str, source: str, repository_default: str 
             if unknown or invalid:
                 statuses.append("MANUAL")
                 findings.append(f"{job_name}: unknown scopes {unknown}; invalid values {invalid}")
+            elif any(value == "write" for value in effective.values()):
+                statuses.append("MANUAL")
+                summary = ", ".join(f"{k}={v}" for k, v in sorted(effective.items()))
+                findings.append(f"{job_name}: {origin} write scopes need owner justification for least privilege ({summary})")
             else:
                 statuses.append("PASS")
                 summary = ", ".join(f"{k}={v}" for k, v in sorted(effective.items())) or "all none"
@@ -1143,6 +1147,13 @@ def self_test() -> int:
         (root / "docs" / "compliance" / "exceptions.yaml").write_text("exceptions:\n  - check: SC-04\n    rationale: owner rule\n")
         if evaluate(root, meta)["checks"]["SC-04"][0] != "FAIL":
             fails.append("an exception without review date and reference was accepted")
+        build()
+        build({".github/workflows/ci.yml": good_wf.replace("permissions:\\n  contents: read\\n", "permissions: read-all\\n")})
+        if evaluate(root, meta)["checks"]["GA-02"][0] != "MANUAL":
+            fails.append("D-CONF-13: read-all token permissions were incorrectly passed as least privilege")
+        build({".github/workflows/ci.yml": good_wf.replace("permissions:\\n  contents: read\\n", "permissions:\\n  contents: write\\n")})
+        if evaluate(root, meta)["checks"]["GA-02"][0] != "MANUAL":
+            fails.append("D-CONF-14: write token scope lacked least-privilege review")
         build()
         r = evaluate(root, {})  # D-CONF-01: no settings evidence
         if r["checks"]["UG-01"][0] != "MANUAL" or r["checks"]["SC-02"][0] != "MANUAL" or r["verdict"]["verdict"] == "READY":

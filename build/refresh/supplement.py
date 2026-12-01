@@ -24,17 +24,10 @@ from common import long_date
 
 H = os.path.dirname(os.path.abspath(__file__))
 READ = "2026-11-11"
+# D-REFRESH-04: dof-dss, GIGCymru, wgdsu, SeneddCymru and greater-london-authority were found here before the X-Gov source
+# listed them; from the 30 November 2026 refresh the source lists all five, so they left this list (their public bodies are
+# recorded in catalogue/org-mapping-local.csv). The negative test now plants a listed account instead of naming one.
 ACCOUNTS = [  # account, body, nation, devolution role, repos shown on GitHub, sample repository, evidence, confidence
-    ("dof-dss", "Department of Finance (Northern Ireland): Digital Shared Services", "Northern Ireland", "devolved", 113, "nidirect-drupal",
-     "GitHub organisation page: 'Digital Shared Services - Department of Finance - NICS'; it builds nidirect and the departments' sites", "organisation page"),
-    ("GIGCymru", "NHS Wales (GIG Cymru): shared code across NHS Wales, with Digital Health and Care Wales", "Wales", "devolved", 13, "architecture",
-     "GitHub organisation page with the verified domain nhs.wales", "verified domain"),
-    ("wgdsu", "Welsh Government: Data Science Unit", "Wales", "devolved", 8, "KASStylesR",
-     "GitHub organisation page: 'Welsh Government Data Science Unit / Uned Gwyddor Data Llywodraeth Cymru'", "organisation page"),
-    ("SeneddCymru", "Senedd Cymru (Welsh Parliament)", "Wales", "devolved", 2, "e-petitions",
-     "the organisation's name and its e-petitions repository only; the Senedd's own pages weren't found to link it", "name only"),
-    ("greater-london-authority", "Greater London Authority", "England", "strategic authority (gla)", 47, "nowcast-birth-estimates",
-     "the GLA's own dataset records on data.gov.uk name its repositories; GitHub organisation page", "body's own records"),
     ("west-midlands-combined-authority", "West Midlands Combined Authority", "England", "strategic authority (wmca)", 1, "west-midlands-combined-authority.github.io",
      "GitHub organisation page links wmca.org.uk, and its GitHub Pages site is titled 'WMCA (West Midlands Combined Authority) on GitHub'", "organisation page and own site"),
 ]
@@ -68,8 +61,9 @@ def main():
     checks = []
     def check(ok, cid, msg, guards): checks.append(("PASS " if ok else "FAIL ") + f"{cid} {msg}   [guards: {guards}]")
     already = [r["account"] for r in rows if r["account"].lower() in src]
-    neg = [r["account"] for r in rows if r["account"].lower() in set(src) | {"dof-dss"}]   # negative test: a listed account is caught
-    check(not already and neg == ["dof-dss"], "C-ACC-01", f"{len(rows)} accounts found outside the X-Gov source list, none already in it (in it: {already}); negative test: an account already listed is caught", "R82")
+    planted = sorted(src)[0]   # negative test: plant an account the source already lists; it must be caught
+    neg = [a for a in [r["account"] for r in rows] + [planted] if a.lower() in src]
+    check(not already and neg == [planted], "C-ACC-01", f"{len(rows)} accounts found outside the X-Gov source list, none already in it (in it: {already}); negative test: an account already listed is caught", "R82")
     check(all(r["sample_public"] for r in rows), "C-ACC-02", f"each account has a repository git confirms is public (checked {long_date(out['git_checked'])}); failing: {[r['account'] for r in rows if not r['sample_public']]}", "R82, V717-2")
     check(all(r["evidence"] and r["confidence"] for r in rows) and not set(a for a, *_ in NOT_READ) & {r["account"] for r in rows}, "C-ACC-03",
           f"every account names its public body and the evidence for it, and the {len(NOT_READ)} accounts GitHub wouldn't show are listed as not read, never as found", "R82, R54")

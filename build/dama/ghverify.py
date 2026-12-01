@@ -108,6 +108,13 @@ if __name__ == "__main__":
         for r in RC["removed"]: gone[r["owner"]].add(r["name"])
         for k in RC.get("added", []): o, n = k.split("/", 1); since[o].add(n)
     PREVN = RC.get("previous_names", {}) if os.path.exists(os.path.join(RS, "reconcile.json.gz")) else {}
+    # D-REFRESH-05: GitHub was read on one date against one catalogue snapshot. The latest refresh's previous_names is only
+    # that snapshot until a second refresh runs; after the 30 November refresh it was the 10 November catalogue, and 32
+    # accounts no longer reconciled. The read's own baseline is kept with the read and used in preference.
+    BASEP = os.path.join(S, "gh_crawl_baseline.json.gz")
+    BASE = read_json(BASEP) if os.path.exists(BASEP) else None
+    LATEST_PREVN = PREVN
+    if BASE: PREVN = BASE["names"]
     CDOTN = {}
     if os.path.exists(os.path.join(S, "cdot.json")):
         for x in json.load(open(os.path.join(S, "cdot.json")))["accounts"]:
@@ -123,6 +130,20 @@ if __name__ == "__main__":
         if not ok: fails.append("C-GHV-02:" + a)
         out.append({**{k: v[k] for k in F}, "expected": against, "expected_now": len(g.get(a, ())), "status": st, "added": v["added"] or [], "removed": v["removed"] or [], "sector": orgs.get(a, {}).get("sector", "")})
     need(status["differs, not explained"] == 0, "C-GHV-02", f"every account reconciles with GitHub: {status['same']} list exactly the same repositories, {status['differs, explained']} differ and every difference is named, {status['differs, explained by the refresh']} differ only by what the data refresh changed since GitHub was read (repositories added on GitHub since the catalogue was built, or no longer listed there), {status['differs, not explained']} unexplained", lines, fails, "R57")
+    def unexplained_with(names):
+        n = 0
+        for a in want:
+            if a not in accs: continue
+            v = accs[a]; st, ok = reconcile(a, g.get(a, ()), v)
+            if names.get(a) is not None and (not ok or (st == "same" and (v["added"] or v["removed"]))):
+                ok = reconcile(a, set(names[a]) | CDOTN.get(a, set()), v)[1]
+            n += not ok
+        return n
+    if BASE:
+        wrong = unexplained_with(LATEST_PREVN) if LATEST_PREVN is not BASE["names"] else 0
+        need(BASE["snapshot"] < G["read"] and unexplained_with(BASE["names"]) == 0, "C-GHV-04",
+             f"the GitHub read ({human(G['read'])}) is reconciled against the catalogue snapshot it was read against ({human(BASE['snapshot'])}), kept with the read; "
+             f"negative test: the latest refresh's previous snapshot instead leaves {wrong} accounts unexplained", lines, fails, "D-REFRESH-05")
     need(count_gaps({"a": [31, 31], "b": [60, 30]}, ["a", "b", "c"]) == ["b", "c"], "C-GHV-01n", "negative test: an account whose pages stopped early (30 read of 60), or that was never counted, is caught", lines, fails, "R57")
     t1 = reconcile("test", {"alpha", "beta"}, {"n": 2, "fp": fnv("alpha\ngamma"), "added": None, "removed": None})
     t2 = reconcile("test", {"alpha", "beta"}, {"n": 2, "fp": fnv("alpha\ngamma"), "added": ["gamma"], "removed": ["beta"]})

@@ -7,4 +7,4 @@ PASS C-DMB-06 every activity has a DAMA phase and at least one lifecycle stage t
 PASS C-DMB-07 every activity says what it is, and names deliverables, roles, techniques and metrics   [guards: R77]
 PASS C-DMB-07n negative tests: a duplicate id, an unknown capability and an unknown guidance source are each caught   [guards: R77]
 PASS C-DMB-09 each devolved nation has its own guidance on the activities it informs: Scotland 6, Wales 3, Northern Ireland 2 (activities or sources that don't exist: []); negative tests catch an unknown activity and a nation with no guidance   [guards: R83]
-PASS C-DMB-08 every guidance address answered when last checked (11 November 2026); failing: []   [guards: R77]
+PASS C-DMB-08 every guidance address answered when last checked (30 November 2026); failing: []   [guards: R77]

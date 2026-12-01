@@ -24,6 +24,16 @@ Changes before this file was started are recorded in the git history.
 - `build/refresh/apply.py` failed on its own guard: C-REF-06 is written into `xgov_checks.txt` by the refresh, so from the second refresh on it counted itself as a lost check and stopped step 5 (D-REFRESH-02, `tests/test_refresh_apply.py`).
 - With both fixed, steps 4 to 6 run; step 6 now stops at C-CAT-02 because the scraper added 178 public-sector accounts that its account-to-body mapping does not cover yet (193 of 406 mapped, against an 80% floor). That needs a decision, so the refresh data is not in this change.
 
+### Fixed (data refresh completed, 30 November 2026)
+
+- The scraper now shows 178 more UK accounts, which GitHub's government registry added on 16 November, after the catalogue's stored copy of it (8 October). Steps 6 onwards stopped on them. Four defects were fixed, each with a check that has a negative test:
+  - D-REFRESH-03: the upstream account-to-body mapping does not cover these accounts yet. `build/catalogue/org-mapping-local.csv` links 161 of them to a public body, each with an evidence note. 50 are left unmapped on purpose, where the body is not certain. Checked by C-CAT-08 and C-CAT-08n, with five negative tests.
+  - D-REFRESH-04: five accounts that have since graduated to the registry were still on the supplement list. They are removed, and C-ACC-01 to C-ACC-03 pass.
+  - D-REFRESH-05: the GitHub read was reconciled against the wrong catalogue snapshot. It is now reconciled against the snapshot it was read against, `build/dama/gh_crawl_baseline.json.gz`. Checked by C-GHV-04; its negative test shows that 32 accounts are unexplained against the wrong baseline.
+  - D-REFRESH-06: none of the 178 accounts had a recorded provenance (C-SEC-03). `build/dama/provenance_registry.py` records each one's listing from the registry files themselves (`governments.yml` and `research.yml`, read on 30 November 2026, with their SHA-256 kept). Checked by C-SEC-08, with negative tests.
+- C-SAN-01: "Robert Jones" and "Agnes Hunt" are part of an NHS trust's official name, not personal names, and are no longer flagged as personal data.
+- C-DS-08: a new data.gov.uk address, datasciencescotland/scottish-contact-survey, was checked with git.
+
 ### Added (Power BI model of the Repository Excellence Score, 30 November 2026)
 
 - `analytics/powerbi/`: a Power BI semantic model over `docs/estate-score/` (tables ScoredRepos, RepoChecks and Checks; 13 measures with descriptions), generated from code and read anonymously from GitHub, so it needs only Power BI Pro.

@@ -23,7 +23,9 @@ STOP_AFTER_CUE = {"The", "This", "A", "An", "Our", "Your", "Default", "Docker", 
 
 NOT_PEOPLE = {"Ruby Gem", "Ruby Script", "Ruby Lambda", "Rose Picker", "Ray Body", "OS", "Form Epic", "Amber Devices", "Clinical Outcomes", "Frank Website", "Frank Alpha", "Design Ops", "Alan Turing", "Ruby Gems", "Ruby on", "Victoria Line", "Grace Period", "Albert Museum", "Elizabeth Memorial", "Tyler Technologies", "Details Verification", "Patrick Finucane",
               # public bodies and places named after people or places, found as buyers in tender notices (7.17.0)
-              "Albert Hall", "Joseph Chamberlain", "Lee Valley", "John Kyrle", "Amber Valley", "Christian Malford", "John Hampden", "Peter Port"}
+              "Albert Hall", "Joseph Chamberlain", "Lee Valley", "John Kyrle", "Amber Valley", "Christian Malford", "John Hampden", "Peter Port",
+              # the Robert Jones and Agnes Hunt Orthopaedic Hospital NHS Foundation Trust, linked as a public body (D-REFRESH-03)
+              "Robert Jones", "Agnes Hunt"}
 def find(text):
     out = []
     for m in RX_CUE.finditer(text):

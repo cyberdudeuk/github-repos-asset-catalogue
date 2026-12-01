@@ -120,7 +120,7 @@ class WorkflowInjectionTests(unittest.TestCase):
         self.assertEqual(self.assess(source), "FAIL")
 
     def test_bracketed_process_env_taint_is_detected(self):
-        source = "name: ci\\non: [issue_comment]\\njobs:\\n  build:\\n    steps:\\n      - env:\\n          TITLE: ${{ github.event.comment.body }}\\n        uses: actions/github-script@v7\\n        with:\\n          script: core.info(process.env[\\\"TITLE\\\"])\\n"
+        source = 'name: ci\non: [issue_comment]\njobs:\n  build:\n    steps:\n      - env:\n          TITLE: ${{ github.event.comment.body }}\n        uses: actions/github-script@v7\n        with:\n          script: core.info(process.env["TITLE"])\n'
         self.assertEqual(self.assess(source), "FAIL")
 
     def test_dynamic_javascript_without_tainted_input_is_manual(self):

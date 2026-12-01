@@ -33,11 +33,11 @@ Do not report security vulnerabilities in public issues. Follow [SECURITY.md](SE
 
 ## Behaviour
 
-Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Civil servants are also bound by the
+Everyone taking part follows the [code of conduct](https://github.com/gds-dtx/.github/blob/main/CODE_OF_CONDUCT.md). Civil servants are also bound by the
 [Civil Service Code](https://www.gov.uk/government/publications/civil-service-code/the-civil-service-code).
 
 ## Licences
 
 Each repository states its own licence. Unless a repository says otherwise, code is released under the MIT licence and
-documentation under the [Open Government Licence v3.0](LICENCE.md). By contributing you agree your contribution is
+documentation under the [Open Government Licence v3.0](https://github.com/gds-dtx/.github/blob/main/LICENCE.md). By contributing you agree your contribution is
 released under the same terms.

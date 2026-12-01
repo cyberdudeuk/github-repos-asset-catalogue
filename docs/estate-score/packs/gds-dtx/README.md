@@ -12,7 +12,8 @@ Files alone are not enough. Some of what matters most (protecting the main branc
 are **settings**, which no file can switch on. They are in step 3 of [How to adopt](#how-to-adopt).
 
 How each file and setting lines up with the GDS Way, NCSC guidance, the OpenSSF baseline and the Standard for
-Public Code is in [MAPPING.md](MAPPING.md).
+Public Code is in [MAPPING.md](MAPPING.md). Every defect found in the pack, and the check that now guards it, is under
+[Defects found and fixed](#defects-found-and-fixed).
 
 ## Why the organisation defaults come first
 
@@ -95,3 +96,24 @@ These are choices for the organisation's owners, not for this pack:
 | `template-repository/CHANGELOG.md` | DG-02 | GDS Way |
 | `template-repository/docs/adr/0001-*.md` | DG-04 | GDS Way |
 | `template-repository/publiccode.yml` | DG-05 | publiccode.yml standard |
+
+## Defects found and fixed
+
+Every defect has a check in [`tools/check_starter_pack.py`](../../../../tools/check_starter_pack.py) that fails on the
+version that had it, and the script's self-test brings each mistake back to prove its check still catches it. This
+section is written by hand: nothing regenerates it, and SP-10 fails if a defect the script cites is missing from it.
+
+| Id | What went wrong, and why | Fix, and the check that guards it |
+|---|---|---|
+| D-PACK-01 | The template licence was named `LICENSE` and titled "MIT License"; the GDS Way asks for `LICENCE` and "The MIT License". Copied from a non-GDS template | Renamed and retitled. SP-01 (name, title, copyright line), SP-08 (links to it resolve) |
+| D-PACK-02 | `publiccode.yml` would fail validation: no `longDescription` or `features`, empty contacts with type `internal`, copyright owner differing from the licence. Written from memory, not from the standard | Mandatory keys added as placeholders; owner matches the licence. SP-02 |
+| D-PACK-03 | The Question form said people could delete their issue; only repository administrators can. Not checked against GitHub's documentation | Says people can edit, and ask for removal. SP-03 |
+| D-PACK-04 | The CodeQL template scanned JavaScript and Python on a branch called `main`, so it failed or did nothing on most repositories | One template per language, with file patterns and `$default-branch`. SP-04 |
+| D-PACK-05 | Dependabot switched on npm and pip with no manifests, and set no cooldown | Only github-actions on; a 7-day cooldown on every entry. SP-05 |
+| D-PACK-06 | Issue forms used a `triage` label GitHub does not create, and named a privacy notice without linking it | GitHub's default labels only; privacy notice linked. SP-03 |
+| D-PACK-07 | The README said nothing needed a paid feature, true only for public repositories. The first version of the check searched the whole file and passed with the claim unqualified | A "What is free and what is not" section. SP-06 reads that section only |
+| D-PACK-08 | `SECURITY.md` had no acknowledgement time and no private route in the repository. The first version of the check matched a heading and passed with the route removed | Private vulnerability reporting route and a 5-working-day acknowledgement. SP-07 |
+| D-PACK-09 | On a narrow screen the five-column mapping table hid two columns off-screen, and cells holding only "K" or a theme number read as nothing. Found by visual inspection at phone width | Split into two three-column tables, themes spelt out, "Not mapped" written in full. SP-09 |
+| D-PACK-10 | `CONTRIBUTING.md` linked to files that only exist once the pack is copied into gds-dtx, so the links were broken wherever the pack itself is read. SP-08 only looked at one README | Absolute links to gds-dtx/.github; SP-08 now reads every Markdown file in the pack |
+| D-PACK-11 | The rows for D-PACK-01 to 08 were written into `docs/defects.md`, which `build/dama/write_docs.py` generates; the next data refresh rewrote the file and they were lost | This section, which nothing regenerates. SP-10 fails if a cited defect has no row here |
+| D-PACK-12 | The pull request that added the pack was merged while its build was still running, and `main` stayed red (C-DIST-05) until the next page rebuild. Nothing required the build to pass | Pull request template now asks for `dist/` to be rebuilt when files are added or removed. The weekly self-routines report flags `main` being unprotected. **Open** until the owner adds the ruleset |

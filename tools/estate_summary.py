@@ -84,6 +84,9 @@ def main(folder: str) -> None:
     L.append("\n## Limits\n")
     L.append("- Files only. Settings (branch protection, private vulnerability reporting, rulesets, code scanning default "
              "setup) cannot be read without the owner's access; use OpenSSF Scorecard alongside for those.")
+    L.append("- So a score of 100 is not a clean bill of health. This catalogue's own score is a case in point: read it "
+             "alongside its [weekly settings report](https://github.com/cyberdudeuk/github-repos-asset-catalogue/issues"
+             "?q=label%3Ahealth), which checks the settings the score cannot see.")
     L.append("- A check proves a file or pattern is present, not that it is good. A thin README section passes.")
     L.append("- The kind of repository, and so its target, is inferred and may be wrong; owners can declare it.")
     L.append("- co-cddo's list is from the catalogue's 8 October 2026 listing; alphagov is limited to the repositories in "

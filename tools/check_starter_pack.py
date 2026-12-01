@@ -1,6 +1,6 @@
 """Check the gds-dtx starter pack (docs/estate-score/packs/gds-dtx) against the rules it claims to meet.
 
-Each check exists because of a defect in the register (docs/defects.md, D-PACK-01 to D-PACK-08):
+Each check exists because of a defect in the pack's own register (the pack README, "Defects found and fixed"):
 
   SP-01  template licence is named LICENCE, titled "The MIT License", with the GDS Way copyright line   D-PACK-01
   SP-02  publiccode.yml has every mandatory key, and its copyright owner matches the licence             D-PACK-02
@@ -9,7 +9,9 @@ Each check exists because of a defect in the register (docs/defects.md, D-PACK-0
   SP-05  dependabot.yml: a cooldown of 7 days or more, and only ecosystems whose manifest exists         D-PACK-05
   SP-06  the pack README says what is not free on private repositories                                   D-PACK-07
   SP-07  SECURITY.md gives a private route on GitHub and an acknowledgement time                         D-PACK-08
-  SP-08  every relative link in the template README points to a file that exists                         D-PACK-01
+  SP-08  every relative link in every Markdown file of the pack points to a file in the pack            D-PACK-01, D-PACK-10
+  SP-09  the pack's own documents: tables of at most 3 columns, and no cell that is only a code (K)      D-PACK-09
+  SP-10  every defect id this script cites has a row in the README register, naming a check that exists  D-PACK-11
 
 Usage:  python3 -I tools/check_starter_pack.py [--pack DIR] [--self-test]
 Standard library plus PyYAML, which CI installs.
@@ -184,18 +186,56 @@ def sp07(pack):
 
 
 def sp08(pack):
-    t = pack / "template-repository"
+    # Every Markdown file, not just the template README: CONTRIBUTING linked files that only exist after the
+    # pack is copied into gds-dtx/.github, so the links were broken wherever the pack itself is read (D-PACK-10).
     out = []
-    for target in re.findall(r"\]\(([^)#]+)\)", (t / "README.md").read_text(encoding="utf-8")):
-        if re.match(r"[a-z]+:", target):
-            continue
-        if not (t / target).exists():
-            out.append(f"template README links to {target}, which does not exist")
+    for md in sorted(pack.rglob("*.md")):
+        for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", md.read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:", target):
+                continue
+            rel = pathlib.PurePosixPath(md.relative_to(pack).parent) / target
+            # A link that leaves the pack is checked against the real repository, so a copy of the pack (as in
+            # the self-test) neither breaks it nor lets it hide a planted defect.
+            base = PACK if ".." in rel.parts else pack
+            if not (base / rel).exists():
+                out.append(f"{md.relative_to(pack)} links to {target}, which does not exist")
+    return out
+
+
+def sp09(pack):
+    # A table wider than 3 columns hid columns off-screen on a phone, and a cell holding only "K" read as
+    # nothing at all (D-PACK-09). Applies to the pack's own documents: README.md and MAPPING.md.
+    out = []
+    for name in ("README.md", "MAPPING.md"):
+        for n, line in enumerate((pack / name).read_text(encoding="utf-8").splitlines(), 1):
+            if not line.startswith("|") or set(line) <= set("|-: "):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) > 3:
+                out.append(f"{name}:{n}: table row has {len(cells)} columns; keep to 3 so it reads on a narrow screen")
+            if any(c in ("K", "V") for c in cells):
+                out.append(f"{name}:{n}: a cell holds only a code; write what it means")
+    return out
+
+
+def sp10(pack):
+    # The rows explaining D-PACK-01 to 08 lived in a generated file and were lost on the next refresh (D-PACK-11).
+    cited = set(re.findall(r"D-PACK-\d+", pathlib.Path(__file__).read_text(encoding="utf-8").split('"""')[1]))
+    text = (pack / "README.md").read_text(encoding="utf-8")
+    if "## Defects found and fixed" not in text:
+        return ["README has no 'Defects found and fixed' section"]
+    reg_text = text.split("## Defects found and fixed", 1)[1]
+    rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (D-PACK-\d+) \|(.*)$", reg_text, re.M)}
+    out = [f"{d} is cited by this script but has no row in the README register" for d in sorted(cited - set(rows))]
+    for d, rest in sorted(rows.items()):
+        for sp in re.findall(r"SP-\d+", rest):
+            if sp not in CHECKS:
+                out.append(f"README register {d} names {sp}, which is not a check")
     return out
 
 
 CHECKS = {"SP-01": sp01, "SP-02": sp02, "SP-03": sp03, "SP-04": sp04, "SP-05": sp05, "SP-06": sp06,
-          "SP-07": sp07, "SP-08": sp08}
+          "SP-07": sp07, "SP-08": sp08, "SP-09": sp09, "SP-10": sp10}
 
 
 def run(pack):
@@ -245,6 +285,14 @@ def self_test():
         "SP-07": lambda p: _sub(p / d / "SECURITY.md", "**5 working days**", "**promptly**"),
         "SP-07b": lambda p: _sub(p / d / "SECURITY.md", "**Report a vulnerability**", "**report it**"),
         "SP-08": lambda p: _sub(p / t / "README.md", "(LICENCE)", "(LICENSE)"),
+        "SP-08b": lambda p: _sub(p / d / "CONTRIBUTING.md", "(https://github.com/gds-dtx/.github/blob/main/LICENCE.md)",
+                                 "(LICENCE.md)"),
+        "SP-09": lambda p: _sub(p / "MAPPING.md", "| Item | GDS Way | NCSC theme |\n|---|---|---|",
+                                "| Item | GDS Way | NCSC theme | Extra |\n|---|---|---|---|"),
+        "SP-10": lambda p: _sub(p / "README.md", "| D-PACK-05 |", "| D-PACK-X5 |"),
+        "SP-10b": lambda p: _sub(p / "README.md", "Only github-actions on; a 7-day cooldown on every entry. SP-05 |", "Only github-actions on; a 7-day cooldown on every entry. SP-55 |"),
+        "SP-09b": lambda p: _sub(p / "MAPPING.md", "| Issue forms with a linked privacy notice | Not mapped |",
+                                 "| Issue forms with a linked privacy notice | K |"),
     }
     bad = []
     for name, plant in plants.items():

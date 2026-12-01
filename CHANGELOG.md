@@ -8,13 +8,21 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Fixed (gds-dtx starter pack, 1 December 2026)
+
+- D-PACK-09: on a phone the mapping table hid two of its five columns and showed bare codes; it is now two three-column tables with every value spelt out. Found by visual inspection at narrow width. Check SP-09.
+- D-PACK-10: links in the pack's CONTRIBUTING only worked after copying into gds-dtx; they are now absolute, and SP-08 reads every Markdown file in the pack.
+- D-PACK-11: the pack's defect rows had been written into the generated `docs/defects.md` and were lost on the next refresh. They now live in the pack README's "Defects found and fixed" section, and SP-10 fails if a cited defect has no row.
+- D-PACK-12 (open): #60 merged while its build was running, so `main` stayed red until the next page rebuild. The pull request template now covers it; a ruleset on `main` (owner's setting) closes it.
+- The Repository Excellence Score's limits now say a score of 100 is not a clean bill of health, and point to the weekly settings report.
+
 ### Fixed (tests)
 
 - D-GA04-TEST-01: three GA-04 tests wrote their workflow with a literal backslash-n, so the checker read one unparseable line and answered MANUAL. Two failed on `main` and the third passed for the wrong reason. They now use real newlines, and `test_no_test_source_hides_its_newlines` fails if a literal one comes back.
 
 ### Fixed (gds-dtx starter pack, 30 November 2026)
 
-- Eight defects in `docs/estate-score/packs/gds-dtx` (D-PACK-01 to D-PACK-08 in `docs/defects.md`): the licence file name and title, an invalid `publiccode.yml`, a false claim in the Question form, a CodeQL template that failed on most repositories, Dependabot entries for missing manifests and no cooldown, an unlinked privacy notice and a label GitHub does not create, an unqualified 'free' claim, and a security policy with no timeframe or private route.
+- Eight defects in `docs/estate-score/packs/gds-dtx` (D-PACK-01 to D-PACK-08, recorded in the pack README, "Defects found and fixed"; first written into the generated `docs/defects.md` and lost, see D-PACK-11): the licence file name and title, an invalid `publiccode.yml`, a false claim in the Question form, a CodeQL template that failed on most repositories, Dependabot entries for missing manifests and no cooldown, an unlinked privacy notice and a label GitHub does not create, an unqualified 'free' claim, and a security policy with no timeframe or private route.
 - `tools/check_starter_pack.py`: checks SP-01 to SP-08, one per defect, with a self-test that plants 18 versions of the original mistakes. Runs in CI.
 
 ### Added (gds-dtx starter pack, 30 November 2026)

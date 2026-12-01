@@ -133,7 +133,7 @@ LOCAL_SCRIPT = re.compile(
 )
 ENV_EXPR = re.compile(r"\$\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 JS_ENV_EXPR = re.compile(
-    r"\bprocess\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[['"]([A-Za-z_][A-Za-z0-9_]*)['"]\])"
+    r'\bprocess\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[[\'"]([A-Za-z_][A-Za-z0-9_]*)[\'"]\])'
 )
 DYNAMIC_JS = re.compile(
     r"\b(?:eval|Function)\s*\(|\bvm\.(?:runInContext|runInThisContext|runInNewContext)\s*\(",

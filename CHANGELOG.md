@@ -10,7 +10,7 @@ Changes before this file was started are recorded in the git history.
 
 ### Fixed (gds-dtx starter pack, 1 December 2026)
 
-- D-PACK-09: on a phone the mapping table hid two of its five columns and showed bare codes; it is now two three-column tables with every value spelt out. Found by visual inspection at narrow width. Check SP-09.
+- D-PACK-09: on a phone the pack's tables pushed columns off-screen and showed bare codes. Prose now goes in lists, and the only table left holds short figures. Found by visual inspection at narrow width (twice: three columns were still too wide). Check SP-09.
 - D-PACK-10: links in the pack's CONTRIBUTING only worked after copying into gds-dtx; they are now absolute, and SP-08 reads every Markdown file in the pack.
 - D-PACK-11: the pack's defect rows had been written into the generated `docs/defects.md` and were lost on the next refresh. They now live in the pack README's "Defects found and fixed" section, and SP-10 fails if a cited defect has no row.
 - D-PACK-12 (open): #60 merged while its build was running, so `main` stayed red until the next page rebuild. The pull request template now covers it; a ruleset on `main` (owner's setting) closes it.

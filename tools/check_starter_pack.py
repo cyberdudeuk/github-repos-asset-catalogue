@@ -10,7 +10,7 @@ Each check exists because of a defect in the pack's own register (the pack READM
   SP-06  the pack README says what is not free on private repositories                                   D-PACK-07
   SP-07  SECURITY.md gives a private route on GitHub and an acknowledgement time                         D-PACK-08
   SP-08  every relative link in every Markdown file of the pack points to a file in the pack            D-PACK-01, D-PACK-10
-  SP-09  pack documents: tables of at most 3 columns, no bare codes, no table in MAPPING's item list    D-PACK-09
+  SP-09  pack documents: prose goes in lists; a table holds only short values and no bare codes        D-PACK-09
   SP-10  every defect id this script cites has a row in the README register, naming a check that exists  D-PACK-11
 
 Usage:  python3 -I tools/check_starter_pack.py [--pack DIR] [--self-test]
@@ -203,24 +203,22 @@ def sp08(pack):
 
 
 def sp09(pack):
-    # A table wider than 3 columns hid columns off-screen on a phone, and a cell holding only "K" read as
-    # nothing at all (D-PACK-09). Applies to the pack's own documents: README.md and MAPPING.md.
+    # On a phone, GitHub cannot make a table narrower than its longest words, so any table with prose or long paths
+    # pushed its last column off-screen, even at three columns (D-PACK-09, found twice by visual inspection).
+    # Rule: prose goes in lists; a table may only hold short values (12 characters or fewer after the first column).
     out = []
     for name in ("README.md", "MAPPING.md"):
-        for n, line in enumerate((pack / name).read_text(encoding="utf-8").splitlines(), 1):
+        lines = (pack / name).read_text(encoding="utf-8").splitlines()
+        for n, line in enumerate(lines, 1):
             if not line.startswith("|") or set(line) <= set("|-: "):
                 continue
+            if n < len(lines) and set(lines[n]) <= set("|-: ") and lines[n].startswith("|"):
+                continue  # header row: its words wrap
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) > 3:
-                out.append(f"{name}:{n}: table row has {len(cells)} columns; keep to 3 so it reads on a narrow screen")
             if any(c in ("K", "V") for c in cells):
                 out.append(f"{name}:{n}: a cell holds only a code; write what it means")
-    # Three columns still overflowed a phone screen when the cells held long names and control ids, because a
-    # table cannot be narrower than its longest words. The item-by-item mapping is a list (D-PACK-09).
-    m = (pack / "MAPPING.md").read_text(encoding="utf-8")
-    item = m.split("## Item by item", 1)[-1].split("\n## ", 1)[0]
-    if re.search(r"^\|.*\|\s*$", item, re.M):
-        out.append("MAPPING.md: the item-by-item mapping is a table again; keep it a list so it reads on a phone")
+            if len(cells) > 3 or any(len(c) > 12 for c in cells[1:]):
+                out.append(f"{name}:{n}: prose in a table overflows a phone screen; use a list")
     return out
 
 
@@ -231,7 +229,7 @@ def sp10(pack):
     if "## Defects found and fixed" not in text:
         return ["README has no 'Defects found and fixed' section"]
     reg_text = text.split("## Defects found and fixed", 1)[1]
-    rows = {m.group(1): m.group(2) for m in re.finditer(r"^\| (D-PACK-\d+) \|(.*)$", reg_text, re.M)}
+    rows = {m.group(1): m.group(2) for m in re.finditer(r"^\*\*(D-PACK-\d+)\*\*\n((?:- .*\n?)+)", reg_text, re.M)}
     out = [f"{d} is cited by this script but has no row in the README register" for d in sorted(cited - set(rows))]
     for d, rest in sorted(rows.items()):
         for sp in re.findall(r"SP-\d+", rest):
@@ -293,14 +291,15 @@ def self_test():
         "SP-08": lambda p: _sub(p / t / "README.md", "(LICENCE)", "(LICENSE)"),
         "SP-08b": lambda p: _sub(p / d / "CONTRIBUTING.md", "(https://github.com/gds-dtx/.github/blob/main/LICENCE.md)",
                                  "(LICENCE.md)"),
-        "SP-09": lambda p: _sub(p / "MAPPING.md", "| Standard | Owner | Status |\n|---|---|---|",
-                                "| Standard | Owner | Status | Extra |\n|---|---|---|---|"),
+        "SP-09": lambda p: _sub(p / "README.md", "| Today | 41.7 | 30 of 34 |",
+                                "| Today | 41.7 | 30 of 34 | x |"),
+        "SP-09d": lambda p: _sub(p / "README.md", "| Today | 41.7 | 30 of 34 |",
+                                 "| Today | 41.7 | 30 of the 34 live repositories |"),
         "SP-09c": lambda p: _sub(p / "MAPPING.md", "**`CODEOWNERS`**\n",
-                                 "| Item | GDS Way | NCSC theme |\n|---|---|---|\n| `CODEOWNERS` | Code review | x |\n\n**`CODEOWNERS`**\n"),
-        "SP-10": lambda p: _sub(p / "README.md", "| D-PACK-05 |", "| D-PACK-X5 |"),
-        "SP-10b": lambda p: _sub(p / "README.md", "Only github-actions on; a 7-day cooldown on every entry. SP-05 |", "Only github-actions on; a 7-day cooldown on every entry. SP-55 |"),
-        "SP-09b": lambda p: _sub(p / "MAPPING.md", "| GDS | Expected practice for GDS teams |",
-                                 "| K | Expected practice for GDS teams |"),
+                                 "| Item | GDS Way | NCSC theme |\n|---|---|---|\n| `CODEOWNERS` | Code review | Secure design and development |\n\n**`CODEOWNERS`**\n"),
+        "SP-10": lambda p: _sub(p / "README.md", "**D-PACK-05**", "**D-PACK-X5**"),
+        "SP-10b": lambda p: _sub(p / "README.md", "Only github-actions on; a 7-day cooldown on every entry. SP-05\n", "Only github-actions on; a 7-day cooldown on every entry. SP-55\n"),
+        "SP-09b": lambda p: _sub(p / "README.md", "| Today | 41.7 | 30 of 34 |", "| Today | K | 30 of 34 |"),
     }
     bad = []
     for name, plant in plants.items():

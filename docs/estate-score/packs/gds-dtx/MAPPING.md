@@ -6,15 +6,33 @@ by (K) was not re-checked this time.
 
 ## Standards used
 
-| Standard | Owner | Status |
-|---|---|---|
-| [GDS Way](https://gds-way.digital.cabinet-office.gov.uk/) (licensing page reviewed 18 August 2026) (checked) | GDS | Expected practice for GDS teams |
-| [Software Security Code of Practice](https://www.gov.uk/government/publications/software-security-code-of-practice) (May 2025, updated 15 January 2026): 14 principles in four themes (checked) | DSIT and NCSC | Voluntary; NCSC does not expect open source developers to adapt it |
-| [Open Source Project Security Baseline](https://baseline.openssf.org/) (version 2026.08.28) (checked) | OpenSSF | Three maturity levels; maps to the EU Cyber Resilience Act and NIST SSDF |
-| [Standard for Public Code](https://standard.publiccode.net/) (checked) | Foundation for Public Code | Draft, heading for 1.0 |
-| [publiccode.yml](https://yml.publiccode.tools/) (checked) | publiccode.yml community (started by Italy) | Version 0.4 |
-| [Digital Public Goods Standard](https://digitalpublicgoods.net/standard) (checked) | Digital Public Goods Alliance (UN-endorsed) | Nine indicators |
-| Technology Code of Practice, Secure by Design (not re-checked) | DSIT (formerly CDDO) | Central government |
+**[GDS Way](https://gds-way.digital.cabinet-office.gov.uk/) (licensing page reviewed 18 August 2026) (checked)**
+- Owner: GDS
+- Status: Expected practice for GDS teams
+
+**[Software Security Code of Practice](https://www.gov.uk/government/publications/software-security-code-of-practice) (May 2025, updated 15 January 2026): 14 principles in four themes (checked)**
+- Owner: DSIT and NCSC
+- Status: Voluntary; NCSC does not expect open source developers to adapt it
+
+**[Open Source Project Security Baseline](https://baseline.openssf.org/) (version 2026.08.28) (checked)**
+- Owner: OpenSSF
+- Status: Three maturity levels; maps to the EU Cyber Resilience Act and NIST SSDF
+
+**[Standard for Public Code](https://standard.publiccode.net/) (checked)**
+- Owner: Foundation for Public Code
+- Status: Draft, heading for 1.0
+
+**[publiccode.yml](https://yml.publiccode.tools/) (checked)**
+- Owner: publiccode.yml community (started by Italy)
+- Status: Version 0.4
+
+**[Digital Public Goods Standard](https://digitalpublicgoods.net/standard) (checked)**
+- Owner: Digital Public Goods Alliance (UN-endorsed)
+- Status: Nine indicators
+
+**Technology Code of Practice, Secure by Design (not re-checked)**
+- Owner: DSIT (formerly CDDO)
+- Status: Central government
 
 ## Item by item
 
@@ -121,10 +139,22 @@ The NCSC theme for each item is our reading.
 
 Each needs a decision or a different artefact. None can be met by a file that every repository inherits.
 
-| Gap | Why it is not here | Where it belongs |
-|---|---|---|
-| Software bill of materials and build provenance for releases | Only repositories that publish releases need them | The repository's release workflow |
-| Archiving releases to Software Heritage (France's practice) (K) | An organisation choice | gds-dtx engineering standards |
-| A UK code inventory like the US `code.json` under the SHARE IT Act, covering private repositories too | Needs a cross-government owner | Repository catalogues, including this one |
-| Accessibility statement, privacy impact assessment, algorithmic transparency record | Only for services, personal data or algorithmic tools | The service's own repository |
-| EU Cyber Resilience Act reporting | Non-monetised free and open source software is outside it, so it rarely applies | Only if a repository becomes part of a product sold in the EU |
+**Software bill of materials and build provenance for releases**
+- Why it is not here: Only repositories that publish releases need them
+- Where it belongs: The repository's release workflow
+
+**Archiving releases to Software Heritage (France's practice) (K)**
+- Why it is not here: An organisation choice
+- Where it belongs: gds-dtx engineering standards
+
+**A UK code inventory like the US `code.json` under the SHARE IT Act, covering private repositories too**
+- Why it is not here: Needs a cross-government owner
+- Where it belongs: Repository catalogues, including this one
+
+**Accessibility statement, privacy impact assessment, algorithmic transparency record**
+- Why it is not here: Only for services, personal data or algorithmic tools
+- Where it belongs: The service's own repository
+
+**EU Cyber Resilience Act reporting**
+- Why it is not here: Non-monetised free and open source software is outside it, so it rarely applies
+- Where it belongs: Only if a repository becomes part of a product sold in the EU

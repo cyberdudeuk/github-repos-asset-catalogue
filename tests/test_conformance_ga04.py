@@ -115,5 +115,21 @@ class WorkflowInjectionTests(unittest.TestCase):
                   "      - run: echo done\n")
         self.assertEqual(self.assess(source), "FAIL")
 
+    def test_tainted_process_env_in_github_script_eval_fails(self):
+        source = "name: ci\\non: [issue_comment]\\njobs:\\n  build:\\n    steps:\\n      - env:\\n          CODE: ${{ github.event.comment.body }}\\n        uses: actions/github-script@v7\\n        with:\\n          script: eval(process.env.CODE)\\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_bracketed_process_env_taint_is_detected(self):
+        source = "name: ci\\non: [issue_comment]\\njobs:\\n  build:\\n    steps:\\n      - env:\\n          TITLE: ${{ github.event.comment.body }}\\n        uses: actions/github-script@v7\\n        with:\\n          script: core.info(process.env[\\\"TITLE\\\"])\\n"
+        self.assertEqual(self.assess(source), "FAIL")
+
+    def test_dynamic_javascript_without_tainted_input_is_manual(self):
+        source = "name: ci\\non: [push]\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/github-script@v7\\n        with:\\n          script: eval(1)\\n"
+        self.assertEqual(self.assess(source), "MANUAL")
+
+    def test_static_github_script_passes(self):
+        source = "name: ci\\non: [push]\\njobs:\\n  build:\\n    steps:\\n      - uses: actions/github-script@v7\\n        with:\\n          script: core.info()\\n"
+        self.assertEqual(self.assess(source), "PASS")
+
 if __name__ == "__main__":
     unittest.main()

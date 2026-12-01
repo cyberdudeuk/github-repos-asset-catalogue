@@ -8,6 +8,10 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Fixed (tests)
+
+- D-GA04-TEST-01: three GA-04 tests wrote their workflow with a literal backslash-n, so the checker read one unparseable line and answered MANUAL. Two failed on `main` and the third passed for the wrong reason. They now use real newlines, and `test_no_test_source_hides_its_newlines` fails if a literal one comes back.
+
 ### Fixed (gds-dtx starter pack, 30 November 2026)
 
 - Eight defects in `docs/estate-score/packs/gds-dtx` (D-PACK-01 to D-PACK-08 in `docs/defects.md`): the licence file name and title, an invalid `publiccode.yml`, a false claim in the Question form, a CodeQL template that failed on most repositories, Dependabot entries for missing manifests and no cooldown, an unlinked privacy notice and a label GitHub does not create, an unqualified 'free' claim, and a security policy with no timeframe or private route.

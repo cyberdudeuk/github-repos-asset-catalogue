@@ -60,8 +60,11 @@ Replace every value marked "Replace" in `template-repository/publiccode.yml` and
 `CODEOWNERS`. The check below fails while the pack is inconsistent with itself, but cannot know your team's name.
 
 ```sh
-python3 -I tools/check_starter_pack.py            # checks the pack in this repository
-python3 -I tools/check_starter_pack.py --self-test # proves each check fails on the mistake it exists for
+# checks the pack in this repository
+python3 -I tools/check_starter_pack.py
+
+# proves each check fails on the mistake it exists for
+python3 -I tools/check_starter_pack.py --self-test
 ```
 
 ## Decisions for gds-dtx

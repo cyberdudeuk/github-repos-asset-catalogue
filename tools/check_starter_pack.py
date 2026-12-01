@@ -219,6 +219,13 @@ def sp09(pack):
                 out.append(f"{name}:{n}: a cell holds only a code; write what it means")
             if len(cells) > 3 or any(len(c) > 12 for c in cells[1:]):
                 out.append(f"{name}:{n}: prose in a table overflows a phone screen; use a list")
+        # A comment after a command sat off-screen on a phone, so two commands looked identical (D-PACK-09).
+        fenced = False
+        for n, line in enumerate(lines, 1):
+            if line.startswith("```"):
+                fenced = not fenced
+            elif fenced and re.search(r"\S\s+#\s", line):
+                out.append(f"{name}:{n}: comment after a command; put it on its own line above")
     return out
 
 
@@ -300,6 +307,8 @@ def self_test():
         "SP-10": lambda p: _sub(p / "README.md", "**D-PACK-05**", "**D-PACK-X5**"),
         "SP-10b": lambda p: _sub(p / "README.md", "Only github-actions on; a 7-day cooldown on every entry. SP-05\n", "Only github-actions on; a 7-day cooldown on every entry. SP-55\n"),
         "SP-09b": lambda p: _sub(p / "README.md", "| Today | 41.7 | 30 of 34 |", "| Today | K | 30 of 34 |"),
+        "SP-09e": lambda p: _sub(p / "README.md", "python3 -I tools/check_starter_pack.py --self-test\n",
+                                 "python3 -I tools/check_starter_pack.py --self-test  # proves each check\n"),
     }
     bad = []
     for name, plant in plants.items():

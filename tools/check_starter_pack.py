@@ -10,7 +10,7 @@ Each check exists because of a defect in the pack's own register (the pack READM
   SP-06  the pack README says what is not free on private repositories                                   D-PACK-07
   SP-07  SECURITY.md gives a private route on GitHub and an acknowledgement time                         D-PACK-08
   SP-08  every relative link in every Markdown file of the pack points to a file in the pack            D-PACK-01, D-PACK-10
-  SP-09  the pack's own documents: tables of at most 3 columns, and no cell that is only a code (K)      D-PACK-09
+  SP-09  pack documents: tables of at most 3 columns, no bare codes, no table in MAPPING's item list    D-PACK-09
   SP-10  every defect id this script cites has a row in the README register, naming a check that exists  D-PACK-11
 
 Usage:  python3 -I tools/check_starter_pack.py [--pack DIR] [--self-test]
@@ -215,6 +215,12 @@ def sp09(pack):
                 out.append(f"{name}:{n}: table row has {len(cells)} columns; keep to 3 so it reads on a narrow screen")
             if any(c in ("K", "V") for c in cells):
                 out.append(f"{name}:{n}: a cell holds only a code; write what it means")
+    # Three columns still overflowed a phone screen when the cells held long names and control ids, because a
+    # table cannot be narrower than its longest words. The item-by-item mapping is a list (D-PACK-09).
+    m = (pack / "MAPPING.md").read_text(encoding="utf-8")
+    item = m.split("## Item by item", 1)[-1].split("\n## ", 1)[0]
+    if re.search(r"^\|.*\|\s*$", item, re.M):
+        out.append("MAPPING.md: the item-by-item mapping is a table again; keep it a list so it reads on a phone")
     return out
 
 
@@ -287,12 +293,14 @@ def self_test():
         "SP-08": lambda p: _sub(p / t / "README.md", "(LICENCE)", "(LICENSE)"),
         "SP-08b": lambda p: _sub(p / d / "CONTRIBUTING.md", "(https://github.com/gds-dtx/.github/blob/main/LICENCE.md)",
                                  "(LICENCE.md)"),
-        "SP-09": lambda p: _sub(p / "MAPPING.md", "| Item | GDS Way | NCSC theme |\n|---|---|---|",
-                                "| Item | GDS Way | NCSC theme | Extra |\n|---|---|---|---|"),
+        "SP-09": lambda p: _sub(p / "MAPPING.md", "| Standard | Owner | Status |\n|---|---|---|",
+                                "| Standard | Owner | Status | Extra |\n|---|---|---|---|"),
+        "SP-09c": lambda p: _sub(p / "MAPPING.md", "**`CODEOWNERS`**\n",
+                                 "| Item | GDS Way | NCSC theme |\n|---|---|---|\n| `CODEOWNERS` | Code review | x |\n\n**`CODEOWNERS`**\n"),
         "SP-10": lambda p: _sub(p / "README.md", "| D-PACK-05 |", "| D-PACK-X5 |"),
         "SP-10b": lambda p: _sub(p / "README.md", "Only github-actions on; a 7-day cooldown on every entry. SP-05 |", "Only github-actions on; a 7-day cooldown on every entry. SP-55 |"),
-        "SP-09b": lambda p: _sub(p / "MAPPING.md", "| Issue forms with a linked privacy notice | Not mapped |",
-                                 "| Issue forms with a linked privacy notice | K |"),
+        "SP-09b": lambda p: _sub(p / "MAPPING.md", "| GDS | Expected practice for GDS teams |",
+                                 "| K | Expected practice for GDS teams |"),
     }
     bad = []
     for name, plant in plants.items():

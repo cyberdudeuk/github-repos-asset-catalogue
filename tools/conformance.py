@@ -132,6 +132,13 @@ LOCAL_SCRIPT = re.compile(
     re.I
 )
 ENV_EXPR = re.compile(r"\$\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
+JS_ENV_EXPR = re.compile(
+    r"\bprocess\.env(?:\.([A-Za-z_][A-Za-z0-9_]*)|\[['"]([A-Za-z_][A-Za-z0-9_]*)['"]\])"
+)
+DYNAMIC_JS = re.compile(
+    r"\b(?:eval|Function)\s*\(|\bvm\.(?:runInContext|runInThisContext|runInNewContext)\s*\(",
+    re.I,
+)
 USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?([^'\"\s#]+)", re.M)
 SHA = re.compile(r"@[0-9a-f]{40}$")
 SECRET_REF = re.compile(r'''secrets(?:\.([A-Za-z0-9_]+)|\[['"]([A-Za-z0-9_]+)['"]\])''')
@@ -676,14 +683,19 @@ def assess_workflow_injection(name: str, source: str) -> tuple[str, str]:
                         continue
                     env_refs = ENV_EXPR.findall(input_value)
                     tainted_input = bool(INJECT.search(input_value)) or any(ref in step_tainted for ref in env_refs)
-                    if tainted_input:
-                        if action_name == "actions/github-script" and str(input_name).lower() == "script":
+                    is_script = action_name == "actions/github-script" and str(input_name).lower() == "script"
+                    if is_script:
+                        js_env_refs = [dot or bracket for dot, bracket in JS_ENV_EXPR.findall(input_value)]
+                        tainted_js = any(ref in step_tainted for ref in js_env_refs)
+                        if tainted_input or tainted_js:
                             direct.append(f"{action_name} script input")
-                        else:
-                            uncertain.append(
-                                f"{job_name}: user-controlled data passed to {action_label} "
-                                f"input {input_name} without action-specific analysis"
-                            )
+                        elif DYNAMIC_JS.search(input_value):
+                            uncertain.append(f"{job_name}: dynamic JavaScript execution in github-script without verified data-flow")
+                    elif tainted_input:
+                        uncertain.append(
+                            f"{job_name}: user-controlled data passed to {action_label} "
+                            f"input {input_name} without action-specific analysis"
+                        )
             if isinstance(action_ref, str) and action_ref.startswith("./"):
                 uncertain.append(f"{job_name}: local composite action is not recursively analysed")
     if direct:
@@ -1186,9 +1198,12 @@ def self_test() -> int:
         build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - uses: actions/github-script@v7\n        with:\n          script: core.info(${{ github.event.issue.body }})\n")})
         if evaluate(root, meta)["checks"]["GA-04"][0] != "FAIL":
             fails.append("D-CONF-11: untrusted expression in github-script input was not failed")
-        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - uses: example/action@v1\n        with:\n          title: ${{ github.event.issue.body }}\n")})
+        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - env:\n          CODE: ${{ github.event.issue.body }}\n        uses: actions/github-script@v7\n        with:\n          script: eval(process.env.CODE)\n")})
+        if evaluate(root, meta)["checks"]["GA-04"][0] != "FAIL":
+            fails.append("D-CONF-13: tainted process.env in github-script eval was not failed")
+        build({".github/workflows/ci.yml": good_wf.replace("      - run: echo ok\n", "      - uses: actions/github-script@v7\n        with:\n          script: eval(1)\n")})
         if evaluate(root, meta)["checks"]["GA-04"][0] != "MANUAL":
-            fails.append("D-CONF-12: untrusted action input was not manual")
+            fails.append("D-CONF-14: untainted dynamic JavaScript execution was not manual")
         build({"LICENCE-CONTENT.md": None, "docs/CONTENT-LICENCE.md": "Open Government Licence v3.0"})
         if evaluate(root, meta)["checks"]["SC-03"][0] != "PASS":
             fails.append("D-CONF-05: OGL file in docs/CONTENT-LICENCE.md not found")

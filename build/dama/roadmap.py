@@ -50,7 +50,7 @@ ITEMS = [
  ("RM-13", "Move the repository to its agreed home organisation", "owner", "owner", "Ownership", ["about"],
   "Blocker B2: gds-dtx is recommended, after its owners agree (ADR 0003).", "link", REPO + "/blob/main/docs/adr", "Decision records"),
  ("RM-14", "Switch on the repository's security settings: private vulnerability reporting, secret scanning with push protection, a ruleset for main, Actions limits and approval for outside contributors", "owner", "owner", "Security", ["about"],
-  "Items 3 to 8 in the settings review. Until private vulnerability reporting is on, the Cabinet Office programme is the only private route for security reports.", "settings", REPO + "/settings/security_analysis", "Security settings (owner only)"),
+  "Partly done (read from the repository's settings on 3 December 2026): private vulnerability reporting, secret scanning with push protection and Dependabot alerts are on. Still to do: a ruleset for main, Actions limited to GitHub's own and verified actions, and approval before outside contributors' workflows run.", "settings", REPO + "/settings/security_analysis", "Security settings (owner only)"),
  ("RM-15", "Show the catalogue's address in the repository's About box", "done", "owner", "Ownership", ["home"],
   "Done: the repository's website is " + PAGES + " (read from GitHub on 4 November 2026).", "settings", REPO, "Repository page"),
  ("RM-16", "Create the Discussions category 'Feature assessment' so new GitHub features can be assessed", "owner", "owner", "Taking part", ["about"],

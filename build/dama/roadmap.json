@@ -219,7 +219,7 @@
    "views": [
     "about"
    ],
-   "now": "Items 3 to 8 in the settings review. Until private vulnerability reporting is on, the Cabinet Office programme is the only private route for security reports.",
+   "now": "Partly done (read from the repository's settings on 3 December 2026): private vulnerability reporting, secret scanning with push protection and Dependabot alerts are on. Still to do: a ruleset for main, Actions limited to GitHub's own and verified actions, and approval before outside contributors' workflows run.",
    "kind": "settings",
    "url": "https://github.com/cyberdudeuk/github-repos-asset-catalogue/settings/security_analysis",
    "label": "Security settings (owner only)"

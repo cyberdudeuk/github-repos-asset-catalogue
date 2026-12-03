@@ -46,7 +46,7 @@ ITEMS = [
  ("RM-11", "Link repositories to the systems they belong to", "external", "gti", "govukOS", ["govukos"],
   "No govukOS app names repositories yet. LIAH was merged into GTI on 7 November 2026, so these links now wait for GTI's Legacy estate to hold real system records.", "form", None, "Track the link"),
  ("RM-12", "A named team accepts ownership: answers issues, reviews pull requests and reviews the catalogue every quarter", "owner", "owner", "Ownership", ["about"],
-  "Blocker B1 in the release readiness assessment. The GDS Way asks for review by someone other than the author.", "link", REPO + "/blob/main/docs/security/release-readiness.md", "Release readiness"),
+  "Blocker B1 in the release readiness assessment. The GDS Way asks for review by someone other than the author. Partly done: @james-gov-data was invited as co-maintainer on 3 December 2026 and is a code owner, so every pull request asks for his review. A named owning team is still needed.", "link", REPO + "/blob/main/docs/security/release-readiness.md", "Release readiness"),
  ("RM-13", "Move the repository to its agreed home organisation", "owner", "owner", "Ownership", ["about"],
   "Blocker B2: gds-dtx is recommended, after its owners agree (ADR 0003).", "link", REPO + "/blob/main/docs/adr", "Decision records"),
  ("RM-14", "Switch on the repository's security settings: private vulnerability reporting, secret scanning with push protection, a ruleset for main, Actions limits and approval for outside contributors", "owner", "owner", "Security", ["about"],

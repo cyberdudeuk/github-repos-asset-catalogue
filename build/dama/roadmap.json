@@ -191,7 +191,7 @@
    "views": [
     "about"
    ],
-   "now": "Blocker B1 in the release readiness assessment. The GDS Way asks for review by someone other than the author.",
+   "now": "Blocker B1 in the release readiness assessment. The GDS Way asks for review by someone other than the author. Partly done: @james-gov-data was invited as co-maintainer on 3 December 2026 and is a code owner, so every pull request asks for his review. A named owning team is still needed.",
    "kind": "link",
    "url": "https://github.com/cyberdudeuk/github-repos-asset-catalogue/blob/main/docs/security/release-readiness.md",
    "label": "Release readiness"

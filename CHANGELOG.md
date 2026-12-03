@@ -8,6 +8,10 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Fixed (monthly refresh reminder, 3 December 2026)
+
+- D-REFRESH-06: the check against GitHub (`build/dama/ghverify.json`) isn't part of `run.sh`, because it needs a signed-in browser. So the 30 November refresh left it behind, and the monthly reminder never mentioned it: on 2 December the data was 2 days old but the check 31 days old. `build/refresh/due.py` now reads the check's date, treats the refresh as due when the check is more than 30 days old (five days before the self-routines flag it at 35), and lists it as step 2b. Four new negative tests in `due.py --self-test` cover a stale, a fresh and a missing check, and the step being listed; three of them fail without the fix.
+
 ### Fixed (gds-dtx starter pack, 1 December 2026)
 
 - D-PACK-09: on a phone the pack's tables pushed columns off-screen and showed bare codes. Prose now goes in lists, and the only table left holds short figures. Found by visual inspection at narrow width (twice: three columns were still too wide). Check SP-09.

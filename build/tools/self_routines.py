@@ -109,7 +109,7 @@ def main():
     # negative tests: the routines must catch what they are for
     neg_stale = staleness(today, [("t", lambda: "2000-01-01", 30), ("u", lambda: (_ for _ in ()).throw(KeyError()), 30)])
     neg_gap = assess(ROOT, [("no-such-file.md", None), ("README.md", r"^## No such section")])
-    fake = {"repos/o/r": {"has_wiki": True, "has_issues": True, "has_discussions": True, "delete_branch_on_merge": True, "web_commit_signoff_required": True, "allow_squash_merge": False, "allow_auto_merge": False, "description": "Private: x",
+    fake = {"repos/o/r": {"has_wiki": True, "has_issues": True, "has_discussions": True, "delete_branch_on_merge": True, "web_commit_signoff_required": True, "allow_squash_merge": True, "allow_auto_merge": True, "description": "Private: x",
                           "security_and_analysis": {"secret_scanning": {"status": "disabled"}, "secret_scanning_push_protection": {"status": "enabled"}, "dependabot_security_updates": {"status": "enabled"}}},
             "repos/o/r/private-vulnerability-reporting": {"enabled": False}, "repos/o/r/rules/branches/main": [], "repos/o/r/labels?per_page=100": [{"name": "defect"}]}
     neg_rows = settings_audit("o/r", fetch=fake.get, graphql=lambda q: {"data": {"repository": {"discussionCategories": {"nodes": [{"slug": "general"}]}}}})

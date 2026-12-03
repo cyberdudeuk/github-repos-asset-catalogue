@@ -83,6 +83,7 @@ After that come headlines from the data, the estate at a glance, and a spotlight
 
 ### Keep learning
 
+- [Learn GitHub step by step](https://cyberdudeuk.github.io/dsit-aoc-2026/): a click-by-click guide for any profession, from making an account to your first reviewed pull request, practised on Advent of Code. When you're ready, it points to free GitHub certifications.
 - [New to GitHub](docs/user-guide/beginner.md): how to read a project's page and find code with this catalogue. No code needed.
 - [Guided tours and tutorials](docs/user-guide/tours.md): the persona tours above, and short tutorials that each walk through one task.
 - In the catalogue: *Start here*, then the *user guide* and the *Plain-English guide*. Hover over or tab to any dotted-underlined word for a short explanation.

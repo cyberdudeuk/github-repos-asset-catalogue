@@ -16,12 +16,10 @@ Prepared on 11 November 2026 from the roadmap (docs/roadmap.md). Each item is so
 
 ## Settings
 
-**RM-14: security settings**, under Settings, Code security:
-- private vulnerability reporting
-- secret scanning, with push protection
-- a ruleset for `main` that requires a pull request and the build to pass
-- Actions limited to GitHub's own and verified actions
-- approval before outside contributors' workflows run
+**RM-14: security settings.** Partly done. Already on (read from the settings on 3 December 2026): private vulnerability reporting, secret scanning with push protection, and Dependabot alerts. Still to do:
+- Settings, Rules, Rulesets: a ruleset for `main` that requires a pull request and these checks to pass: `build`, `artefacts`, `analyse (javascript-typescript)` and `analyse (python)`. Block force pushes and deletion.
+- Settings, Actions, General: allow only actions by GitHub and verified creators.
+- Settings, Actions, General: require approval for workflows from outside contributors.
 
 **RM-24: approval for each deployment.** Settings, Environments, `github-pages`: add yourself as a required reviewer. Do the same in the companion repository.
 

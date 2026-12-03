@@ -6,8 +6,8 @@
     "has_discussions": [true, "Questions and feature assessments"],
     "delete_branch_on_merge": [true, "Keeps the branch list short"],
     "web_commit_signoff_required": [true, "Every web edit carries the author's sign-off"],
-    "allow_squash_merge": [false, "The GDS Way asks for commits that tell a story, so keep each commit rather than squashing them"],
-    "allow_auto_merge": [false, "Nothing merges without a person while there is one maintainer"],
+    "allow_squash_merge": [true, "One maintainer: one tidy commit per pull request, whose title and description tell the story. Reviewed 3 December 2026"],
+    "allow_auto_merge": [true, "A person still starts every merge; auto-merge only finishes it once the required checks pass (ruleset Protect main), so the maintainer need not come back. Reviewed 3 December 2026"],
     "description_mentions_private": [false, "The description must match the repository's visibility"]
   },
   "security": {

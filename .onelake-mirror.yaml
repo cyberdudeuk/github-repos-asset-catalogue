@@ -1,0 +1,19 @@
+# What onelake_mirror.py (from cyberdudeuk/dq-commons, integrations/fabric/) copies to the Fabric lakehouse.
+# See .github/workflows/onelake-mirror.yml. The catalogue's built data only: code and pages are not mirrored.
+name: github-repos-asset-catalogue   # its folder in the lakehouse: Files/github-repos-asset-catalogue/...
+table_prefix: catalogue              # starts every table name
+include:
+  - build              # the catalogue, DAMA, cross-government, geography, inventory and refresh outputs
+  - dist/data
+  - docs/estate-score
+  - docs/conformance
+  - docs/artefacts
+  - docs/compliance
+  - analytics
+exclude:
+  - "build/tools/test/*"   # a test fixture
+# Licences as in LICENCE-CONTENT.md (the last matching path wins)
+licence:
+  - {path: "*", licence: "CC-BY-4.0 (derived datasets; sources keep their own terms, see LICENCE-CONTENT.md)"}
+  - {path: "build/geo/sources/*", licence: "OGL-UK-3.0: Source: Office for National Statistics; contains OS data © Crown copyright and database right"}
+  - {path: "build/refresh/sources/org-mapping.csv", licence: "OGL-UK-3.0 (GOV.UK organisations API)"}

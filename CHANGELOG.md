@@ -8,6 +8,14 @@ Changes before this file was started are recorded in the git history.
 
 ## Unreleased
 
+### Added (mirror to Microsoft Fabric OneLake, 5 December 2026)
+
+- `.github/workflows/onelake-mirror.yml` and `.onelake-mirror.yaml`: copy the catalogue's built data (`build/`, `dist/data`, estate scores, conformance, analytics) to a Fabric lakehouse under `Files/github-repos-asset-catalogue/`, and turn everything shaped like a table into a Delta table starting `catalogue_` (about 100), so it shows in the OneLake catalog, with each file's licence recorded in `catalogue_mirror_manifest`. Uses the shared mirror script in cyberdudeuk/dq-commons (`integrations/fabric/`), into the same lakehouse as dq-commons and opengovernment-uk. Signs in with GitHub's identity token through an Entra ID federated credential, so no secret is stored. Runs when the data changes on main, on Mondays and on demand, and does nothing until four repository variables are set.
+
+### Fixed (licence of the geography boundaries, 5 December 2026)
+
+- `LICENCE-CONTENT.md` now names the ONS boundaries in `build/geo/sources` and their terms (Open Government Licence v3.0; contains OS data).
+
 ### Fixed (monthly refresh reminder, 3 December 2026)
 
 - D-REFRESH-06: the check against GitHub (`build/dama/ghverify.json`) isn't part of `run.sh`, because it needs a signed-in browser. So the 30 November refresh left it behind, and the monthly reminder never mentioned it: on 2 December the data was 2 days old but the check 31 days old. `build/refresh/due.py` now reads the check's date, treats the refresh as due when the check is more than 30 days old (five days before the self-routines flag it at 35), and lists it as step 2b. Four new negative tests in `due.py --self-test` cover a stale, a fresh and a missing check, and the step being listed; three of them fail without the fix.
